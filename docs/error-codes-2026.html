@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="msvalidate.01" content="AF6DAA3E4FF143AD957E57E4B949A0F9" />
+  <title>2026 AI 10 大支付、地区资格与限流报错诊断矩阵（Stripe / Google / OpenAI / Claude / Cursor）</title>
+  <meta name="description" content="完整收录 /mcp v1.3.0 全部 10 大报错码：Stripe 卡种不支持与邮编拒付、Google AI Pro 资格与付款国家锁、OpenAI 手机验证/异常活动/账单硬上限、Codex 429、Claude 封号与 Cursor 试用机位限制无损排查步骤。" />
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large" />
+  <link rel="canonical" href="https://suzhe-ai.github.io/ai-subscription-billing-guide/error-codes-2026.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:title" content="2026 AI 10 大支付、地区资格与限流报错诊断矩阵" />
+  <meta property="og:description" content="按平台筛选并快速定位 10 大 Stripe、Google、Anthropic、Cursor、OpenAI 报错根因与 3 步无损恢复方案。" />
+  <meta property="og:url" content="https://suzhe-ai.github.io/ai-subscription-billing-guide/error-codes-2026.html" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"2026 AI 10 大支付、地区资格与限流报错诊断矩阵","datePublished":"2026-12-20","dateModified":"2026-12-20","inLanguage":"zh-CN","author":{"@type":"Organization","name":"SuZhe AI","url":"https://suzhe.ai"},"mainEntityOfPage":"https://suzhe-ai.github.io/ai-subscription-billing-guide/error-codes-2026.html","about":["Stripe card_not_supported","Google AI Pro eligibility","Codex 429","Claude disabled","Cursor trial limit"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"收到 Stripe 拒付或 OpenAI 短信验证失败后为什么不能继续重试？","acceptedAnswer":{"@type":"Answer","text":"连续提交超过 2–3 次会直接触发 Stripe Radar 速率锁或 OpenAI 24–48 小时冷却期，导致原本正常的支付方式或号码也被顺带拦截。正确做法是立刻暂停至少 24 小时并先排查根因。"}},{"@type":"Question","name":"开了 ChatGPT Plus 或 Pro 订阅，为什么 Codex CLI 仍报 429 insufficient_quota？","acceptedAnswer":{"@type":"Answer","text":"最常见原因是本机终端环境变量或项目 .env 残留了余额为 $0 的 OPENAI_API_KEY，覆盖了订阅 OAuth 登录态。先执行 unset OPENAI_API_KEY（PowerShell 执行 Remove-Item Env:OPENAI_API_KEY）再重试。"}},{"@type":"Question","name":"如何让 AI 编程助手自动诊断这 10 类报错？","acceptedAnswer":{"@type":"Answer","text":"接入只读远程 MCP 端点 https://suzhe.ai/mcp（v1.3.0），调用 diagnose_ai_payment_error 工具并传入 error_type 或报错原句 error_message，即可返回结构化根因、修复步骤与直达排障页链接。"}}]}</script>
+  <style>
+    :root{--bg:#ffffff;--canvas:#f5f5f7;--ink:#1d1d1f;--ink-2:#424245;--muted:#6e6e73;--line:#e8e8ed;--line-strong:#d2d2d7;--blue:#0071e3;--blue-h:#0077ed;--ok:#1d7d38;--warn:#b64400;--mono:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","SF Pro Text","Segoe UI",sans-serif}
+    *{box-sizing:border-box}
+    html{background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+    body{margin:0;font:400 15.5px/1.68 var(--sans);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+    a{color:var(--blue);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid rgba(0,0,0,.07)}
+    .nav-in{max-width:1060px;margin:0 auto;padding:0 22px;height:54px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:15px;color:var(--ink);white-space:nowrap}
+    .brand-dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(29,125,56,.18)}
+    .nav-links{display:flex;align-items:center;gap:18px;font-size:13.5px;overflow-x:auto}
+    .nav-links a{color:var(--muted);white-space:nowrap}
+    .nav-links a:hover,.nav-links a.is-cur{color:var(--ink);font-weight:600;text-decoration:none}
+    .wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+    .hero{padding:52px 0 38px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:980px;background:var(--canvas);border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--ink-2);margin-bottom:16px}
+    h1{margin:0 0 14px;font-size:clamp(28px,4vw,42px);line-height:1.16;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+    .lead{margin:0 0 24px;font-size:17px;line-height:1.65;color:var(--muted);max-width:820px}
+    .actions{display:flex;flex-wrap:wrap;gap:10px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 18px;border-radius:980px;font-size:14px;font-weight:500;cursor:pointer;border:1px solid transparent}
+    .btn-primary{background:var(--blue);color:#fff}
+    .btn-primary:hover{background:var(--blue-h);text-decoration:none}
+    .btn-ghost{background:var(--canvas);color:var(--ink);border-color:var(--line)}
+    .btn-ghost:hover{background:#e8e8ed;text-decoration:none}
+    .band{padding:44px 0;border-top:1px solid var(--line)}
+    .band-alt{background:var(--canvas)}
+    h2{margin:0 0 8px;font-size:clamp(22px,2.8vw,28px);letter-spacing:-.02em;line-height:1.28}
+    .sub{margin:0 0 20px;color:var(--muted);font-size:15px}
+    .toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+    .filters{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{padding:7px 14px;border-radius:980px;border:1px solid var(--line-strong);background:#fff;color:var(--ink-2);font-size:13px;font-weight:500;cursor:pointer}
+    .chip.is-on{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .search-in{min-width:240px;flex:0 1 300px;height:38px;padding:0 14px;border-radius:980px;border:1px solid var(--line-strong);background:#fff;font:400 14px var(--sans);color:var(--ink)}
+    .search-in:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,113,227,.14)}
+    .matrix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .ecard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+    .ehead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+    .enum{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--blue)}
+    .ekey{display:inline-block;padding:2px 8px;border-radius:6px;background:var(--canvas);border:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+    .etitle{margin:2px 0 0;font-size:16px;font-weight:700;color:var(--ink);line-height:1.35}
+    .everb{margin:0;padding:8px 11px;border-radius:10px;background:var(--canvas);font-family:var(--mono);font-size:12.5px;color:var(--ink-2);word-break:break-word}
+    .elist{margin:0;padding-left:18px;font-size:13.8px;color:var(--ink-2)}
+    .elist li{margin-bottom:4px}
+    .efoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:10px;border-top:1px solid #f0f0f3;font-size:13px}
+    .rules-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .rcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+    .rcard strong{display:block;font-size:14.5px;margin-bottom:6px;color:var(--ink)}
+    .rcard p{margin:0;font-size:13.5px;color:var(--muted)}
+    .code-card{background:#1d1d1f;color:#f5f5f7;border-radius:16px;padding:16px 18px}
+    .code-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;font-size:12px;font-weight:600;color:#a1a1a6}
+    .code-card pre{margin:0;padding:0;font-family:var(--mono);font-size:12.5px;line-height:1.55;overflow-x:auto}
+    .btn-sm{display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:0 12px;border-radius:980px;font-size:12.5px;font-weight:500;cursor:pointer;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.1);color:#f5f5f7}
+    .btn-sm:hover{background:rgba(255,255,255,.18)}
+    footer{padding:36px 0 56px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+    .foot-links{display:flex;flex-wrap:wrap;gap:10px 18px;margin-bottom:12px}
+    @media (max-width:860px){.matrix{grid-template-columns:1fr}.rules-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (max-width:560px){.wrap,.nav-in{padding:0 16px}.hero{padding:34px 0 26px}.rules-grid{grid-template-columns:1fr}.search-in{width:100%;flex-basis:100%}}
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-in">
+      <a class="brand" href="./"><span class="brand-dot" aria-hidden="true"></span><span>AI 订阅计费与排障指南</span></a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="./">总览基准</a>
+        <a href="./chatgpt-pro-50x.html">Pro 50X 算账</a>
+        <a class="is-cur" href="./error-codes-2026.html">10 大报错字典</a>
+        <a href="https://suzhe-ai-docs.readthedocs.io/en/latest/chatgpt-pro-50x-and-errors/">ReadTheDocs ↗</a>
+        <a href="https://suzhe.ai/ai-payment-fixer">1 秒诊断器 ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">同步 /mcp v1.3.0 全部 10 项报错码 · 2026-12-20 实测修订</div>
+        <h1>2026 AI 10 大支付、地区资格与限流报错诊断矩阵</h1>
+        <p class="lead">覆盖 Stripe 结账拒付、Google Payments / AI Pro 地区资格、OpenAI 手机号与账单上限、Codex CLI 429、Anthropic Claude 停用与 Cursor 试用限制。按平台筛选或输入报错原文关键词即可直达无损修复步骤。</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://suzhe.ai/ai-payment-fixer">打开 1 秒支付报错诊断器 ↗</a>
+          <a class="btn btn-ghost" href="https://suzhe.ai/ai-region-checker">全球 20 国支付兼容性速查 ↗</a>
+          <a class="btn btn-ghost" href="https://suzhe.ai/ai-status">查看 6 大 AI 实时服务状态 ↗</a>
+          <a class="btn btn-ghost" href="https://suzhe.ai/official-ai-recharge">无海外卡原号直充说明 ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt">
+      <div class="wrap">
+        <h2>全部 10 大报错速查卡片</h2>
+        <p class="sub">每张卡片均标明 <code>/mcp</code> v1.3.0 <code>diagnose_ai_payment_error</code> 对应的标准 <code>error_type</code>，可直接喂给编码 Agent 自动化定位。</p>
+        <div class="toolbar">
+          <div class="filters" role="group" aria-label="平台筛选">
+            <button type="button" class="chip is-on" data-plat="all">全部 10 项</button>
+            <button type="button" class="chip" data-plat="stripe">Stripe 支付</button>
+            <button type="button" class="chip" data-plat="openai">OpenAI / Codex</button>
+            <button type="button" class="chip" data-plat="google">Google / Gemini</button>
+            <button type="button" class="chip" data-plat="claude">Claude / Cursor</button>
+          </div>
+          <input id="errSearch" class="search-in" type="search" placeholder="搜索报错原文、429、邮编、地区锁..." aria-label="搜索报错" />
+        </div>
+
+        <div class="matrix" id="errMatrix">
+          <article class="ecard" data-plat="stripe">
+            <div class="ehead"><div><div class="enum">#01 · Stripe / OpenAI / Claude / Cursor</div><h3 class="etitle">银行卡不支持此类周期购买</h3></div><span class="ekey">card_not_supported</span></div>
+            <p class="everb">Your card does not support this type of purchase</p>
+            <ul class="elist">
+              <li><strong>根因：</strong>发卡行拦截境外 SaaS 周期扣款 MCC（5734/7372）、3DS2 超时或发卡地与 IP/邮编偏离。</li>
+              <li><strong>修复：</strong>立即停试 24h 防触发速率锁；在银行 App 确认开通境外美元循环扣款与 3DS2；若发卡行永久拦截则换商店内购或免密码原号直充。</li>
+            </ul>
+            <div class="efoot"><a href="https://suzhe.ai/error-card-not-supported">中文交互诊断页 ↗</a><a href="https://suzhe.ai/en/error-card-not-supported">English Guide ↗</a></div>
+          </article>
+
+          <article class="ecard" data-plat="google">
+            <div class="ehead"><div><div class="enum">#02 · Google Gemini / Google One / Antigravity</div><h3 class="etitle">Google 账号不符合 AI Pro / Ultra 资格</h3></div><span class="ekey">gemini_not_eligible</span></div>
+            <p class="everb">This account isn't eligible for Google AI Pro / Ultra</p>
+            <ul class="elist">
+              <li><strong>根因：</strong>Workspace 组织托管策略限制、Google Payments 存在多份跨区付款资料、未满 18 岁年龄校验或已挂靠冲突家庭组。</li>
+              <li><strong>修复：</strong>切换纯个人 @gmail.com；打开 pay.google.com 清理过期旧国资料仅留单一合规资料；用纯净无痕窗口单号登录核验。</li>
+            </ul>
+            <div class="efoot"><a href="https://suzhe.ai/error-gemini-not-eligible">中文交互诊断页 ↗</a><a href="https://suzhe.ai/en/error-gemini-not-eligible">English Guide ↗</a></div>
+          </article>
+
+          <article class="ecard" data-plat="openai">
+            <div class="ehead"><div><div class="enum">#03 · OpenAI / ChatGPT / Codex</div><h3 class="etitle">OpenAI 手机号验证不可用或请求过多</h3></div><span class="ekey">openai_phone_verification</span></div>
+            <p class="everb">OpenAI phone verification unavailable / too many attempts</p>
+            <ul class="elist">
+              <li><strong>根因：</strong>VoIP、固定电话或高频复用号段被电信级风控拦截；连续提交触发 24–48 小时冷却锁；号段归属国与出口 IP 冲突。</li>
+              <li><strong>修复：</strong>命中限流立刻停手满 24h；改用受支持国家原生实体运营商号码，并保持干净住宅出口与无扩展浏览器配置。</li>
+            </ul>
+            <div class="efoot"><a href="https://suzhe.ai/error-openai-phone-verification">中文交互诊断页 ↗</a><a href="https://suzhe.ai/codex-sms">Codex 验证说明 ↗</a></div>
+          </article>
+
+          <article class="ecard" data-plat="openai">
+            <div class="ehead"><div><div class="enum">#04 · OpenAI / ChatGPT</div><h3 class="etitle">检测到异常活动或无法完成身份验证</h3></div><span class="ekey">chatgpt_unusual_activity</span></div>
+            <p class="everb">ChatGPT unusual activity detected / We couldn't authenticate</p>
+            <ul class="elist">
+              <li><strong>根因：</strong>高噪声共享机房 IP 被风控标灰、浏览器隐私插件冲突、旧子域 Cookie 污染、系统时钟漂移或短时跨国切节点。</li>
+              <li><strong>修复：</strong>校准系统 NTP 时间，清理 openai.com / chatgpt.com Cookie 换干净住宅出口，并开启本地零上传 TOTP 2FA。</li>
+            </ul>
+            <div class="efoot"><a href="https://suzhe.ai/error-chatgpt-unusual-activity">中文交互诊断页 ↗</a><a href="https://suzhe.ai/online-2fa-totp-generator">在线 2FA 工具 ↗</a></div>
+          </article>
+
+          <article class="ecard" data-plat="openai">
+            <div class="ehead"><div><div class="enum">#05 · OpenAI Codex CLI / OpenAI API</div><h3 class="etitle">Codex CLI 429 限流或配额耗尽</h3></div><span class="ekey">codex_429</span></div>
+            <p class="everb">Codex CLI 429 rate limit / insufficient_quota</p>
+            <ul class="elist">
+              <li><strong>根因：</strong>本机 OPENAI_API_KEY 环境变量覆盖 Plus/Pro OAuth 导致走空余额 API；5 小时共享池打满；瞬时 TPM/RPM 未做指数退避。</li>
+              <li><strong>修复：</strong>走订阅额度先执行 unset OPENAI_API_KEY；区分 rate_limit_exceeded（按 retry-after 退避）与 insufficient_quota（停止重试）。</li>
+            </ul>
+            <div class="efoot"><a href="https://suzhe.ai/error-codex-rate-limit-429">中文交互诊断页 ↗</a><a href="https://suzhe.ai/en/error-codex-rate-limit-429">English Guide ↗</a></div>
+          </article>
+
+          <article class="ecard" data-plat="claude">
+            <div class="ehead"><div><div class="enum">#06 · Anthropic Claude / Claude Code</div><h3 class="etitle">Anthropic Claude 账号已被停用</h3></div><span class="ekey">claude_disabled</span></div>
+            <p class="everb">Your account has been disabled</p>
+            <ul class="elist">
+              <li><strong>根因：</strong>共享机房代理或频繁跨区切 IP 触发自动化风控、账单国冲突或拒付争议、以及同设备指纹批量注册新号。</li>
+              <li><strong>修复：</strong>通过官方支持渠道提交清晰账单与使用说明申诉，切勿在同一 IP 下连开小号；后续固定单一合规住宅区域并启用本地 TOTP 2FA。</li>
+            </ul>
+            <div class="efoot"><a href="https://suzhe.ai/error-claude-organization-disabled">中文交互诊断页 ↗</a><a href="https://suzhe.ai/en/error-claude-organization-disabled">English Guide ↗</a></div>
+          </article>
+
+          <article class="ecard" data-plat="claude">
+            <div class="ehead"><div><div class="enum">#07 · Cursor IDE</div><h3 class="etitle">本机已使用过多 Cursor 免费试用账号</h3></div><span class="ekey">cursor_trial_limit</span></div>
+            <p class="everb">Too many free trial accounts used on this machine</p>
+            <ul class="elist">
+              <li><strong>根因：</strong>同一设备机器 ID / 系统配置登录过多个免费试用账号，或共享实验室镜像复用遥测标识，免费 Composer 额度耗尽。</li>
+              <li><strong>修复：</strong>完整登出并绑定单一合规 Pro / Business 订阅而非反复轮换邮箱；或按日均编码量对比 Codex CLI / Claude Code / Grok Build 方案。</li>
+            </ul>
+            <div class="efoot"><a href="https://suzhe.ai/error-cursor-too-many-free-trials">中文交互诊断页 ↗</a><a href="https://suzhe.ai/cursor-vs-windsurf-vs-copilot">IDE 对比 ↗</a></div>
+          </article>
+
+          <article class="ecard" data-plat="stripe">
+            <div class="ehead"><div><div class="enum">#08 · Stripe / OpenAI / Claude / Cursor</div><h3 class="etitle">Stripe 账单邮编不符或 AVS 拒付</h3></div><span class="ekey">stripe_zip_declined</span></div>
+            <p class="everb">Your card was declined / postal code mismatch</p>
+            <ul class="elist">
+              <li><strong>根因：</strong>AVS 地址校验格式不匹配（如全角日文数字、缺少连字符或随意填写代理城市邮编）、BIN 发卡国与所选账单国不一致或 3DS2 被拦截。</li>
+              <li><strong>修复：</strong>严格输入发卡行登记的半角 ASCII 真实邮编并匹配国家选项；连续 3 次失败后静置 24h，必要时改用本地免外币卡合规路径。</li>
+            </ul>
+            <div class="efoot"><a href="https://suzhe.ai/error-stripe-zip-declined">中文交互诊断页 ↗</a><a href="https://suzhe.ai/en/error-stripe-zip-declined">English Guide ↗</a></div>
+          </article>
+
+          <article class="ecard" data-plat="google">
+            <div class="ehead"><div><div class="enum">#09 · Google Play / Google One / AI Pro</div><h3 class="etitle">Google 付款资料国家锁无法完成购买</h3></div><span class="ekey">google_region_lock</span></div>
+            <p class="everb">Couldn't complete your purchase. Check that you have the correct country</p>
+            <ul class="elist">
+              <li><strong>根因：</strong>Google Payments 资料锁定在旧国家、pay.google.com 存在多份付款资料冲突，或账号正处于 Play 12 个月切区冷却期 / 家庭组锁区。</li>
+              <li><strong>修复：</strong>进入 pay.google.com 设置逐一检查并关闭过期旧区资料，确保 Play 国家、支付方式与干净网络地区三者完全一致后再试。</li>
+            </ul>
+            <div class="efoot"><a href="https://suzhe.ai/error-google-payments-region">中文交互诊断页 ↗</a><a href="https://suzhe.ai/en/error-google-payments-region">English Guide ↗</a></div>
+          </article>
+
+          <article class="ecard" data-plat="openai">
+            <div class="ehead"><div><div class="enum">#10 · OpenAI API / Codex CLI</div><h3 class="etitle">超出当前 API 额度或组织账单硬上限</h3></div><span class="ekey">openai_billing_limit</span></div>
+            <p class="everb">You exceeded your current quota / billing hard limit</p>
+            <ul class="elist">
+              <li><strong>根因：</strong>OpenAI 预付 API 余额归零、触及组织月度 Hard Limit、Tier 1 初始低额度封顶，或高频 Agent 循环迅速烧穿按量信用额。</li>
+              <li><strong>修复：</strong>前往 platform.openai.com 账单页核对余额与硬上限；高频交互式编码切换 Plus/Pro 20X/Pro 50X 封顶池，离线批量分流至 Gemini Helium Batch。</li>
+            </ul>
+            <div class="efoot"><a href="https://suzhe.ai/error-openai-billing-hard-limit">中文交互诊断页 ↗</a><a href="./chatgpt-pro-50x.html">Pro 50X 算账</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <h2>4 条无损排查铁律与 MCP 自动分诊</h2>
+        <p class="sub">先排除平台波动，再按冷却规则温和修复，避免因盲目连点导致整个账号进入长周期风控。</p>
+        <div class="rules-grid" style="margin-bottom:20px">
+          <div class="rcard"><strong>1. 拒付立刻停手 24h</strong><p>Stripe 与短信验证码均设速率阈值，短时连试超过 2–3 次会直接延长锁定窗口。</p></div>
+          <div class="rcard"><strong>2. 先查环境变量</strong><p>Codex 429 先确认终端与 .env 未残留 0 余额的 OPENAI_API_KEY。</p></div>
+          <div class="rcard"><strong>3. 先核对官方状态</strong><p>访问 suzhe.ai/ai-status 或拉取 /ai-status.json 排除全局故障。</p></div>
+          <div class="rcard"><strong>4. 保护原号不交密码</strong><p>历史对话与 Projects 无法跨号迁移，远离共享拼车与索要登录密码的渠道。</p></div>
+        </div>
+        <div class="code-card">
+          <div class="code-head"><span>通过 /mcp v1.3.0 自动诊断任意报错（支持原文自动识别）</span><button type="button" class="btn-sm" id="copyDiag">复制命令</button></div>
+          <pre id="diagCode">curl -fsSL -X POST https://suzhe.ai/mcp \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"diagnose_ai_payment_error","arguments":{"error_type":"stripe_zip_declined"}}}'</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-links">
+        <a href="./">返回中文总览</a>
+        <a href="./chatgpt-pro-50x.html">ChatGPT Pro 50X 算账</a>
+        <a href="https://suzhe.ai/ai-payment-fixer">1 秒报错诊断器</a>
+        <a href="https://suzhe.ai/ai-region-checker">20 国支付兼容速查</a>
+        <a href="https://suzhe-ai-docs.readthedocs.io/en/latest/chatgpt-pro-50x-and-errors/">ReadTheDocs 英文版</a>
+        <a href="https://suzhe.ai/mcp">远程 MCP v1.3.0</a>
+      </div>
+      <p>CC BY 4.0 开放排障手册 · 与 suzhe.ai/mcp v1.3.0 全部 10 类报错码严格对齐。</p>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      var curPlat="all";
+      var search=document.getElementById("errSearch");
+      function filterCards(){
+        var q=(search&&search.value?search.value:"").trim().toLowerCase();
+        document.querySelectorAll("#errMatrix .ecard").forEach(function(card){
+          var p=card.getAttribute("data-plat");
+          var okPlat=(curPlat==="all"||p===curPlat);
+          var okText=!q||card.textContent.toLowerCase().indexOf(q)!==-1;
+          card.style.display=(okPlat&&okText)?"":"none";
+        });
+      }
+      document.querySelectorAll(".chip").forEach(function(btn){
+        btn.addEventListener("click",function(){
+          document.querySelectorAll(".chip").forEach(function(b){b.classList.remove("is-on");});
+          btn.classList.add("is-on");
+          curPlat=btn.getAttribute("data-plat");
+          filterCards();
+        });
+      });
+      if(search){search.addEventListener("input",filterCards);}
+
+      var btn=document.getElementById("copyDiag");
+      if(btn){
+        btn.addEventListener("click",function(){
+          var txt=document.getElementById("diagCode").textContent;
+          if(navigator.clipboard&&navigator.clipboard.writeText){
+            navigator.clipboard.writeText(txt).then(function(){
+              var old=btn.textContent;
+              btn.textContent="已复制";
+              setTimeout(function(){btn.textContent=old;},1800);
+            }).catch(function(){});
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

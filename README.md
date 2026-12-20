@@ -1,13 +1,14 @@
 # 2026 全球 AI 订阅与 API 计费指南、Stripe/Google 报错字典与 MCP 速查
 
-[![Last Updated](https://img.shields.io/badge/Last%20Updated-2026--12--19-2563eb?style=flat-square)](https://github.com/suzhe-ai/ai-subscription-billing-guide)
+[![Last Updated](https://img.shields.io/badge/Last%20Updated-2026--12--20-2563eb?style=flat-square)](https://github.com/suzhe-ai/ai-subscription-billing-guide)
+[![Live Chinese Site](https://img.shields.io/badge/Live%20Pages-ZH%20Billing%20Hub-0071e3?style=flat-square)](https://suzhe-ai.github.io/ai-subscription-billing-guide/)
 [![License: CC BY 4.0 / MIT](https://img.shields.io/badge/License-CC%20BY%204.0%20%2B%20MIT-16a34a?style=flat-square)](LICENSE)
-[![Open Pricing Index](https://img.shields.io/badge/Open%20Dataset-CC%20BY%204.0-0ea5e9?style=flat-square)](https://suzhe-ai.github.io/ai-pricing-index/)
-[![Remote MCP](https://img.shields.io/badge/Remote%20MCP-suzhe.ai%2Fmcp-111827?style=flat-square)](https://suzhe.ai/mcp-config-generator)
+[![ReadTheDocs](https://img.shields.io/badge/ReadTheDocs-Open%20Docs-8b5cf6?style=flat-square)](https://suzhe-ai-docs.readthedocs.io/en/latest/)
+[![Remote MCP v1.3.0](https://img.shields.io/badge/Remote%20MCP-v1.3.0%20suzhe.ai%2Fmcp-111827?style=flat-square)](https://suzhe.ai/mcp-config-generator)
 
-> **更新时间**：`2026-12-19` · **仓库定位**：面向中文开发者与工程团队的开源 AI 计费算账基准、跨境支付/账号资格/限流报错速查字典，以及免鉴权只读 MCP 接入手册。文档与数据采用 **CC BY 4.0** 开放许可，代码与配置示例采用 **MIT** 许可。
+> **更新时间**：`2026-12-20` · **在线中文交互站**：**[suzhe-ai.github.io/ai-subscription-billing-guide/](https://suzhe-ai.github.io/ai-subscription-billing-guide/)**（含 [ChatGPT Pro 50X 算账专页](https://suzhe-ai.github.io/ai-subscription-billing-guide/chatgpt-pro-50x.html) 与 [10 大报错矩阵专页](https://suzhe-ai.github.io/ai-subscription-billing-guide/error-codes-2026.html)）· **ReadTheDocs 英文/双语文档**：[suzhe-ai-docs.readthedocs.io](https://suzhe-ai-docs.readthedocs.io/en/latest/) · **Wave-15 主站实测**：[ChatGPT Pro 50X 指南](https://suzhe.ai/chatgpt-pro-50x)。
 >
-> **English Summary**: Open-source engineering reference for December 2026 AI subscription vs. API break-even thresholds (`GPT-6.3 Astra`, `GPT-Live-1.2`, `Gemini Helium`, `Gemini 3.8 Flash` Jan 2027 rate hike, `Google AI Pro / Ultra`, `Claude Pro / Max`, `Cursor / Grok Build`), exact Stripe / Google / OpenAI / Codex CLI `429` error remediation runbooks, compliant region-restricted billing comparisons, and a zero-auth read-only Streamable HTTP MCP endpoint (`https://suzhe.ai/mcp`).
+> **English Summary**: Open-source engineering reference for December 2026 AI subscription vs. API break-even thresholds (`GPT-6.3 Astra`, `GPT-Live-1.2`, **`ChatGPT Pro 50X`** `$500/mo`, `Gemini Helium`, `Gemini 3.8 Flash` Jan 2027 rate hike, `Google AI Pro / Ultra`, `Claude Pro / Max`, `Cursor / Grok Build`), all **10 live `/mcp` v1.3.0** Stripe / Google / Anthropic / Cursor / OpenAI error remediation runbooks, compliant region-restricted billing comparisons, and a zero-auth read-only Streamable HTTP MCP endpoint (`https://suzhe.ai/mcp` v1.3.0).
 
 ## 快速目录
 
@@ -26,7 +27,8 @@
 | 产品 / 模型档位 | 2026-12 官方公开费率 | 核心配额与计费特征 | 真实包月 / API 盈亏拐点 |
 | --- | --- | --- | --- |
 | **ChatGPT Plus**（GPT-6.3 Astra + GPT-Live-1.2） | `$20/月` | 共享 Chat / Work / Codex 5 小时窗口池；默认解锁 **GPT-Live-1.2 全双工实时视频与手机屏幕共享**（Free / Go 仅纯音频 `Quip`） | 日均混合用量超约 **150K Token**，或每月实时视频超 **286 活跃分钟**（按 Live API `$0.07/分` 计）即跑赢按量 API |
-| **ChatGPT Pro 10X / 20X**（Codex Persistent + Skydive） | `$200/月` | 高容量共享池 + 24h Persistent 长程编码 + 10h/周 Skydive；规避 GPT-6.3 Astra 超 272K 上下文后 API 翻倍跳涨 | 日均 **120 次**编码任务（约 `42.8M` Token/月）时裸 API 超 `$232/月`，固定封顶可降本 **50%+** |
+| **ChatGPT Pro 10X / 20X**（Codex Persistent + Skydive） | `$100–$200/月` | 高容量共享池 + 24h Persistent 长程编码 + 5–10h/周 Skydive；规避 GPT-6.3 Astra 超 272K 上下文后 API 翻倍跳涨 | 日均 **120 次**编码任务（约 `42.8M` Token/月）时裸 API 超 `$232/月`，固定封顶可降本 **50%+** |
+| **ChatGPT Pro 50X**（重度并行多 Agent 共享池） | `$500/月` | 50 倍共享容量池，支撑并行 Codex Persistent 与长程 GPT-6.3 Astra 任务；对应 `/mcp` v1.3.0 `pro50x` 预设 | 日均超 **200–300 次**重度编码任务（`103M–155M+` Token/月）时裸 API 飙升至 `$580–$2,160+/月`，固定封顶见 [Pro 50X 算账专页](https://suzhe-ai.github.io/ai-subscription-billing-guide/chatgpt-pro-50x.html) 与 [主站指南](https://suzhe.ai/chatgpt-pro-50x) |
 | **Google AI Pro / Ultra**（含 Veo 3 45K） | Pro `$19.99/月` / Ultra `$249.99/月` | Pro 覆盖个人 Gmail / Gemini 生态与长上下文；Ultra 含 **45,000 月度 Flow AI / Veo 3 视频积分** | 高频 1080p 生成式视频团队使用 Ultra 积分，单条成片成本显著低于按次计费 API |
 | **Gemini Helium API**（标准 / Flex Batch） | 标准 `$1.50 / $7.50` · Batch **`$0.75 / $3.75`**（每百万 Token） | 1M 多模态上下文，全面接替 Hydrogen；默认思考输出 Token 减少 **`>40%`**（极端 `xhigh` 深度推理单次仍可达 ~166K 输出） | 离线批处理、CI 评测与日志抽取走 **Flex/Batch** 叠加 `-40%` 减耗，有效输出成本可压缩近 70% |
 | **Gemini 3.8 Flash API**（2027 调价预警） | **`2027-01-01` 起翻倍至 `$1.50 / $7.50`** | 优惠期于 2026 年底结束，涨价后与 Helium 持平但缺少默认输出减耗优势 | 建议跨年前审计旧配置，将高频后台流水线迁移至 **Gemini Helium Batch（`$0.75 / $3.75`）** |
@@ -53,6 +55,11 @@ AI 平台前端抛出的报错提示普遍高度笼统，盲目在短时间内�
 | `OpenAI phone verification unavailable` | 电信级号段校验拒收 VoIP / 云号码、短窗连发触发 24h 冷却锁、号段国家与高风险共享出口冲突 | ① 连续失败 3 次后静置满 **24 小时**再试；② 更换原生运营商实体手机卡号，避开 VoIP 号段；③ 切换低噪声住宅网络并使用干净浏览器配置 | [中文交互诊断页](https://suzhe.ai/error-openai-phone-verification) |
 | `ChatGPT unusual activity detected` | 共享机房 IP 段信誉分过低、浏览器指纹/WebRTC 泄漏或本机时钟漂移、旧子域 `auth.openai.com` Cookie 冲突 | ① 校准本机系统 NTP 时钟；② 在无扩展无痕窗口彻底清理 `openai.com` 与 `chatgpt.com` Cookie；③ 更换干净住宅出口，避免高频跨国切节点 | [中文交互诊断页](https://suzhe.ai/error-chatgpt-unusual-activity) |
 | `Codex CLI 429 rate limit / insufficient_quota` | 混淆临时并发限流（`rate_limit_exceeded`）与余额耗尽（`insufficient_quota`），或全局 `OPENAI_API_KEY` 覆盖了订阅 OAuth | ① 检查终端是否残留 `OPENAI_API_KEY`（走订阅需先 `unset`）；② 读响应体 `error.code` 与 `retry-after` 头，欠费立即熔断不重试；③ 查全局状态雷达排除官方波动 | [中文交互诊断页](https://suzhe.ai/error-codex-rate-limit-429) · [Codex 429 与 MCP 手册](docs/codex-429-and-mcp.md) |
+| `Your account has been disabled` (`claude_disabled`) | 共享机房 VPN / 频繁跨区切 IP 触发 Anthropic 自动风控、账单国异常或同指纹多号注册 | ① 通过官方支持提交完整账单说明申诉，勿在同 IP 重复开新号；② 固定单一合规住宅区域；③ 开启本地 TOTP 2FA | [中文交互诊断页](https://suzhe.ai/error-claude-organization-disabled) |
+| `Too many free trial accounts used on this machine` (`cursor_trial_limit`) | 同一机器 ID / 系统配置登录过多 Cursor 免费试用账号或免费 Composer 配额用尽 | ① 彻底登出并改用单一合规 Pro/Business 订阅；② 结合日均编码量对比 Codex CLI / Claude Code / Grok Build | [中文交互诊断页](https://suzhe.ai/error-cursor-too-many-free-trials) |
+| `Your card was declined / postal code mismatch` (`stripe_zip_declined`) | AVS 邮编格式不符（非半角 ASCII、缺连字符、错填代理城市）、BIN 国家与账单国不一致或 3DS2 拦截 | ① 填写发卡行登记的半角真实邮编；② 3 次拒付后静置满 24h 防速率锁；③ 必要时切换本地免外币卡合规路径 | [中文交互诊断页](https://suzhe.ai/error-stripe-zip-declined) |
+| `Couldn't complete your purchase. Check that you have the correct country` (`google_region_lock`) | Google Payments 旧国资料锁区、存在多份跨国资料或处于 Play 12 个月切区冷却 | ① 登录 `pay.google.com` 关闭旧区冗余资料；② 保持 Play 国家、支付方式与干净出口三者一致 | [中文交互诊断页](https://suzhe.ai/error-google-payments-region) |
+| `You exceeded your current quota / billing hard limit` (`openai_billing_limit`) | OpenAI 预付 API 余额归零、触及组织月度硬上限或重度 Agent 循环耗尽信用额 | ① 登录 `platform.openai.com` 核对余额与 Hard Limit；② 重度交互开发切 Pro 20X/50X 封顶池，离线批量分流 Gemini Helium Batch | [中文交互诊断页](https://suzhe.ai/error-openai-billing-hard-limit) · [10 大报错全页](https://suzhe-ai.github.io/ai-subscription-billing-guide/error-codes-2026.html) |
 
 ---
 
@@ -78,9 +85,9 @@ AI 平台前端抛出的报错提示普遍高度笼统，盲目在短时间内�
 
 ## 四、开发者零安装免费只读 MCP 与实用工具箱
 
-### 1. 免鉴权只读远程 Streamable HTTP MCP 端点
+### 1. 免鉴权只读远程 Streamable HTTP MCP 端点（`v1.3.0`）
 
-在编写脚本或排查限流前，可直接将公共只读远程端点 **`https://suzhe.ai/mcp`** 接入编码 Agent——零安装、零 API Key、零用户日志，实时提供 4 个只读工具（`compare_ai_plans`、`check_ai_service_status`、`get_live_ai_catalog`、`diagnose_ai_payment_error`）：
+在编写脚本或排查限流前，可直接将公共只读远程端点 **`https://suzhe.ai/mcp`**（**`v1.3.0`**，Official MCP Registry ID：`io.github.suzhe-ai/ai-pricing-mcp`）接入编码 Agent——零安装、零 API Key、零用户日志，实时提供 4 个只读工具（`compare_ai_plans` 含 **`pro50x`** 与 `helium_batch` 预设、`check_ai_service_status`、`get_live_ai_catalog`、`diagnose_ai_payment_error` 覆盖全部 **10 大报错码**）：
 
 ```bash
 # Claude Code 一行免安装直连
@@ -121,8 +128,10 @@ curl -fsSL https://suzhe.ai/ai-status.json | jq '{overall, generatedAtUtc, servi
 
 ---
 
-## 五、深度排障手册与开放许可
+## 五、在线站点、深度排障手册与开放许可
 
+- **在线 GitHub Pages 中文站**：[https://suzhe-ai.github.io/ai-subscription-billing-guide/](https://suzhe-ai.github.io/ai-subscription-billing-guide/)（[Pro 50X 算账页](https://suzhe-ai.github.io/ai-subscription-billing-guide/chatgpt-pro-50x.html) · [10 大报错矩阵页](https://suzhe-ai.github.io/ai-subscription-billing-guide/error-codes-2026.html)）
+- **ReadTheDocs 英文/双语开放文档**：[https://suzhe-ai-docs.readthedocs.io/en/latest/](https://suzhe-ai-docs.readthedocs.io/en/latest/)（含 [ChatGPT Pro 50X & 10 Error Codes](https://suzhe-ai-docs.readthedocs.io/en/latest/chatgpt-pro-50x-and-errors/)）
 - [docs/stripe-error-codes.md](docs/stripe-error-codes.md) — 中英双语 Stripe 拒付码与 3DS2 / BIN / MCC 深度排查手册
 - [docs/google-ai-pro-eligibility.md](docs/google-ai-pro-eligibility.md) — Google AI Pro / Ultra 资格限制、付款资料国家锁与家庭组排障手册
 - [docs/codex-429-and-mcp.md](docs/codex-429-and-mcp.md) — Codex CLI 429 / `insufficient_quota`、`OPENAI_API_KEY` 陷阱与远程 `https://suzhe.ai/mcp` 接入教程
