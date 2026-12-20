@@ -1,33 +1,30 @@
-# 2026 AI 订阅计费基准与 10 大支付报错诊断中心 (SuZhe AI Chinese Billing Guide)
+# 2026 AI 订阅计费基准、API 定价与支付报错诊断中心 (SuZhe AI Chinese Billing Guide)
 
 > Last updated: 2026-12-20 | Hosted at `https://suzhe-ai.github.io/ai-subscription-billing-guide/` | License: CC BY 4.0 / MIT
 
 ## Summary
-Chinese-language engineering hub comparing 2026–2027 AI subscription tiers vs. pay-as-you-go API break-even thresholds (ChatGPT Plus $20, ChatGPT Pro 10X/20X $100–$200, ChatGPT Pro 50X $500, Google AI Pro / Gemini Helium Standard & Flex/Batch, Google AI Ultra / Veo 3 45K, Claude Pro / Max, xAI Grok Build, Cursor) and documenting all 10 live `/mcp` v1.3.0 payment, region eligibility, verification, and Codex 429 diagnostic codes.
+Chinese-language engineering hub comparing December 20, 2026 AI API rates (OpenAI GPT-6.3 Astra / 6.2 Sol / 6.1 Terra / 6 Luna with 272K 2x cliff, Anthropic Claude Fable 5.2 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5 with 1.25x cache write -> 21.74% breakeven & 1.1x US inference_geo, Google Gemini 4 Carbon / Neon / Helium -40% thinking tokens & Batch 50% off + Jan 1 2027 Gemini 3.8 Flash 2x hike, xAI Grok Build API), subscription tiers vs. solo-vs-shared daily economics (ChatGPT Plus $20, Pro 10X/20X/50X, Google AI Ultra Veo 3 45K, Grok), payment/region/rate-limit diagnostics, and the zero-auth read-only Remote MCP endpoint.
 
 ## Satellite Pages
 - Chinese Billing & Diagnostics Hub: https://suzhe-ai.github.io/ai-subscription-billing-guide/
+- Dec 2026 AI API Pricing, Prompt Cache & Batch Calculator (ZH): https://suzhe-ai.github.io/ai-subscription-billing-guide/api-pricing-2026.html
+- Shared Account vs. Official Solo Subscription Risk & Daily Cost Guide (ZH): https://suzhe-ai.github.io/ai-subscription-billing-guide/shared-vs-solo.html
 - ChatGPT Pro 50X ($500/mo) vs. Raw API Benchmark (ZH): https://suzhe-ai.github.io/ai-subscription-billing-guide/chatgpt-pro-50x.html
-- 10 Major Stripe/Google/OpenAI/Claude/Cursor Error Matrix (ZH): https://suzhe-ai.github.io/ai-subscription-billing-guide/error-codes-2026.html
+- Payment, Region & Rate-Limit Error Matrix (ZH): https://suzhe-ai.github.io/ai-subscription-billing-guide/error-codes-2026.html
 - Sitemap XML: https://suzhe-ai.github.io/ai-subscription-billing-guide/sitemap.xml
 
-## Live Canonical & Machine-Readable Endpoints
-- Remote Streamable HTTP MCP v1.3.0 (Zero-Auth, Read-Only): https://suzhe.ai/mcp
-- Official MCP Registry (`io.github.suzhe-ai/ai-pricing-mcp`): https://registry.modelcontextprotocol.io/v0/servers?search=suzhe
+## Canonical Main Portal (`suzhe.ai`) & Sister Properties
+- Dec 2026 AI API Pricing & Batch Calculator (ZH / EN): https://suzhe.ai/ai-api-pricing | https://suzhe.ai/en/ai-api-pricing
+- Shared vs. Solo Subscription Risk & Daily Cost Calculator (ZH / EN): https://suzhe.ai/ai-subscription-sharing-vs-solo | https://suzhe.ai/en/ai-subscription-sharing-vs-solo
+- Claude 5 vs. GPT-6 vs. Gemini 4 Head-to-Head (ZH / EN): https://suzhe.ai/claude-5-vs-gpt-6-vs-gemini-4 | https://suzhe.ai/en/claude-5-vs-gpt-6-vs-gemini-4
+- AI Context Window & Prompt Cache ROI Calculator (ZH / EN): https://suzhe.ai/ai-context-window-calculator | https://suzhe.ai/en/ai-context-window-calculator
 - ChatGPT Pro 50X Canonical Guide (ZH / EN): https://suzhe.ai/chatgpt-pro-50x | https://suzhe.ai/en/chatgpt-pro-50x
-- ReadTheDocs Open Documentation: https://suzhe-ai-docs.readthedocs.io/en/latest/
-- Open AI Pricing Index (CC BY 4.0 JSON/CSV): https://suzhe-ai.github.io/ai-pricing-index/
+- 1-Second Payment Error Fixer (ZH / EN): https://suzhe.ai/ai-payment-fixer | https://suzhe.ai/en/ai-payment-fixer
+- Remote Streamable HTTP MCP (Zero-Auth, Read-Only): https://suzhe.ai/mcp
+- Official MCP Registry (`io.github.suzhe-ai/ai-pricing-mcp`): https://registry.modelcontextprotocol.io/v0/servers?search=suzhe
+- ReadTheDocs Open Documentation (DR 93): https://suzhe-ai-docs.readthedocs.io/en/latest/
+- Satellite #1 — AI Dev Setup & Troubleshooting Guide: https://suzhe-ai.github.io/ai-dev-setup-guide/
+- Satellite #2 — Open AI Pricing Index (CC BY 4.0 JSON/CSV): https://suzhe-ai.github.io/ai-pricing-index/
+- Satellite #4 — 23 AI Error Codes Reference: https://suzhe-ai.github.io/ai-error-codes-reference/
 - Live 15-Min Service Status JSON: https://suzhe.ai/ai-status.json
 - Live OfferCatalog JSON: https://suzhe.ai/ai-catalog.json
-
-## All 10 Live `/mcp` v1.3.0 Error Guides (ZH)
-- `card_not_supported`: https://suzhe.ai/error-card-not-supported
-- `gemini_not_eligible`: https://suzhe.ai/error-gemini-not-eligible
-- `openai_phone_verification`: https://suzhe.ai/error-openai-phone-verification
-- `chatgpt_unusual_activity`: https://suzhe.ai/error-chatgpt-unusual-activity
-- `codex_429`: https://suzhe.ai/error-codex-rate-limit-429
-- `claude_disabled`: https://suzhe.ai/error-claude-organization-disabled
-- `cursor_trial_limit`: https://suzhe.ai/error-cursor-too-many-free-trials
-- `stripe_zip_declined`: https://suzhe.ai/error-stripe-zip-declined
-- `google_region_lock`: https://suzhe.ai/error-google-payments-region
-- `openai_billing_limit`: https://suzhe.ai/error-openai-billing-hard-limit

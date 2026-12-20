@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="msvalidate.01" content="AF6DAA3E4FF143AD957E57E4B949A0F9" />
+  <title>2026年12月主流 AI API 定价总表、Prompt Cache 盈亏与 Batch 算账指南 — SuZhe AI 中文开源基准</title>
+  <meta name="description" content="2026 年 12 月 20 日四大厂商最新 API 费率全表：OpenAI GPT-6.3 Astra/6.2 Sol/6.1 Terra/6 Luna（含 272K 2x 长上下文悬崖）、Anthropic Claude Fable 5.2/Opus 5.5/Sonnet 5.5/Haiku 5.5（1.25x 缓存写入与 21.74% 盈亏线、1.1x 美区 inference_geo）、Google Gemini 4 Carbon/Neon/Helium（-40% 输出与 Batch 5 折，元旦 3.8 Flash 翻倍预警）及 xAI Grok Build。" />
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large" />
+  <link rel="canonical" href="https://suzhe-ai.github.io/ai-subscription-billing-guide/api-pricing-2026.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:title" content="2026年12月主流 AI API 定价总表与 Prompt Cache / Batch 算账指南" />
+  <meta property="og:description" content="横向核对 GPT-6、Claude 5、Gemini 4 与 Grok Build 全部官方每百万 Token 单价，内置 272K 悬崖、21.74% 缓存拐点与 1.1x 美区推理交互算账器。" />
+  <meta property="og:url" content="https://suzhe-ai.github.io/ai-subscription-billing-guide/api-pricing-2026.html" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"2026年12月主流 AI API 定价总表、Prompt Cache 盈亏与 Batch 算账指南","datePublished":"2026-12-20","dateModified":"2026-12-20","inLanguage":"zh-CN","author":{"@type":"Organization","name":"SuZhe AI","url":"https://suzhe.ai"},"mainEntityOfPage":"https://suzhe-ai.github.io/ai-subscription-billing-guide/api-pricing-2026.html","about":["GPT-6.3 Astra API Pricing","Claude 5 Sonnet 5.5 Opus 5.5 Fable 5.2","Gemini 4 Helium Batch","Prompt Caching 21.74% Breakeven","Grok Build API"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Anthropic Claude 5 开启 Prompt Caching 为什么命中率低于 21.74% 反而更贵？","acceptedAnswer":{"@type":"Answer","text":"Claude 5 的 5 分钟缓存写入按基础输入单价的 1.25 倍计费，缓存读取按 0.10 倍计费。当命中率为 h 时，等效输入倍率为 1.25 - 1.15h；令其等于 1.00 可得精确盈亏临界点为 0.25 / 1.15 ≈ 21.74%。如果工作流高度碎片化导致命中率低于 21.74%，开启缓存会产生净亏损。"}},{"@type":"Question","name":"GPT-6.3 Astra 的 272K 长上下文悬崖怎么触发？","acceptedAnswer":{"@type":"Answer","text":"GPT-6.3 Astra 标准单价为输入 $8.00 / 缓存 $0.40 / 输出 $40.00（每百万 Token）。一旦单次请求输入超过 272,000 Token，整笔请求触发 2 倍长上下文阶梯价（输入 $16.00 / 缓存 $0.80 / 输出 $80.00）。高频长上下文多文件重构建议拆分上下文或改用固定封顶的 ChatGPT Pro 20X / 50X 订阅。"}},{"@type":"Question","name":"2027 年 1 月 1 日 Gemini 3.8 Flash 涨价后如何平滑迁移？","acceptedAnswer":{"@type":"Answer","text":"Gemini 3.8 Flash 优惠费率将于 2027 年 1 月 1 日翻倍至 $1.50 输入 / $7.50 输出（每百万 Token），与 Gemini Helium 标准价持平但缺少 Helium 默认减少超 40% 思考输出 Token 的效率红利。异步后台流水线可直接迁移至 Gemini Helium Flex/Batch（$0.75 / $3.75 且叠加 -40% 输出）。"}}]}</script>
+  <style>
+    :root{--bg:#ffffff;--canvas:#f5f5f7;--ink:#1d1d1f;--ink-2:#424245;--muted:#6e6e73;--line:#e8e8ed;--line-strong:#d2d2d7;--blue:#0071e3;--blue-h:#0077ed;--ok:#1d7d38;--warn:#b64400;--mono:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","SF Pro Text","Segoe UI",sans-serif}
+    *{box-sizing:border-box}
+    html{background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+    body{margin:0;font:400 15.5px/1.68 var(--sans);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+    a{color:var(--blue);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid rgba(0,0,0,.07)}
+    .nav-in{max-width:1060px;margin:0 auto;padding:0 22px;height:54px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:15px;color:var(--ink);letter-spacing:-.015em;white-space:nowrap}
+    .brand-dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(29,125,56,.18)}
+    .nav-links{display:flex;align-items:center;gap:16px;font-size:13.5px;overflow-x:auto}
+    .nav-links a{color:var(--muted);white-space:nowrap}
+    .nav-links a:hover,.nav-links a.is-cur{color:var(--ink);font-weight:600;text-decoration:none}
+    .wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+    .hero{padding:52px 0 38px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:980px;background:var(--canvas);border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--ink-2);margin-bottom:16px}
+    h1{margin:0 0 14px;font-size:clamp(28px,4vw,42px);line-height:1.16;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+    .lead{margin:0 0 24px;font-size:17px;line-height:1.65;color:var(--muted);max-width:840px}
+    .actions{display:flex;flex-wrap:wrap;gap:10px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 18px;border-radius:980px;font-size:14px;font-weight:500;cursor:pointer;border:1px solid transparent;transition:all .16s ease}
+    .btn-primary{background:var(--blue);color:#fff}
+    .btn-primary:hover{background:var(--blue-h);text-decoration:none}
+    .btn-ghost{background:var(--canvas);color:var(--ink);border-color:var(--line)}
+    .btn-ghost:hover{background:#e8e8ed;text-decoration:none}
+    .kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+    .kpi{background:var(--canvas);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+    .kpi-label{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px}
+    .kpi-val{font-family:var(--mono);font-size:23px;font-weight:700;color:var(--ink);line-height:1.2}
+    .kpi-sub{font-size:12.5px;color:var(--muted);margin-top:5px}
+    .band{padding:46px 0;border-top:1px solid var(--line)}
+    .band-alt{background:var(--canvas)}
+    h2{margin:0 0 8px;font-size:clamp(22px,2.8vw,28px);letter-spacing:-.02em;line-height:1.28}
+    .sub{margin:0 0 20px;color:var(--muted);font-size:15px}
+    .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+    .chip{padding:7px 14px;border-radius:980px;border:1px solid var(--line-strong);background:#fff;color:var(--ink-2);font-size:13px;font-weight:500;cursor:pointer;transition:all .15s ease}
+    .chip.is-on{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:18px}
+    table{width:100%;border-collapse:collapse;font-size:13.8px;min-width:780px}
+    th,td{padding:13px 15px;text-align:left;border-bottom:1px solid #f0f0f3;vertical-align:top}
+    th{background:#fafafa;font-size:12.5px;font-weight:600;color:var(--muted)}
+    tr:last-child td{border-bottom:none}
+    .mono{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+    .num{text-align:right}
+    .pill{display:inline-block;padding:2px 8px;border-radius:6px;background:var(--canvas);border:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+    .pill-warn{background:#fff4ec;border-color:#f4c7a3;color:var(--warn)}
+    .calc-box{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:start}
+    .ctrl-group{margin-bottom:16px}
+    .range-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;font-size:14px;font-weight:600}
+    input[type="range"]{width:100%;accent-color:var(--blue);cursor:pointer}
+    .toggle-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px;font-size:13.5px;color:var(--ink-2)}
+    .toggle-row label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+    .calc-out{background:var(--canvas);border-radius:16px;padding:18px 20px}
+    .calc-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+    .calc-row:last-child{border-bottom:none}
+    .alert-note{margin-top:12px;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:13px;color:var(--ink-2)}
+    .alert-note.is-warn{background:#fff7f0;border-color:#f4c7a3;color:var(--warn)}
+    .cards-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+    .card h3{margin:0 0 8px;font-size:16.5px;color:var(--ink)}
+    .card p{margin:0;font-size:14px;color:var(--ink-2)}
+    .faq-list{display:grid;gap:12px}
+    .faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+    .faq-item h3{margin:0 0 6px;font-size:15.5px;color:var(--ink)}
+    .faq-item p{margin:0;font-size:14px;color:var(--muted)}
+    footer{padding:36px 0 56px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+    .foot-links{display:flex;flex-wrap:wrap;gap:10px 18px;margin-bottom:12px}
+    @media (max-width:860px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.calc-box,.cards-2{grid-template-columns:1fr}}
+    @media (max-width:560px){.wrap,.nav-in{padding:0 16px}.hero{padding:34px 0 26px}.kpi-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-in">
+      <a class="brand" href="./"><span class="brand-dot" aria-hidden="true"></span><span>AI 订阅计费与排障指南</span></a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="./">总览基准</a>
+        <a class="is-cur" href="./api-pricing-2026.html">2026 API 定价</a>
+        <a href="./shared-vs-solo.html">合租 vs 独享</a>
+        <a href="./chatgpt-pro-50x.html">Pro 50X 算账</a>
+        <a href="./error-codes-2026.html">报错字典</a>
+        <a href="https://suzhe.ai/ai-api-pricing">SuZhe AI ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">2026-12-20 实测核验 · GPT-6 / Claude 5 / Gemini 4 / Grok Build · CC BY 4.0</div>
+        <h1>2026年12月主流 AI API 定价总表与缓存 / Batch 精算</h1>
+        <p class="lead">完整对照 OpenAI GPT-6、Anthropic Claude 5、Google Gemini 4 与 xAI Grok Build 四大阵营最新官方每百万 Token 单价，量化 272K 长上下文 2 倍跳价、Anthropic 21.74% 缓存盈亏临界点、1.1x 美区 inference_geo 以及 2027 元旦 Gemini 3.8 Flash 翻倍涨价影响。</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://suzhe.ai/ai-api-pricing">打开主站交互式 API 账单计算器 ↗</a>
+          <a class="btn btn-ghost" href="https://suzhe.ai/claude-5-vs-gpt-6-vs-gemini-4">Claude 5 vs GPT-6 vs Gemini 4 横评 ↗</a>
+          <a class="btn btn-ghost" href="https://suzhe.ai/ai-context-window-calculator">长上下文与缓存 ROI 计算器 ↗</a>
+          <a class="btn btn-ghost" href="https://suzhe-ai.github.io/ai-pricing-index/">Open Pricing Index 数据集 ↗</a>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-label">GPT-6.3 Astra 长上下文悬崖</div><div class="kpi-val">&gt;272K = 2x</div><div class="kpi-sub">单次输入超 272K Token 直接由 $8/$40 跳至 $16/$80</div></div>
+          <div class="kpi"><div class="kpi-label">Claude 5 缓存盈亏拐点</div><div class="kpi-val">21.74%</div><div class="kpi-sub">1.25x 写入 + 0.10x 读取，低于 21.74% 命中率即亏损</div></div>
+          <div class="kpi"><div class="kpi-label">Gemini Helium 有效输出</div><div class="kpi-val">-40% Token</div><div class="kpi-sub">标准 $1.50/$7.50，Batch 半价 $0.75/$3.75 叠加减耗</div></div>
+          <div class="kpi"><div class="kpi-label">2027-01-01 调价预警</div><div class="kpi-val">3.8 Flash 2x</div><div class="kpi-sub">元旦起由 $0.75/$3.75 翻倍至 $1.50/$7.50，建议速迁</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="pricing-table">
+      <div class="wrap">
+        <h2>一、四大厂商 13 档主流模型官方费率总表（USD / 1M Tokens）</h2>
+        <p class="sub">全部单价均核对至 2026 年 12 月 20 日公开价目；英文完整版见 <a href="https://suzhe-ai-docs.readthedocs.io/en/latest/api-pricing-dec-2026/">ReadTheDocs API 定价文档 ↗</a> 与 <a href="https://suzhe.ai/en/ai-api-pricing">suzhe.ai/en/ai-api-pricing ↗</a>。</p>
+        <div class="filters" role="group" aria-label="厂商筛选">
+          <button type="button" class="chip is-on" data-v="all">全部 13 档</button>
+          <button type="button" class="chip" data-v="openai">OpenAI GPT-6</button>
+          <button type="button" class="chip" data-v="anthropic">Anthropic Claude 5</button>
+          <button type="button" class="chip" data-v="google">Google Gemini 4</button>
+          <button type="button" class="chip" data-v="xai">xAI Grok</button>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>厂商与模型</th><th class="num">标准输入 / 缓存读</th><th class="num">标准输出</th><th class="num">Batch 5 折（入/出）</th><th>关键计费特性与迁移建议</th></tr>
+            </thead>
+            <tbody id="apiRows">
+              <tr data-v="openai"><td><strong>OpenAI GPT-6.3 Astra</strong><br><span class="pill pill-warn">&gt;272K 触发 2x 悬崖</span></td><td class="mono num">$8.00 / $0.40</td><td class="mono num">$40.00</td><td class="mono num">$4.00 / $20.00</td><td>95% 缓存折扣；单次输入超 272K 全额升至 $16 / $80，长程重构优先用 Pro 20X / 50X 封顶</td></tr>
+              <tr data-v="openai"><td><strong>OpenAI GPT-6.2 Sol</strong></td><td class="mono num">$2.00 / $0.10</td><td class="mono num">$10.00</td><td class="mono num">$1.00 / $5.00</td><td>日常开发与多步代理均衡主力，输入与 Claude Sonnet 5.5 持平且缓存低至 5%</td></tr>
+              <tr data-v="openai"><td><strong>OpenAI GPT-6.1 Terra</strong></td><td class="mono num">$1.00 / $0.10</td><td class="mono num">$5.00</td><td class="mono num">$0.50 / $2.50</td><td>轻量结构化抽取、表单校验与低延迟客服工单路由主力</td></tr>
+              <tr data-v="openai"><td><strong>OpenAI GPT-6 Luna</strong></td><td class="mono num">$0.10 / $0.01</td><td class="mono num">$0.50</td><td class="mono num">$0.05 / $0.25</td><td>海量分类、日志标注与前置意图过滤超低价档</td></tr>
+              <tr data-v="anthropic"><td><strong>Claude Fable 5.2（Mythos 5.2）</strong><br><span class="pill">美区 geo 1.1x</span></td><td class="mono num">$8.00 / $0.80</td><td class="mono num">$40.00</td><td class="mono num">$4.00 / $20.00</td><td>Anthropic 旗舰推理档；缓存写 1.25x / 读 0.10x（21.74% 拐点）；指定纯美区 inference_geo 乘 1.1x</td></tr>
+              <tr data-v="anthropic"><td><strong>Claude Opus 5.5</strong><br><span class="pill">较 4.5 直降 73%</span></td><td class="mono num">$4.00 / $0.40</td><td class="mono num">$20.00</td><td class="mono num">$2.00 / $10.00</td><td>较旧版 Opus 4.5（$15/$75）大幅降价，复杂架构设计与跨模块审计性价比跃升</td></tr>
+              <tr data-v="anthropic"><td><strong>Claude Sonnet 5.5</strong><br><span class="pill">较 4.5 直降 33%</span></td><td class="mono num">$2.00 / $0.20</td><td class="mono num">$10.00</td><td class="mono num">$1.00 / $5.00</td><td>Claude Code 与日常工程核心主力；缓存命中率超 50% 后实际输入折合不到 $1.35/1M</td></tr>
+              <tr data-v="anthropic"><td><strong>Claude Haiku 5.5</strong></td><td class="mono num">$0.10 / $0.01</td><td class="mono num">$0.50</td><td class="mono num">$0.05 / $0.25</td><td>极速低延迟摘要、语法检查与工具调用前置分发</td></tr>
+              <tr data-v="google"><td><strong>Gemini 4 Carbon（Argon）</strong></td><td class="mono num">$4.00 / $0.40</td><td class="mono num">$20.00</td><td class="mono num">$2.00 / $10.00</td><td>2026 年 12 月生效的高容量旗舰档，面向多模态长文与百万级上下文推理</td></tr>
+              <tr data-v="google"><td><strong>Gemini 4 Neon</strong></td><td class="mono num">$3.00 / $0.30</td><td class="mono num">$15.00</td><td class="mono num">$1.50 / $7.50</td><td>Google 高强度软件工程、代码生成与多仓重构主力模型</td></tr>
+              <tr data-v="google"><td><strong>Gemini Helium（4 Hydrogen 迭代）</strong><br><span class="pill">输出默认 -40%</span></td><td class="mono num">$1.50 / $0.15</td><td class="mono num">$7.50</td><td class="mono num">$0.75 / $3.75</td><td>默认思考输出 Token 减少超 40%，叠加 Flex/Batch 5 折后离线批处理总成本全场最低</td></tr>
+              <tr data-v="google"><td><strong>Gemini 3.8 Flash</strong><br><span class="pill pill-warn">2027-01-01 翻倍</span></td><td class="mono num">$0.75 / $0.075</td><td class="mono num">$3.75</td><td class="mono num">$0.375 / $1.875</td><td>元旦起标准价翻倍至 $1.50 / $7.50；现有产线建议在年底前切换 Gemini Helium 或 Batch</td></tr>
+              <tr data-v="xai"><td><strong>xAI Grok Build API</strong></td><td class="mono num">$3.00 / $0.30</td><td class="mono num">$15.00</td><td class="mono num">$1.50 / $7.50</td><td>面向 IDE 与实时 X 情报检索的工程 API，配套消费级订阅见 X Premium / SuperGrok</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="roi-calc">
+      <div class="wrap">
+        <h2>二、30 天上下文悬崖与缓存 ROI 实时测算器</h2>
+        <p class="sub">同步 <code>/mcp</code> v1.4.0 <code>calculate_context_cache_roi</code> 算法口径：实时检测 272K 悬崖与 21.74% 缓存盈亏线。完整多维度测算见 <a href="https://suzhe.ai/ai-context-window-calculator">主站长上下文计算器 ↗</a>。</p>
+        <div class="calc-box">
+          <div>
+            <div class="ctrl-group">
+              <div class="range-head"><label for="cIn">单次平均输入 Token（触发 272K 悬崖检测）</label><span class="mono" id="vIn">20,000</span></div>
+              <input id="cIn" type="range" min="2000" max="360000" step="2000" value="20000" />
+            </div>
+            <div class="ctrl-group">
+              <div class="range-head"><label for="cOut">单次平均输出 Token</label><span class="mono" id="vOut">3,000</span></div>
+              <input id="cOut" type="range" min="500" max="16000" step="500" value="3000" />
+            </div>
+            <div class="ctrl-group">
+              <div class="range-head"><label for="cCalls">每日调用次数（按 30 天核算）</label><span class="mono" id="vCalls">120 次/天</span></div>
+              <input id="cCalls" type="range" min="10" max="400" step="10" value="120" />
+            </div>
+            <div class="ctrl-group">
+              <div class="range-head"><label for="cHit">Prompt Cache 命中率（Claude 盈亏线 21.74%）</label><span class="mono" id="vHit">60%</span></div>
+              <input id="cHit" type="range" min="0" max="95" step="5" value="60" />
+            </div>
+            <div class="toggle-row">
+              <label><input type="checkbox" id="cUsGeo" /> 启用 Anthropic 纯美区 inference_geo（×1.10）</label>
+            </div>
+          </div>
+          <div class="calc-out">
+            <div class="calc-row"><span>GPT-6.3 Astra（含 95% 缓存与 272K 检测）</span><strong class="mono" id="oAstra">$0.00 / 月</strong></div>
+            <div class="calc-row"><span>Claude Fable 5.2（1.25x 写 / 0.10x 读）</span><strong class="mono" id="oFable">$0.00 / 月</strong></div>
+            <div class="calc-row"><span>Claude Sonnet 5.5（工程主力）</span><strong class="mono" id="oSonnet">$0.00 / 月</strong></div>
+            <div class="calc-row"><span>Gemini Helium 标准（-40% 思考输出）</span><strong class="mono" id="oHelium">$0.00 / 月</strong></div>
+            <div class="calc-row"><span>Gemini Helium Batch（5 折 + -40% 输出）</span><strong class="mono" id="oBatch">$0.00 / 月</strong></div>
+            <div class="calc-row"><span>推荐落地方案</span><strong id="oRec" style="color:var(--ok)">测算中</strong></div>
+            <div class="alert-note" id="oWarn">当前输入未触及 272K 悬崖，且缓存命中率高于 Claude 21.74% 盈亏线。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt">
+      <div class="wrap">
+        <h2>三、2026 年底 4 条 API 降本工程准则</h2>
+        <p class="sub">在包月订阅与按量 API 之间合理切分流量，通常能把月度总支出压低 45%–70%。</p>
+        <div class="cards-2">
+          <article class="card">
+            <h3>1. 严防 GPT-6.3 Astra 272K 翻倍悬崖</h3>
+            <p>跨仓库对话若不定期压缩上下文，一旦跨过 272,000 Token 阈值，输入与输出单价同步翻倍（$16/$80）。交互式长对话强烈建议落在 ChatGPT Pro 20X / 50X 封顶池内执行。</p>
+          </article>
+          <article class="card">
+            <h3>2. 命中率低于 21.74% 切勿盲开 Claude 缓存</h3>
+            <p>Anthropic 缓存写入需付 1.25 倍基础输入费，只有系统提示词与公共上下文前缀稳定复用、命中率持续高于 21.74% 时才能跑出正收益；同时除非合规强制要求，否则避免无意开启 1.1x 美区 inference_geo。</p>
+          </article>
+          <article class="card">
+            <h3>3. 元旦前完成 Gemini 3.8 Flash 迁移</h3>
+            <p>2027 年 1 月 1 日起 Gemini 3.8 Flash 优惠到期翻倍至 $1.50/$7.50。对延迟不敏感的日志清洗、夜间测试与文档摘要应立刻迁移至 Gemini Helium Batch（$0.75/$3.75 且少吐 40%+ 思考输出）。</p>
+          </article>
+          <article class="card">
+            <h3>4. 交互封顶 + 离线 Batch 混合架构</h3>
+            <p>个人与重度开发者的交互式编程走固定包月订阅（如 ChatGPT Plus / Pro 20X / 50X、Claude Max），把确定性后台流水线交给 Gemini Helium Batch 或 GPT-6.2 Sol Batch，彻底消除账单失控风险。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <h2>四、高频疑问解答</h2>
+        <div class="faq-list">
+          <article class="faq-item">
+            <h3>Anthropic Claude 5 缓存盈亏线 21.74% 是怎么推导的？</h3>
+            <p>设缓存命中率为 h，则每次调用的等效输入费率倍率为 (1 - h) × 1.25 + h × 0.10 = 1.25 - 1.15h。令 1.25 - 1.15h = 1.00，得 h = 0.25 / 1.15 ≈ 21.74%。命中率达到 70% 时，等效输入降至 0.445x（省 55.5%）。</p>
+          </article>
+          <article class="faq-item">
+            <h3>GPT-6.2 Sol、Claude Sonnet 5.5 与 Gemini 4 Neon 如何选型？</h3>
+            <p>GPT-6.2 Sol（$2/$10）和 Claude Sonnet 5.5（$2/$10）标价一致，前者缓存读折扣高达 95%（$0.10），后者在多文件代码重构中生态成熟；Gemini 4 Neon（$3/$15）与 Helium（$1.50/$7.50，输出 -40%）适合大上下文和多模态场景。详见 <a href="https://suzhe.ai/claude-5-vs-gpt-6-vs-gemini-4">三大旗舰横向对比 ↗</a>。</p>
+          </article>
+          <article class="faq-item">
+            <h3>个人独享订阅和多人合租拼车哪个更划算？</h3>
+            <p>若涉及私有代码库、高频 Codex CLI 或固定工作节奏，多人合租会在高峰期瞬间抽干 5 小时滑动池且放大停用风险。具体日均摊算与风险拆解请查看 <a href="./shared-vs-solo.html">合租拼车 vs 官方原号独享精算页</a> 或 <a href="https://suzhe.ai/ai-subscription-sharing-vs-solo">主站独享对比工具 ↗</a>。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-links">
+        <a href="./">中文总览</a>
+        <a href="./shared-vs-solo.html">合租 vs 独享精算</a>
+        <a href="./chatgpt-pro-50x.html">ChatGPT Pro 50X 算账</a>
+        <a href="./error-codes-2026.html">报错字典</a>
+        <a href="https://suzhe.ai/ai-api-pricing">SuZhe AI API 定价主站</a>
+        <a href="https://suzhe.ai/claude-5-vs-gpt-6-vs-gemini-4">Claude 5 vs GPT-6 vs Gemini 4</a>
+        <a href="https://suzhe.ai/ai-context-window-calculator">长上下文计算器</a>
+        <a href="https://suzhe-ai-docs.readthedocs.io/en/latest/api-pricing-dec-2026/">ReadTheDocs 英文文档</a>
+        <a href="https://suzhe-ai.github.io/ai-pricing-index/">Open Pricing Index</a>
+        <a href="https://suzhe-ai.github.io/ai-dev-setup-guide/">AI Dev Setup Guide</a>
+        <a href="https://suzhe-ai.github.io/ai-error-codes-reference/">23-Error Reference</a>
+        <a href="https://suzhe.ai/mcp">远程 MCP</a>
+      </div>
+      <p>CC BY 4.0 开放计费基准 · 2026-12-20 核验更新，涉及品牌商标归各自权利方所有。</p>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      document.querySelectorAll(".chip").forEach(function(btn){
+        btn.addEventListener("click",function(){
+          document.querySelectorAll(".chip").forEach(function(b){b.classList.remove("is-on");});
+          btn.classList.add("is-on");
+          var v=btn.getAttribute("data-v");
+          document.querySelectorAll("#apiRows tr").forEach(function(tr){
+            tr.style.display=(v==="all"||tr.getAttribute("data-v")===v)?"":"none";
+          });
+        });
+      });
+
+      var sIn=document.getElementById("cIn");
+      var sOut=document.getElementById("cOut");
+      var sCalls=document.getElementById("cCalls");
+      var sHit=document.getElementById("cHit");
+      var sGeo=document.getElementById("cUsGeo");
+
+      function fmt(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" / 月";}
+
+      function calc(){
+        var inTok=Number(sIn.value)||20000;
+        var outTok=Number(sOut.value)||3000;
+        var calls=Number(sCalls.value)||120;
+        var hit=(Number(sHit.value)||0)/100;
+        var geo=sGeo&&sGeo.checked?1.1:1.0;
+        var runs=calls*30;
+        var inM=(inTok*runs)/1000000;
+        var outM=(outTok*runs)/1000000;
+
+        var cliff=inTok>272000;
+        var astraMult=cliff?2.0:1.0;
+        var astra=inM*((1-hit)*8.0+hit*0.4)*astraMult+outM*40.0*astraMult;
+
+        var claudeInMult=(1-hit)*1.25+hit*0.10;
+        var fable=(inM*8.0*claudeInMult+outM*40.0)*geo;
+        var sonnet=(inM*2.0*claudeInMult+outM*10.0)*geo;
+
+        var helium=inM*((1-hit)*1.5+hit*0.15)+outM*0.6*7.5;
+        var batch=inM*((1-hit)*0.75+hit*0.075)+outM*0.6*3.75;
+
+        document.getElementById("vIn").textContent=inTok.toLocaleString("en-US");
+        document.getElementById("vOut").textContent=outTok.toLocaleString("en-US");
+        document.getElementById("vCalls").textContent=calls+" 次/天";
+        document.getElementById("vHit").textContent=Math.round(hit*100)+"%";
+
+        document.getElementById("oAstra").textContent=fmt(astra);
+        document.getElementById("oFable").textContent=fmt(fable);
+        document.getElementById("oSonnet").textContent=fmt(sonnet);
+        document.getElementById("oHelium").textContent=fmt(helium);
+        document.getElementById("oBatch").textContent=fmt(batch);
+
+        var rec="按量 API（Gemini Helium / Sonnet 5.5）";
+        if(sonnet>500||astra>600){rec="ChatGPT Pro 50X（$500/月）+ Helium Batch 离线分流";}
+        else if(sonnet>100||astra>200){rec="ChatGPT Pro 20X（$200/月）或 Claude Max 封顶";}
+        else if(sonnet>25||astra>30){rec="ChatGPT Plus（$20/月）或 Claude Pro（$20/月）";}
+        document.getElementById("oRec").textContent=rec;
+
+        var notes=[];
+        if(cliff){notes.push("触发 GPT-6.3 Astra >272K 长上下文 2x 悬崖（按 $16/$80 计费）");}
+        if(hit>0&&hit<0.2174){notes.push("缓存命中率低于 Claude 21.74% 盈亏线（当前等效输入 "+claudeInMult.toFixed(2)+"x，开启缓存净亏损）");}
+        if(geo>1.0){notes.push("已计入 Anthropic 纯美区 inference_geo 1.1x 加价");}
+        var warnEl=document.getElementById("oWarn");
+        if(notes.length){
+          warnEl.textContent="预警："+notes.join("；")+"。";
+          warnEl.className="alert-note is-warn";
+        }else{
+          warnEl.textContent="状态正常：未触及 272K 悬崖，且当前缓存配置对 Claude / OpenAI 均具正向降本收益。";
+          warnEl.className="alert-note";
+        }
+      }
+
+      [sIn,sOut,sCalls,sHit].forEach(function(el){if(el)el.addEventListener("input",calc);});
+      if(sGeo)sGeo.addEventListener("change",calc);
+      calc();
+    })();
+  </script>
+</body>
+</html>

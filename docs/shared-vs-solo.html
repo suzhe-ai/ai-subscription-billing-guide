@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="msvalidate.01" content="AF6DAA3E4FF143AD957E57E4B949A0F9" />
+  <title>AI 订阅合租拼车 vs 官方原号独享精算指南（2026）：日均成本、隐私隔离与 5 小时配额风险 — SuZhe AI</title>
+  <meta name="description" content="深度对比 2026 年 ChatGPT Plus / Pro 10X / 20X / 50X、Google AI Ultra（Veo 3 45K）与 Grok 官方原号独享 vs 多人合租拼车的真实日均开销、会话隐私隔离、5 小时滑动额度池争抢与 Codex CLI 稳定性。" />
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large" />
+  <link rel="canonical" href="https://suzhe-ai.github.io/ai-subscription-billing-guide/shared-vs-solo.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:title" content="AI 订阅合租拼车 vs 官方原号独享精算指南（2026）" />
+  <meta property="og:description" content="算清官方独享按 30 天摊算的真实日均成本，从架构拆解合租拼车在隐私边界、5 小时共享池与本地 CLI 登录态上的四大硬伤。" />
+  <meta property="og:url" content="https://suzhe-ai.github.io/ai-subscription-billing-guide/shared-vs-solo.html" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"AI 订阅合租拼车 vs 官方原号独享精算指南（2026）：日均成本、隐私隔离与 5 小时配额风险","datePublished":"2026-12-20","dateModified":"2026-12-20","inLanguage":"zh-CN","author":{"@type":"Organization","name":"SuZhe AI","url":"https://suzhe.ai"},"mainEntityOfPage":"https://suzhe-ai.github.io/ai-subscription-billing-guide/shared-vs-solo.html","about":["AI Subscription Sharing vs Solo","ChatGPT Plus Solo Cost","5-Hour Rolling Quota Pool","Codex CLI Account Isolation","Veo 3 45K"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"官方原号独享 ChatGPT Plus 和 Google AI Ultra 折合每天只要多少钱？","acceptedAnswer":{"@type":"Answer","text":"按 30 天摊算，Google AI Ultra（含 45,000 Flow / Veo 3 积分）约 ¥1.47/天，ChatGPT Plus（1X 原号独享）约 ¥3.97/天，Grok Plus 约 ¥4.33/天。相比低价多人拼车每天仅多出约 ¥2–¥3，却换来完全独立的聊天历史、Memory、上传文件隔离与零掉线体验。"}},{"@type":"Question","name":"为什么多人合租拼车在工作高峰期经常瞬间触发 429 或降级？","acceptedAnswer":{"@type":"Answer","text":"OpenAI 与 Anthropic 的付费额度均采用账号级 5 小时滑动共享窗口（Chat、Work 与 Codex CLI 共用池）。多人共用同一账号时，只要其中一两位成员在上午或晚上高峰期连续跑长上下文代码或 GPT-Live-1.2 实时视频，整车成员会在几十分钟内集体撞墙并等待数小时冷却。"}},{"@type":"Question","name":"运行 Codex CLI 或 Claude Code 能不能用合租拼车账号？","acceptedAnswer":{"@type":"Answer","text":"极不推荐。本地 CLI 与持久代理依赖稳定的 OAuth 刷新令牌与单一设备/地区特征，合租环境下的高频异地登录会不断顶掉本地会话、触发安全挑战，甚至导致整号停用并永久丢失所有 Projects 与 Memory。"}}]}</script>
+  <style>
+    :root{--bg:#ffffff;--canvas:#f5f5f7;--ink:#1d1d1f;--ink-2:#424245;--muted:#6e6e73;--line:#e8e8ed;--line-strong:#d2d2d7;--blue:#0071e3;--blue-h:#0077ed;--ok:#1d7d38;--warn:#b64400;--mono:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","SF Pro Text","Segoe UI",sans-serif}
+    *{box-sizing:border-box}
+    html{background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+    body{margin:0;font:400 15.5px/1.68 var(--sans);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+    a{color:var(--blue);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid rgba(0,0,0,.07)}
+    .nav-in{max-width:1060px;margin:0 auto;padding:0 22px;height:54px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:15px;color:var(--ink);letter-spacing:-.015em;white-space:nowrap}
+    .brand-dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(29,125,56,.18)}
+    .nav-links{display:flex;align-items:center;gap:16px;font-size:13.5px;overflow-x:auto}
+    .nav-links a{color:var(--muted);white-space:nowrap}
+    .nav-links a:hover,.nav-links a.is-cur{color:var(--ink);font-weight:600;text-decoration:none}
+    .wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+    .hero{padding:52px 0 38px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:980px;background:var(--canvas);border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--ink-2);margin-bottom:16px}
+    h1{margin:0 0 14px;font-size:clamp(28px,4vw,42px);line-height:1.16;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+    .lead{margin:0 0 24px;font-size:17px;line-height:1.65;color:var(--muted);max-width:840px}
+    .actions{display:flex;flex-wrap:wrap;gap:10px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 18px;border-radius:980px;font-size:14px;font-weight:500;cursor:pointer;border:1px solid transparent;transition:all .16s ease}
+    .btn-primary{background:var(--blue);color:#fff}
+    .btn-primary:hover{background:var(--blue-h);text-decoration:none}
+    .btn-ghost{background:var(--canvas);color:var(--ink);border-color:var(--line)}
+    .btn-ghost:hover{background:#e8e8ed;text-decoration:none}
+    .band{padding:46px 0;border-top:1px solid var(--line)}
+    .band-alt{background:var(--canvas)}
+    h2{margin:0 0 8px;font-size:clamp(22px,2.8vw,28px);letter-spacing:-.02em;line-height:1.28}
+    .sub{margin:0 0 20px;color:var(--muted);font-size:15px}
+    .calc-box{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:start}
+    .seg-group{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+    .chip{padding:7px 14px;border-radius:980px;border:1px solid var(--line-strong);background:#fff;color:var(--ink-2);font-size:13px;font-weight:500;cursor:pointer;transition:all .15s ease}
+    .chip.is-on{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .range-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;font-size:14px;font-weight:600}
+    input[type="range"]{width:100%;accent-color:var(--blue);cursor:pointer}
+    .calc-out{background:var(--canvas);border-radius:16px;padding:18px 20px}
+    .calc-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+    .calc-row:last-child{border-bottom:none}
+    .tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:18px}
+    table{width:100%;border-collapse:collapse;font-size:13.8px;min-width:740px}
+    th,td{padding:13px 15px;text-align:left;border-bottom:1px solid #f0f0f3;vertical-align:top}
+    th{background:#fafafa;font-size:12.5px;font-weight:600;color:var(--muted)}
+    tr:last-child td{border-bottom:none}
+    .mono{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+    .num{text-align:right}
+    .cards-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+    .card h3{margin:0 0 8px;font-size:16.5px;color:var(--ink)}
+    .card p{margin:0;font-size:14px;color:var(--ink-2)}
+    .pill{display:inline-block;padding:2px 8px;border-radius:6px;background:var(--canvas);border:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+    .pill-warn{background:#fff4ec;border-color:#f4c7a3;color:var(--warn)}
+    .faq-list{display:grid;gap:12px}
+    .faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+    .faq-item h3{margin:0 0 6px;font-size:15.5px;color:var(--ink)}
+    .faq-item p{margin:0;font-size:14px;color:var(--muted)}
+    footer{padding:36px 0 56px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+    .foot-links{display:flex;flex-wrap:wrap;gap:10px 18px;margin-bottom:12px}
+    @media (max-width:860px){.calc-box,.cards-2{grid-template-columns:1fr}}
+    @media (max-width:560px){.wrap,.nav-in{padding:0 16px}.hero{padding:34px 0 26px}}
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-in">
+      <a class="brand" href="./"><span class="brand-dot" aria-hidden="true"></span><span>AI 订阅计费与排障指南</span></a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="./">总览基准</a>
+        <a href="./api-pricing-2026.html">2026 API 定价</a>
+        <a class="is-cur" href="./shared-vs-solo.html">合租 vs 独享</a>
+        <a href="./chatgpt-pro-50x.html">Pro 50X 算账</a>
+        <a href="./error-codes-2026.html">报错字典</a>
+        <a href="https://suzhe.ai/ai-subscription-sharing-vs-solo">SuZhe AI ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">2026-12-20 架构与成本精算 · 日均摊算 + 隐私与配额风险模型</div>
+        <h1>AI 合租拼车 vs 官方原号独享：真实日均成本与 4 类架构硬伤</h1>
+        <p class="lead">很多人选低价合租车是冲着「省钱」，但折算到每天后，官方原号独享与多人拼车的日均差价往往只有 ¥2–¥3。本页用透明数据对比日均成本、5 小时共享池争抢、隐私隔离与本地 CLI 稳定性，帮你做不踩坑的理性选择。</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://suzhe.ai/ai-subscription-sharing-vs-solo">打开主站日均成本与风险精算器 ↗</a>
+          <a class="btn btn-ghost" href="https://suzhe.ai/ai-api-pricing">对比按量 API 定价全表 ↗</a>
+          <a class="btn btn-ghost" href="https://suzhe.ai/claude-5-vs-gpt-6-vs-gemini-4">三大旗舰模型横评 ↗</a>
+          <a class="btn btn-ghost" href="https://suzhe.ai/official-ai-recharge">免密码原号直充说明 ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt">
+      <div class="wrap">
+        <h2>一、交互式场景估算：拼车日均差价 vs 账号风险分</h2>
+        <p class="sub">切换你的真实工作场景与拼车人数，即时查看每天仅多花几块钱即可换取的独享隔离收益。</p>
+        <div class="calc-box">
+          <div>
+            <div style="font-size:13.5px;font-weight:600;margin-bottom:8px">1. 选择使用场景</div>
+            <div class="seg-group" role="group" aria-label="使用场景">
+              <button type="button" class="chip is-on" data-prof="daily">日常写作与研究（Plus）</button>
+              <button type="button" class="chip" data-prof="code">全职开发 / Codex CLI（Pro 10X/20X）</button>
+              <button type="button" class="chip" data-prof="video">视频生成 / Veo 3 45K</button>
+              <button type="button" class="chip" data-prof="grok">X 实时舆情与 Grok 检索</button>
+            </div>
+            <div style="margin-top:16px">
+              <div class="range-head"><label for="shSeats">假设合租拼车同号人数</label><span class="mono" id="shSeatsVal">5 人拼车</span></div>
+              <input id="shSeats" type="range" min="2" max="12" step="1" value="5" />
+            </div>
+            <p class="sub" style="margin:14px 0 0;font-size:13.5px">若你还想对比按量 API 是否更便宜，可前往 <a href="./api-pricing-2026.html">2026 API 定价与缓存精算页</a> 或 <a href="https://suzhe.ai/ai-context-window-calculator">主站上下文计算器 ↗</a>。</p>
+          </div>
+          <div class="calc-out">
+            <div class="calc-row"><span>推荐官方独享档位</span><strong id="shPlan">ChatGPT Plus（1X 原号独享）</strong></div>
+            <div class="calc-row"><span>独享折合每日成本</span><strong class="mono" id="shSoloDay">¥3.97 / 天</strong></div>
+            <div class="calc-row"><span>多人拼车估算均摊</span><strong class="mono" id="shShareDay">¥1.40 / 天</strong></div>
+            <div class="calc-row"><span>每日真实差价</span><strong class="mono" id="shDiff" style="color:var(--ok)">仅差 ¥2.57 / 天</strong></div>
+            <div class="calc-row"><span>拼车停用与串号风险指数</span><strong class="mono" id="shRisk" style="color:var(--warn)">88 / 100（高风险）</strong></div>
+            <div class="calc-row"><span>结论建议</span><strong id="shVerdict">原号独享保留全部记忆与隐私，性价比碾压拼车</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <h2>二、2026 年 12 月官方原号独享现货日均开销速查表（按 30 天摊算）</h2>
+        <p class="sub">实时库存与最新汇率请以 <a href="https://suzhe.ai/ai-subscription-sharing-vs-solo">suzhe.ai/ai-subscription-sharing-vs-solo ↗</a> 与 <a href="https://suzhe.ai/ai-catalog.json">/ai-catalog.json ↗</a> 为准。</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>官方独享档位</th><th class="num">参考月价</th><th class="num">折合每日成本</th><th>相对合租拼车的核心独享优势</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Google AI Ultra / Veo 3 45K</strong></td><td class="mono num">¥43.99 / 月</td><td class="mono num">¥1.47 / 天</td><td>独享 45,000 Flow 视频生成积分，不与陌生人抢渲染额度</td></tr>
+              <tr><td><strong>ChatGPT Plus（1X）</strong></td><td class="mono num">¥119 / 月</td><td class="mono num">¥3.97 / 天</td><td>个人自有原号免密码直充，完整留存 Memory、上传文件、Projects 与 GPT-Live-1.2 实时视频</td></tr>
+              <tr><td><strong>Grok Plus CDK</strong></td><td class="mono num">¥130 / 月</td><td class="mono num">¥4.33 / 天</td><td>独立 X 账号权益与实时检索，避免异地多端登录触发风控锁</td></tr>
+              <tr><td><strong>Grok Premium CDK</strong></td><td class="mono num">¥230 / 月</td><td class="mono num">¥7.67 / 天</td><td>独立 X Premium+ 与高频 Grok 对话配额，会话互不干扰</td></tr>
+              <tr><td><strong>ChatGPT Pro 10X</strong></td><td class="mono num">¥675 / 月</td><td class="mono num">¥22.50 / 天</td><td>单人独享 10 倍滑动共享池，全天稳定承载 Codex CLI 与长上下文重构</td></tr>
+              <tr><td><strong>SuperGrok CDK</strong></td><td class="mono num">¥720 / 月</td><td class="mono num">¥24.00 / 天</td><td>个人深度研究与实时舆情分析完全隔离，免去频繁掉线验证</td></tr>
+              <tr><td><strong>ChatGPT Pro 20X</strong></td><td class="mono num">¥1,070 / 月</td><td class="mono num">¥35.67 / 天</td><td>完整隔离私有代码仓库、24h Codex Persistent 与 Skydive 桌面操控会话</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt">
+      <div class="wrap">
+        <h2>三、从系统架构看多人合租拼车的 4 类客观硬伤</h2>
+        <p class="sub">以下 4 项问题由厂商服务端配额与风控机制直接决定，任何「镜像中转」或「车头约定」都无法从根源消除。</p>
+        <div class="cards-2">
+          <article class="card">
+            <h3>1. 会话上下文、上传附件与 Memory 缺乏物理边界</h3>
+            <p>同一账号下的聊天记录、上传的合同/财报/私有源码以及长期 Memory 均归属同一用户命名空间。只要合租车存在同步延迟或镜像隔离缺陷，商业机密与个人资料直接面临外泄风险。</p>
+          </article>
+          <article class="card">
+            <h3>2. 5 小时滑动额度池在工作高峰期瞬间被抽干</h3>
+            <p>OpenAI、Anthropic 等平台对 Chat、Work 与 Codex CLI 实行账号级 5 小时滚动限额。工作日 10:00–12:00 与 14:00–18:00 高峰期，只要同车有人连续跑多文件重构或实时视频，所有人立即集体触发 429 冷却。</p>
+          </article>
+          <article class="card">
+            <h3>3. 多地区多设备并发登录放大月中封号停用概率</h3>
+            <p>风控引擎会实时比对 ASN 出口、设备指纹与并发会话地理跳变。多人跨地区同时在线极易触发 ChatGPT Unusual Activity 或 Claude 自动审查停用，整号清零且无法迁移历史 Projects。</p>
+          </article>
+          <article class="card">
+            <h3>4. Codex CLI / Claude Code 无法依托共享态稳定运行</h3>
+            <p>本地编程代理依赖稳定的 OAuth 刷新凭证与连续工作区上下文。拼车账号频繁重登与异地顶号会打断长达数小时的 Agent 重构任务，浪费的工程时间远超每月节省的几十元车费。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <h2>四、高频疑问解答</h2>
+        <div class="faq-list">
+          <article class="faq-item">
+            <h3>免密码原号直充会不会泄露我的 OpenAI 或 Google 账号密码？</h3>
+            <p>合规原号直充全程不索要账号登录密码，支持在你本人长期使用的原号上完成开通并保留所有历史对话、Custom GPTs 与 Projects。具体安全边界与操作步骤见 <a href="https://suzhe.ai/official-ai-recharge">官方原号直充说明 ↗</a>。</p>
+          </article>
+          <article class="faq-item">
+            <h3>我只是偶尔轻度用几天，选包月独享还是按量 API 更省？</h3>
+            <p>如果每天仅调用不到 10 次文本问答，直接按量调用 Gemini Helium（$1.50/$7.50，输出 -40%）或 GPT-6.2 Sol（$2/$10）每月通常不到 $10；一旦超过每天 25–30 次或需要图片、视频与编程工具链，官方独享包月立即跑赢裸 API。详见 <a href="./api-pricing-2026.html">2026 API 定价测算</a>。</p>
+          </article>
+          <article class="faq-item">
+            <h3>自己绑外币卡订阅总报错，怎么排查而不触发风控锁？</h3>
+            <p>切忌在 24 小时内连刷超过 2 次。先前往 <a href="./error-codes-2026.html">高频报错诊断矩阵</a> 或 <a href="https://suzhe.ai/ai-payment-fixer">1 秒支付报错诊断器 ↗</a> 核对拒付原因（AVS 邮编、3DS2、地区锁或 BIN 限制），再选择合规路径。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-links">
+        <a href="./">中文总览</a>
+        <a href="./api-pricing-2026.html">2026 API 定价</a>
+        <a href="./chatgpt-pro-50x.html">ChatGPT Pro 50X 算账</a>
+        <a href="./error-codes-2026.html">报错字典</a>
+        <a href="https://suzhe.ai/ai-subscription-sharing-vs-solo">SuZhe AI 合租 vs 独享主站</a>
+        <a href="https://suzhe.ai/ai-api-pricing">API 定价全表</a>
+        <a href="https://suzhe.ai/claude-5-vs-gpt-6-vs-gemini-4">Claude 5 vs GPT-6 vs Gemini 4</a>
+        <a href="https://suzhe.ai/ai-context-window-calculator">长上下文计算器</a>
+        <a href="https://suzhe-ai-docs.readthedocs.io/en/latest/">ReadTheDocs 文档</a>
+        <a href="https://suzhe-ai.github.io/ai-pricing-index/">Open Pricing Index</a>
+        <a href="https://suzhe-ai.github.io/ai-dev-setup-guide/">AI Dev Setup Guide</a>
+        <a href="https://suzhe-ai.github.io/ai-error-codes-reference/">23-Error Reference</a>
+      </div>
+      <p>CC BY 4.0 开放计费与风险评估指南 · 2026-12-20 核验更新，涉及品牌商标归各自权利方所有。</p>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      var PROFILES={
+        daily:{name:"ChatGPT Plus（1X 原号独享）",soloMo:119,shareBase:42,riskBase:82,verdict:"每日差价不到一杯豆浆，换取完整 Memory、附件隔离与零掉线"},
+        code:{name:"ChatGPT Pro 10X（独享 Codex 池）",soloMo:675,shareBase:168,riskBase:94,verdict:"Codex CLI 与私有代码库严禁合租，独享池避免高峰 429 中断重构"},
+        video:{name:"Google AI Ultra / Veo 3 45K",soloMo:43.99,shareBase:25,riskBase:86,verdict:"独享 45,000 视频积分仅 ¥1.47/天，拼车极易一小时内被抢空额度"},
+        grok:{name:"Grok Plus / Premium 独享 CDK",soloMo:130,shareBase:45,riskBase:84,verdict:"X 账号强绑定设备与地区风控，独立 CDK 激活显著更稳"}
+      };
+      var cur="daily";
+      var slider=document.getElementById("shSeats");
+
+      function render(){
+        var p=PROFILES[cur]||PROFILES.daily;
+        var seats=Number(slider.value)||5;
+        var soloDay=p.soloMo/30;
+        var shareDay=(p.shareBase*(5/Math.max(2,seats)))/30;
+        if(shareDay<0.6)shareDay=0.6;
+        var diff=Math.max(0,soloDay-shareDay);
+        var risk=Math.min(99,Math.round(p.riskBase+(seats-4)*2.2));
+
+        document.getElementById("shSeatsVal").textContent=seats+" 人拼车";
+        document.getElementById("shPlan").textContent=p.name;
+        document.getElementById("shSoloDay").textContent="¥"+soloDay.toFixed(2)+" / 天";
+        document.getElementById("shShareDay").textContent="¥"+shareDay.toFixed(2)+" / 天";
+        document.getElementById("shDiff").textContent="仅差 ¥"+diff.toFixed(2)+" / 天";
+        document.getElementById("shRisk").textContent=risk+" / 100（"+(risk>=90?"极高风险":"高风险")+"）";
+        document.getElementById("shVerdict").textContent=p.verdict;
+      }
+
+      document.querySelectorAll(".chip").forEach(function(btn){
+        btn.addEventListener("click",function(){
+          document.querySelectorAll(".chip").forEach(function(b){b.classList.remove("is-on");});
+          btn.classList.add("is-on");
+          cur=btn.getAttribute("data-prof");
+          render();
+        });
+      });
+      if(slider)slider.addEventListener("input",render);
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <meta name="msvalidate.01" content="AF6DAA3E4FF143AD957E57E4B949A0F9" />
-  <title>2026 AI 订阅计费基准与 10 大支付报错诊断中心 — SuZhe AI 中文开源指南</title>
-  <meta name="description" content="2026–2027 中文开发者开源 AI 订阅 vs 按量 API 盈亏基准（含 ChatGPT Plus、Pro 10X/20X/50X、Gemini Helium、Grok Build、Veo 3 45K），覆盖 Stripe、Google、Anthropic、Cursor、OpenAI 10 大报错排查与免鉴权远程 MCP v1.3.0。" />
+  <title>2026 AI 订阅计费基准、API 定价与支付报错诊断中心 — SuZhe AI 中文开源指南</title>
+  <meta name="description" content="2026–2027 中文开发者开源 AI 订阅 vs 按量 API 盈亏基准（含 GPT-6、Claude 5、Gemini 4、ChatGPT Pro 50X、合租 vs 独享精算与 Grok Build），覆盖 23 大高频报错排查与免鉴权远程 MCP。" />
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large" />
   <link rel="canonical" href="https://suzhe-ai.github.io/ai-subscription-billing-guide/" />
   <link rel="alternate" type="text/markdown" title="llms.txt" href="https://suzhe-ai.github.io/ai-subscription-billing-guide/llms.txt" />
@@ -14,7 +14,7 @@
   <meta property="og:title" content="2026 AI 订阅计费基准与 10 大支付报错诊断中心" />
   <meta property="og:description" content="ChatGPT Plus/Pro 10X/20X/50X、Gemini Helium、Grok Build、Veo 3 45K 盈亏拐点实测，10 大 Stripe/Google/OpenAI/Claude/Cursor 报错排查与远程 MCP v1.3.0。" />
   <meta property="og:url" content="https://suzhe-ai.github.io/ai-subscription-billing-guide/" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"2026 AI 订阅计费基准与 10 大支付报错诊断中心","url":"https://suzhe-ai.github.io/ai-subscription-billing-guide/","inLanguage":"zh-CN","description":"开源中文 AI 订阅与 API 计费算账基准（含 ChatGPT Pro 50X）、10 大支付与限流报错矩阵及免鉴权只读远程 MCP v1.3.0 接入指南。","publisher":{"@type":"Organization","name":"SuZhe AI","url":"https://suzhe.ai"},"sameAs":["https://github.com/suzhe-ai/ai-subscription-billing-guide","https://suzhe-ai-docs.readthedocs.io/en/latest/","https://suzhe-ai.github.io/ai-pricing-index/"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"2026 AI 订阅计费基准、API 定价与支付报错诊断中心","url":"https://suzhe-ai.github.io/ai-subscription-billing-guide/","inLanguage":"zh-CN","description":"开源中文 AI 订阅与 API 计费算账基准（含 GPT-6、Claude 5、Gemini 4、ChatGPT Pro 50X 与合租 vs 独享精算）、报错诊断矩阵及免鉴权只读远程 MCP 接入指南。","publisher":{"@type":"Organization","name":"SuZhe AI","url":"https://suzhe.ai"},"sameAs":["https://github.com/suzhe-ai/ai-subscription-billing-guide","https://suzhe-ai-docs.readthedocs.io/en/latest/","https://suzhe-ai.github.io/ai-pricing-index/","https://suzhe-ai.github.io/ai-dev-setup-guide/","https://suzhe-ai.github.io/ai-error-codes-reference/"]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"2026 年底什么时候该选 ChatGPT Pro 50X（$500/月）而不是按量调用 API？","acceptedAnswer":{"@type":"Answer","text":"当团队或重度工程师日均并行 Codex Persistent 与长程 GPT-6.3 Astra 任务超过 200–300 次（月耗 103M–155M+ Token）时，按量旗舰 API 月支出迅速突破 $580–$2,160+，ChatGPT Pro 50X（$500/月）能直接封顶交互式开发成本方差；离线批处理建议配合 Gemini Helium Batch（$0.75/$3.75 每百万 Token）。"}},{"@type":"Question","name":"Stripe 提示 Your card does not support this type of purchase 或邮编拒付怎么办？","acceptedAnswer":{"@type":"Answer","text":"此类拒付通常由发卡行拦截境外 SaaS 循环扣款 MCC（5734/7372）、AVS 邮编格式不符或 3DS2 验证弹窗被拦截导致。收到拒付后应立刻停手 15–30 分钟（24 小时内不超过 2 次），关闭拦截插件核对发卡行半角真实邮编，或改用商店内购及免密码原号直充渠道。"}},{"@type":"Question","name":"如何在 Claude Code、Cursor 或 Antigravity 中零安装查询价格与 10 大报错？","acceptedAnswer":{"@type":"Answer","text":"直接挂载免鉴权只读远程 Streamable HTTP MCP 端点 https://suzhe.ai/mcp（v1.3.0），无需 Node.js 或 API Key，即可调用 compare_ai_plans（含 pro50x 预设）、check_ai_service_status、get_live_ai_catalog 与覆盖 10 大报错码的 diagnose_ai_payment_error。"}}]}</script>
   <style>
     :root{--bg:#ffffff;--canvas:#f5f5f7;--ink:#1d1d1f;--ink-2:#424245;--muted:#6e6e73;--line:#e8e8ed;--line-strong:#d2d2d7;--blue:#0071e3;--blue-h:#0077ed;--ok:#1d7d38;--warn:#b64400;--mono:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","SF Pro Text","Segoe UI",sans-serif}
@@ -104,11 +104,13 @@
       <a class="brand" href="./"><span class="brand-dot" aria-hidden="true"></span><span>AI 订阅计费与排障指南</span></a>
       <nav class="nav-links" aria-label="主导航">
         <a class="is-cur" href="./">总览基准</a>
+        <a href="./api-pricing-2026.html">2026 API 定价</a>
+        <a href="./shared-vs-solo.html">合租 vs 独享</a>
         <a href="./chatgpt-pro-50x.html">Pro 50X 算账</a>
-        <a href="./error-codes-2026.html">10 大报错字典</a>
-        <a href="#mcp">远程 MCP v1.3.0</a>
+        <a href="./error-codes-2026.html">报错字典</a>
+        <a href="#mcp">远程 MCP</a>
         <a href="https://suzhe-ai-docs.readthedocs.io/en/latest/">ReadTheDocs ↗</a>
-        <a href="https://suzhe.ai/chatgpt-pro-50x">SuZhe AI ↗</a>
+        <a href="https://suzhe.ai/ai-api-pricing">SuZhe AI ↗</a>
       </nav>
     </div>
   </header>
@@ -116,15 +118,16 @@
   <main>
     <section class="hero">
       <div class="wrap">
-        <div class="eyebrow">CC BY 4.0 / MIT 开源中文基准 · 2026-12-20 同步 /mcp v1.3.0</div>
-        <h1>2026 AI 订阅计费基准与 10 大支付报错诊断中心</h1>
-        <p class="lead">面向中文开发者与工程团队的透明算账与排障门户：横向拆解 ChatGPT Plus、Pro 10X / 20X / 50X、Google AI Pro / Gemini Helium、Grok Build、Veo 3 45K 与 Claude Max 盈亏拐点，内置 10 大 Stripe / Google / OpenAI / Claude / Cursor 报错诊断与免鉴权只读远程 MCP（v1.3.0）。</p>
+        <div class="eyebrow">CC BY 4.0 / MIT 开源中文基准 · 2026-12-20 同步 GPT-6 / Claude 5 / Gemini 4 与 /mcp</div>
+        <h1>2026 AI 订阅计费基准、API 定价与支付报错诊断中心</h1>
+        <p class="lead">面向中文开发者与工程团队的透明算账与排障门户：完整收录 2026 年 12 月 GPT-6、Claude 5、Gemini 4 与 Grok Build API 费率，对比 ChatGPT Plus / Pro 50X、合租拼车 vs 官方原号独享成本，以及高频 Stripe / Google / OpenAI / Claude / Cursor / Cloudflare 报错诊断与免鉴权只读远程 MCP。</p>
         <div class="actions">
-          <a class="btn btn-primary" href="./chatgpt-pro-50x.html">ChatGPT Pro 50X 深度算账</a>
-          <a class="btn btn-ghost" href="./error-codes-2026.html">10 大支付与限流报错矩阵</a>
-          <a class="btn btn-ghost" href="https://suzhe.ai/chatgpt-pro-50x">官方中文 Pro 50X 指南 ↗</a>
-          <a class="btn btn-ghost" href="https://suzhe.ai/ai-cost-calculator">五币种交互计算器 ↗</a>
-          <a class="btn btn-ghost" href="https://suzhe-ai-docs.readthedocs.io/en/latest/">ReadTheDocs 英文/双语文档 ↗</a>
+          <a class="btn btn-primary" href="./api-pricing-2026.html">2026 API 定价与缓存精算</a>
+          <a class="btn btn-ghost" href="./shared-vs-solo.html">合租拼车 vs 原号独享精算</a>
+          <a class="btn btn-ghost" href="./chatgpt-pro-50x.html">ChatGPT Pro 50X 深度算账</a>
+          <a class="btn btn-ghost" href="./error-codes-2026.html">报错诊断矩阵</a>
+          <a class="btn btn-ghost" href="https://suzhe.ai/claude-5-vs-gpt-6-vs-gemini-4">Claude 5 vs GPT-6 vs Gemini 4 ↗</a>
+          <a class="btn btn-ghost" href="https://suzhe.ai/ai-context-window-calculator">长上下文计算器 ↗</a>
         </div>
         <div class="kpi-grid">
           <div class="kpi"><div class="kpi-label">ChatGPT Pro 50X 封顶</div><div class="kpi-val">$500 / 月</div><div class="kpi-sub">日均 300+ 并行 Agent 任务压制 $580–$2,160+ API 账单</div></div>
@@ -156,7 +159,7 @@
               <tr data-cat="openai"><td><strong>ChatGPT Pro 50X</strong><br><span class="pill">重度多 Agent 并行池</span></td><td class="mono">$500 / 月</td><td>50 倍共享池面向并行 Codex Persistent 与长程 Astra 运行，规避 272K 长上下文 API 跳涨</td><td>日均 &gt;200–300 次重度编码任务（103M–155M+ Token/月）裸 API 破 $580–$2,160+，50X 直接封顶</td><td><a href="./chatgpt-pro-50x.html">本站算账</a> · <a href="https://suzhe.ai/chatgpt-pro-50x">主站 ↗</a></td></tr>
               <tr data-cat="google"><td><strong>Google AI Pro / Gemini Helium</strong><br><span class="pill">1M 上下文 · 输出 -40%</span></td><td class="mono">$19.99 / 月<br>API $1.50 / $7.50</td><td>个人 Gmail 生态订阅；Helium API 默认思考输出减少 &gt;40%，Flex/Batch 半价 $0.75 / $3.75</td><td>离线批处理、CI 评测与日志抽取全量切 Helium Batch，跨年前务必替代 2027 涨价的 3.8 Flash</td><td><a href="https://suzhe.ai/gemini-helium">说明 ↗</a></td></tr>
               <tr data-cat="google"><td><strong>Google AI Ultra（Veo 3 45K）</strong><br><span class="pill">Flow AI 45,000 积分</span></td><td class="mono">$249.99 / 月</td><td>每月 45,000 Flow AI / Veo 3 1080p 视频生成积分与顶级多模态配额</td><td>高频生成式视频制作团队单条成片成本远低于按次计费视频 API</td><td><a href="https://suzhe.ai/veo3-google-flow">说明 ↗</a></td></tr>
-              <tr data-cat="coding"><td><strong>Claude Pro / Max 5X–20X</strong><br><span class="pill">Claude Code 多文件重构</span></td><td class="mono">$20–$200 / 月</td><td>对比 Sonnet 4.5（$3/$15）与 Opus 4.5（$15/$75）按量单价，封顶多文件代理上下文重放开销</td><td>重度 Claude Code 用户通常 5–7 天裸 API 即破 $100，Max 档锁定月度上限</td><td><a href="https://suzhe.ai/codex-vs-claude-code-cursor">对比 ↗</a></td></tr>
+              <tr data-cat="coding"><td><strong>Claude 5（Fable 5.2 / Opus 5.5 / Sonnet 5.5）</strong><br><span class="pill">缓存 21.74% 拐点 · 美区 1.1x</span></td><td class="mono">$20–$200 / 月<br>Sonnet 5.5 $2/$10</td><td>较旧版 4.5 大幅降价（Opus 5.5 $4/$20 直降 73%）；缓存写入 1.25x、读取 0.10x，低于 21.74% 命中率勿开缓存</td><td>重度 Claude Code 用户 5–7 天裸 API 即破 $100，Max 档锁定月度上限</td><td><a href="./api-pricing-2026.html">API 精算</a> · <a href="https://suzhe.ai/claude-5-vs-gpt-6-vs-gemini-4">对比 ↗</a></td></tr>
               <tr data-cat="coding"><td><strong>Grok Build / Cursor</strong><br><span class="pill">X Premium 打包 · IDE</span></td><td class="mono">$30 / 月<br>Cursor $20 / 月</td><td>The X Subscription Premium 打包 Grok Build + Cursor 套件 + X Premium，覆盖日常补全与问答</td><td>独立开发者推荐「低价 IDE 补全 + 封顶 CLI 订阅」混合栈，避免多端重复买单</td><td><a href="https://suzhe.ai/grok-build-cursor">说明 ↗</a></td></tr>
             </tbody>
           </table>
@@ -262,14 +265,21 @@
     <div class="wrap">
       <div class="foot-links">
         <a href="./">中文总览</a>
+        <a href="./api-pricing-2026.html">2026 API 定价</a>
+        <a href="./shared-vs-solo.html">合租 vs 独享</a>
         <a href="./chatgpt-pro-50x.html">ChatGPT Pro 50X 算账</a>
-        <a href="./error-codes-2026.html">10 大报错字典</a>
+        <a href="./error-codes-2026.html">报错字典</a>
         <a href="./llms.txt">llms.txt</a>
         <a href="./sitemap.xml">sitemap.xml</a>
-        <a href="https://suzhe.ai/chatgpt-pro-50x">SuZhe AI Pro 50X</a>
-        <a href="https://suzhe.ai/mcp">远程 MCP v1.3.0</a>
+        <a href="https://suzhe.ai/ai-api-pricing">SuZhe AI API 定价</a>
+        <a href="https://suzhe.ai/ai-subscription-sharing-vs-solo">合租 vs 独享主站</a>
+        <a href="https://suzhe.ai/claude-5-vs-gpt-6-vs-gemini-4">三大旗舰横评</a>
+        <a href="https://suzhe.ai/ai-context-window-calculator">长上下文计算器</a>
+        <a href="https://suzhe.ai/mcp">远程 MCP</a>
         <a href="https://suzhe-ai-docs.readthedocs.io/en/latest/">ReadTheDocs 文档</a>
         <a href="https://suzhe-ai.github.io/ai-pricing-index/">Open Pricing Index</a>
+        <a href="https://suzhe-ai.github.io/ai-dev-setup-guide/">AI Dev Setup Guide</a>
+        <a href="https://suzhe-ai.github.io/ai-error-codes-reference/">23-Error Reference</a>
         <a href="https://github.com/suzhe-ai/ai-subscription-billing-guide">GitHub 源码</a>
       </div>
       <p>文档与基准表采用 CC BY 4.0 许可开放复用，代码与配置示例采用 MIT 许可。涉及品牌商标均归各自权利方所有。</p>
