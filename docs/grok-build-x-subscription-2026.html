@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="msvalidate.01" content="AF6DAA3E4FF143AD957E57E4B949A0F9" />
+  <title>The X Subscription 与 Grok Build 五档价格全表（Free / $8 / $30 / $100 / $200）及选型指南（2026）— SuZhe AI</title>
+  <meta name="description" content="2026 年 12 月完整拆解 The X Subscription（整合 Grok、Grok Build 原 Cursor 与 X 会员）五档官方价格：Free $0 / Plus $8 / Premium $30 / Super $100 / Ultra $200，对比统一按周共享池、Grok Build API $3/$15 及 Gemini 4 Helium / Veo 3 45K 组合省钱方案。" />
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large" />
+  <link rel="canonical" href="https://suzhe-ai.github.io/ai-subscription-billing-guide/grok-build-x-subscription-2026.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:title" content="The X Subscription 与 Grok Build 五档价格全表（$0 / $8 / $30 / $100 / $200）" />
+  <meta property="og:description" content="一页看懂原 Cursor 整合升级 Grok Build 后的五档价格与共享周池倍率（1x/4x/15x/50x），内置跨平台混合栈省钱计算器。" />
+  <meta property="og:url" content="https://suzhe-ai.github.io/ai-subscription-billing-guide/grok-build-x-subscription-2026.html" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"The X Subscription 与 Grok Build 五档价格全表（Free / $8 / $30 / $100 / $200）及选型指南（2026）","datePublished":"2026-12-20","dateModified":"2026-12-20","inLanguage":"zh-CN","author":{"@type":"Organization","name":"SuZhe AI","url":"https://suzhe.ai"},"mainEntityOfPage":"https://suzhe-ai.github.io/ai-subscription-billing-guide/grok-build-x-subscription-2026.html","about":["The X Subscription Pricing","Grok Build","X Subscription Premium Ultra","Grok Build API","Gemini 4 Helium","Veo 3 45K"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"The X Subscription 的五档官方价格和配额倍率分别是多少？","acceptedAnswer":{"@type":"Answer","text":"2026 年底 The X Subscription 统一整合 Grok、Grok Build（原 Cursor）与 X 权益，共分 5 档：Free（$0，入门试用）、Plus（$8/月，1x 基准周配额池）、Premium（$30/月，4x 共享池，合并 SuperGrok + 原 Cursor Pro + X Premium+）、Super（$100/月，15x 共享池，高峰优先路由）与 Ultra（$200/月，50x 共享池，最高上限与新模型抢先通道）。"}},{"@type":"Question","name":"Grok Build 和原来的 Cursor 是什么关系？","acceptedAnswer":{"@type":"Answer","text":"原 AI 编程编辑器 Cursor 整合进 xAI 生态后统一演进为 Grok Build，同时支持桌面 GUI 与终端 TUI 编码代理工作流。开发者订阅 The X Subscription 后，Grok 对话、视频生成与 Grok Build 编码共用同一个按周滑动的统一配额池。"}},{"@type":"Question","name":"独立开发者选 Premium（$30/月）还是 Super / Ultra（$100–$200/月）更划算？","acceptedAnswer":{"@type":"Answer","text":"绝大多数个人全栈开发者首选 Premium（$30/月）：它以一笔 $30 合并了原本分散的 IDE 编程订阅（约 $20）、AI 对话与 X Premium+，还自带 Grok Bot、Cloud Agents 与视频生成。仅当全职高频运行云端代理、每周稳定打满 4x 共享池时，才需要升级 Super（$100/月，15x）或 Ultra（$200/月，50x）。"}},{"@type":"Question","name":"Grok Build API 的按量费率是多少？适合什么场景？","acceptedAnswer":{"@type":"Answer","text":"xAI Grok Build API 官方费率为输入 $3.00 / 缓存读 $0.30（-90%）/ 输出 $15.00（每百万 Token），Batch 5 折为 $1.50 / $7.50。适合需要把实时 X 舆情检索或代码生成嵌入 CI/CD 与内部服务的团队；个人交互编码建议走 The X Subscription 固定周池封顶预算。"}},{"@type":"Question","name":"Grok Build 如何搭配 Gemini 4 Helium 与 Google AI Ultra（Veo 3 45K）压低全栈总成本？","acceptedAnswer":{"@type":"Answer","text":"交互式 IDE 编码与实时情报交给 The X Subscription Premium（$30/月），确定性异步批处理、文档抽取与夜间单测切给 Gemini 4 Helium Batch（$0.75/$3.75 且默认减少超 40% 思考输出，跨年前务必替代 2027-01-01 翻倍的 Gemini 3.8 Flash），高频 1080p AI 视频生产则可搭配独享 Google AI Ultra / Veo 3 45K（约 ¥1.47/天）。"}}]}</script>
+  <style>
+    :root{--bg:#ffffff;--canvas:#f5f5f7;--ink:#1d1d1f;--ink-2:#424245;--muted:#6e6e73;--line:#e8e8ed;--line-strong:#d2d2d7;--blue:#0071e3;--blue-h:#0077ed;--ok:#1d7d38;--ok-bg:#eef8f0;--warn:#b64400;--warn-bg:#fff5ed;--mono:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","SF Pro Text","Segoe UI",sans-serif}
+    *{box-sizing:border-box}
+    html{background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+    body{margin:0;font:400 15.5px/1.68 var(--sans);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+    a{color:var(--blue);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid rgba(0,0,0,.07)}
+    .nav-in{max-width:1060px;margin:0 auto;padding:0 22px;height:54px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:15px;color:var(--ink);letter-spacing:-.015em;white-space:nowrap}
+    .brand-dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(29,125,56,.18)}
+    .nav-links{display:flex;align-items:center;gap:16px;font-size:13.5px;overflow-x:auto}
+    .nav-links a{color:var(--muted);white-space:nowrap}
+    .nav-links a:hover,.nav-links a.is-cur{color:var(--ink);font-weight:600;text-decoration:none}
+    .wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+    .hero{padding:52px 0 38px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:980px;background:var(--canvas);border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--ink-2);margin-bottom:16px}
+    h1{margin:0 0 14px;font-size:clamp(28px,4vw,42px);line-height:1.16;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+    .lead{margin:0 0 24px;font-size:17px;line-height:1.65;color:var(--muted);max-width:860px}
+    .actions{display:flex;flex-wrap:wrap;gap:10px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 18px;border-radius:980px;font-size:14px;font-weight:500;cursor:pointer;border:1px solid transparent;transition:all .16s ease}
+    .btn-primary{background:var(--blue);color:#fff}
+    .btn-primary:hover{background:var(--blue-h);text-decoration:none}
+    .btn-ghost{background:var(--canvas);color:var(--ink);border-color:var(--line)}
+    .btn-ghost:hover{background:#e8e8ed;text-decoration:none}
+    .kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+    .kpi{background:var(--canvas);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+    .kpi-label{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px}
+    .kpi-val{font-family:var(--mono);font-size:23px;font-weight:700;color:var(--ink);line-height:1.2}
+    .kpi-sub{font-size:12.5px;color:var(--muted);margin-top:5px}
+    .band{padding:46px 0;border-top:1px solid var(--line)}
+    .band-alt{background:var(--canvas)}
+    h2{margin:0 0 8px;font-size:clamp(22px,2.8vw,28px);letter-spacing:-.02em;line-height:1.28}
+    .sub{margin:0 0 20px;color:var(--muted);font-size:15px}
+    .tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:18px}
+    table{width:100%;border-collapse:collapse;font-size:13.8px;min-width:780px}
+    th,td{padding:13px 15px;text-align:left;border-bottom:1px solid #f0f0f3;vertical-align:top}
+    th{background:#fafafa;font-size:12.5px;font-weight:600;color:var(--muted)}
+    tr:last-child td{border-bottom:none}
+    tr.row-hl{background:#f5f9ff}
+    .mono{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+    .num{text-align:right}
+    .pill{display:inline-block;padding:2px 8px;border-radius:6px;background:var(--canvas);border:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+    .pill-ok{background:var(--ok-bg);border-color:#b7dfc0;color:var(--ok)}
+    .pill-warn{background:var(--warn-bg);border-color:#f4c7a3;color:var(--warn)}
+    .calc-box{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:start}
+    .seg-group{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+    .chip{padding:7px 14px;border-radius:980px;border:1px solid var(--line-strong);background:#fff;color:var(--ink-2);font-size:13px;font-weight:500;cursor:pointer;transition:all .15s ease}
+    .chip.is-on{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .checks{display:grid;gap:9px;margin-top:10px;font-size:14px;color:var(--ink-2)}
+    .checks label{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+    .calc-out{background:var(--canvas);border-radius:16px;padding:18px 20px}
+    .calc-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+    .calc-row:last-child{border-bottom:none}
+    .cards-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+    .card h3{margin:0 0 8px;font-size:16.5px;color:var(--ink)}
+    .card p{margin:0;font-size:14px;color:var(--ink-2)}
+    .faq-list{display:grid;gap:12px}
+    .faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+    .faq-item h3{margin:0 0 6px;font-size:15.5px;color:var(--ink)}
+    .faq-item p{margin:0;font-size:14px;color:var(--muted)}
+    footer{padding:36px 0 56px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+    .foot-links{display:flex;flex-wrap:wrap;gap:10px 18px;margin-bottom:12px}
+    @media (max-width:860px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.calc-box,.cards-2{grid-template-columns:1fr}}
+    @media (max-width:560px){.wrap,.nav-in{padding:0 16px}.hero{padding:34px 0 26px}.kpi-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-in">
+      <a class="brand" href="./"><span class="brand-dot" aria-hidden="true"></span><span>AI 订阅计费与排障指南</span></a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="./">总览基准</a>
+        <a href="./chatgpt-pro-50x-worth-it.html">Pro 50X 划算吗</a>
+        <a class="is-cur" href="./grok-build-x-subscription-2026.html">Grok Build 五档价</a>
+        <a href="./shared-vs-solo.html">拼车 vs 独享</a>
+        <a href="./api-pricing-2026.html">2026 API 定价</a>
+        <a href="./error-codes-2026.html">报错字典</a>
+        <a href="https://suzhe.ai/grok-build-cursor">SuZhe AI ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">2026-12-20 价格实测 · The X Subscription 统一周池 · Grok Build（原 Cursor）</div>
+        <h1>The X Subscription 与 Grok Build 五档价格全表及 2026 选型指南</h1>
+        <p class="lead">2026 年底 xAI 将 <strong>Grok 对话与媒体生成</strong>、<strong>Grok Build（由原 Cursor 整合升级的 GUI/TUI 编程代理）</strong>以及 <strong>X 会员权益</strong>全面并入统一订阅体系 <strong>The X Subscription</strong>，按 <strong>Free / $8 / $30 / $100 / $200</strong> 五档阶梯定价并共享统一周配额池。本页整理五档明细、API 费率与 Gemini 4 Helium / Veo 3 45K 组合方案。</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#tier-table">查看五档完整价格表</a>
+          <a class="btn btn-ghost" href="https://suzhe.ai/grok-build-cursor">主站 Grok Build 深度对比 ↗</a>
+          <a class="btn btn-ghost" href="https://suzhe.ai/ai-cost-calculator">在线五币种成本计算器 ↗</a>
+          <a class="btn btn-ghost" href="https://github.com/suzhe-ai/ai-subscription-pitfalls-2026">GitHub 开源数据与脚本 ↗</a>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-label">个人全栈甜点档</div><div class="kpi-val">$30 / 月</div><div class="kpi-sub">Premium 4x 池：合并原 Cursor Pro + SuperGrok + X Premium+</div></div>
+          <div class="kpi"><div class="kpi-label">最高个人封顶档</div><div class="kpi-val">$200 / 月</div><div class="kpi-sub">Ultra 50x 共享周池，前沿模型与云端代理最先开放</div></div>
+          <div class="kpi"><div class="kpi-label">Grok Build API 单价</div><div class="kpi-val">$3 / $15</div><div class="kpi-sub">每百万 Token；缓存读 $0.30（-90%），Batch 5 折 $1.50/$7.50</div></div>
+          <div class="kpi"><div class="kpi-label">最佳跨生态搭档</div><div class="kpi-val">Helium + Veo 3</div><div class="kpi-sub">离线批处理走 Helium Batch $0.75/$3.75，视频配 Veo 3 45K ¥1.47/天</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="tier-table">
+      <div class="wrap">
+        <h2>一、The X Subscription / Grok Build 五档官方价格全表（2026-12）</h2>
+        <p class="sub">Grok 问答、视频生成与 Grok Build（桌面 GUI + 终端 TUI）共用同一个按周滑动配额池；下表一并列出独享 CDK 折合日均参考价，实时库存以 <a href="https://suzhe.ai/ai-catalog.json">/ai-catalog.json ↗</a> 为准。</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>订阅档位</th><th class="num">官方月费</th><th class="num">共享池倍率</th><th class="num">独享日均参考</th><th>核心包含能力与定位</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Free</strong><br><span class="pill">入门体验</span></td><td class="mono num">$0 / 月</td><td class="mono num">试用额度</td><td class="mono num">¥0</td><td>受限 Grok 问答、Grok Build 入门试用与基础 X 浏览功能，适合上手评估界面与延迟</td></tr>
+              <tr><td><strong>Plus</strong><br><span class="pill">轻度入门付费</span></td><td class="mono num">$8 / 月</td><td class="mono num">1x 基准池</td><td class="mono num">¥4.33 / 天</td><td>Grok + Grok Build 基准周池、基础 API 权限、X 蓝标认证与减少广告，适合轻度补全与 X 情报检索</td></tr>
+              <tr class="row-hl"><td><strong>Premium</strong><br><span class="pill pill-ok">主力甜点档</span></td><td class="mono num"><strong>$30 / 月</strong></td><td class="mono num"><strong>4x 共享池</strong></td><td class="mono num">¥7.67 / 天</td><td><strong>四合一打包 SuperGrok + 原 Cursor Pro + X Premium+ + 视频生成</strong>，解锁 Grok Bot 与 Cloud Agents 云端编码代理</td></tr>
+              <tr><td><strong>Super</strong><br><span class="pill">全职重度编码</span></td><td class="mono num">$100 / 月</td><td class="mono num">15x 共享池</td><td class="mono num">¥24.00 / 天</td><td>高峰期优先路由与低延迟响应，支撑全职工程师每天高频 Grok Build 本地/云端并发任务</td></tr>
+              <tr><td><strong>Ultra</strong><br><span class="pill">极限封顶档</span></td><td class="mono num">$200 / 月</td><td class="mono num">50x 共享池</td><td class="mono num">按需核验</td><td>最高个人周配额封顶与前沿模型/新特性抢先开放，面向重度多代理并行研发与视频多模态工作室</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="picker">
+      <div class="wrap">
+        <h2>二、交互式选型器：匹配 The X Subscription 档位与月省差额</h2>
+        <p class="sub">根据你的每周编码强度与附加需求，实时推荐最匹配的档位，并与「单独订阅 IDE + AI 对话 + X 会员」对比真实月支出。</p>
+        <div class="calc-box">
+          <div>
+            <div style="font-size:13.5px;font-weight:600;margin-bottom:8px">1. 选择每周 Grok Build / AI 编码强度</div>
+            <div class="seg-group" role="group" aria-label="编码强度">
+              <button type="button" class="chip" data-lvl="light">轻度辅助（每周 &lt;5 小时）</button>
+              <button type="button" class="chip is-on" data-lvl="solo">全栈单人主力（日常 IDE + 问答）</button>
+              <button type="button" class="chip" data-lvl="heavy">全职多仓重构（高频 Cloud Agents）</button>
+              <button type="button" class="chip" data-lvl="ultra">多代理并发 + 重度多模态</button>
+            </div>
+            <div style="font-size:13.5px;font-weight:600;margin-top:16px">2. 勾选你原本会单独购买的叠加需求</div>
+            <div class="checks">
+              <label><input type="checkbox" id="needIde" checked /> 需要主力 AI IDE 补全与重构（原独立订阅约 $20/月）</label>
+              <label><input type="checkbox" id="needX" checked /> 需要 X 实时科技/金融情报与 X Premium+（约 $16/月）</label>
+              <label><input type="checkbox" id="needVideo" /> 需要高频 1080p 生成式视频（推荐搭 Google AI Ultra Veo 3 45K）</label>
+              <label><input type="checkbox" id="needBatch" checked /> 有夜间单测 / 文档清洗等后台批处理（推荐搭 Gemini 4 Helium Batch）</label>
+            </div>
+          </div>
+          <div class="calc-out">
+            <div class="calc-row"><span>推荐 The X Subscription 档位</span><strong id="gRec" style="color:var(--ok)">Premium（$30/月 · 4x 共享池）</strong></div>
+            <div class="calc-row"><span>单独拆买等价工具估算</span><strong class="mono" id="gSep">$56 / 月</strong></div>
+            <div class="calc-row"><span>整合打包每月直观节省</span><strong class="mono" id="gSave" style="color:var(--ok)">省 $26 / 月（-46%）</strong></div>
+            <div class="calc-row"><span>配套离线 / 视频省钱搭档</span><strong id="gPair">Gemini 4 Helium Batch（$0.75/$3.75）</strong></div>
+            <div class="calc-row"><span>避坑提示</span><strong id="gTip">X 账号强绑定设备与地区风控，严禁多人拼车共享</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt">
+      <div class="wrap">
+        <h2>三、跨生态横评：Grok Build vs ChatGPT / Claude / Gemini 4 Helium / Veo 3 45K</h2>
+        <p class="sub">2026 年底最省钱的做法不是把所有工作流押注在同一家厂商，而是用「主交互封顶 + 专用高性价比工具」搭建混合栈。</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>核心场景</th><th>首选方案</th><th class="num">2026-12 参考价</th><th>为什么这样搭配最省钱？</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>IDE 编码 + 实时 X 科技情报</strong></td><td><strong>The X Subscription Premium</strong></td><td class="mono num">$30 / 月</td><td>4x 共享周池一次打包 Grok Build（原 Cursor）+ SuperGrok + X Premium+，消除多端重复扣费</td></tr>
+              <tr><td><strong>多代理长程 CLI（Codex Persistent）</strong></td><td><strong>ChatGPT Pro 20X / 50X</strong></td><td class="mono num">$200 / $500</td><td>重度长程重构免疫 GPT-6.3 Astra &gt;272K 2x 悬崖，详看 <a href="./chatgpt-pro-50x-worth-it.html">Pro 50X 盈亏实测</a></td></tr>
+              <tr><td><strong>离线批处理、CI 评测与文档抽取</strong></td><td><strong>Gemini 4 Helium Batch</strong><br><span class="pill pill-warn">速迁 3.8 Flash</span></td><td class="mono num">$0.75 / $3.75<br>每 1M Token</td><td>默认少吐超 40% 思考输出叠加 Batch 半价；Gemini 3.8 Flash 将于 2027-01-01 翻倍涨价，跨年前务必迁移</td></tr>
+              <tr><td><strong>高频 1080p AI 视频生产</strong></td><td><strong>Google AI Ultra（Veo 3 45K）</strong></td><td class="mono num">$249.99 / 月<br>独享约 ¥1.47/天</td><td>每月独享 45,000 Flow AI / Veo 3 积分，短视频与分镜批量生成成本远低于按条计费 API</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <h2>四、为什么 Grok / The X Subscription 同样不建议多人拼车？</h2>
+        <div class="cards-2">
+          <article class="card">
+            <h3>1. X 账号强绑定设备指纹与地区安全锁</h3>
+            <p>The X Subscription 直接挂载在个人 X 账号之上。多人异地并发登录不仅会频繁触发安全验证与封锁，更可能导致整个 X 账号与历史书签、私信及 Grok Build 工作区一同受限。</p>
+          </article>
+          <article class="card">
+            <h3>2. 统一按周共享池会被同车 Cloud Agents 瞬间耗尽</h3>
+            <p>Grok 问答、视频生成与 Grok Build 编码共用同一按周配额池。只要同车成员连续跑几轮视频生成或云端重构代理，其余成员剩余整周都会陷入限流。对比原号独享仅 ¥4.33–¥7.67/天，建议坚持独立账号激活（参见 <a href="./shared-vs-solo.html">拼车封号 vs 独享精算页</a> 与 <a href="https://suzhe.ai/official-ai-recharge">官方原号直充说明 ↗</a>）。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt">
+      <div class="wrap">
+        <h2>五、高频疑问解答（FAQ）</h2>
+        <div class="faq-list">
+          <article class="faq-item">
+            <h3>The X Subscription 的五档官方价格和配额倍率分别是多少？</h3>
+            <p>2026 年底 The X Subscription 统一整合 Grok、Grok Build（原 Cursor）与 X 权益，共分 5 档：Free（$0，入门试用）、Plus（$8/月，1x 基准周配额池）、Premium（$30/月，4x 共享池，合并 SuperGrok + 原 Cursor Pro + X Premium+）、Super（$100/月，15x 共享池，高峰优先路由）与 Ultra（$200/月，50x 共享池，最高上限与新模型抢先通道）。</p>
+          </article>
+          <article class="faq-item">
+            <h3>Grok Build 和原来的 Cursor 是什么关系？</h3>
+            <p>原 AI 编程编辑器 Cursor 整合进 xAI 生态后统一演进为 Grok Build，同时支持桌面 GUI 与终端 TUI 编码代理工作流。开发者订阅 The X Subscription 后，Grok 对话、视频生成与 Grok Build 编码共用同一个按周滑动的统一配额池。</p>
+          </article>
+          <article class="faq-item">
+            <h3>独立开发者选 Premium（$30/月）还是 Super / Ultra（$100–$200/月）更划算？</h3>
+            <p>绝大多数个人全栈开发者首选 Premium（$30/月）：它以一笔 $30 合并了原本分散的 IDE 编程订阅（约 $20）、AI 对话与 X Premium+，还自带 Grok Bot、Cloud Agents 与视频生成。仅当全职高频运行云端代理、每周稳定打满 4x 共享池时，才需要升级 Super（$100/月，15x）或 Ultra（$200/月，50x）。</p>
+          </article>
+          <article class="faq-item">
+            <h3>Grok Build API 的按量费率是多少？适合什么场景？</h3>
+            <p>xAI Grok Build API 官方费率为输入 $3.00 / 缓存读 $0.30（-90%）/ 输出 $15.00（每百万 Token），Batch 5 折为 $1.50 / $7.50。适合需要把实时 X 舆情检索或代码生成嵌入 CI/CD 与内部服务的团队；个人交互编码建议走 The X Subscription 固定周池封顶预算。</p>
+          </article>
+          <article class="faq-item">
+            <h3>Grok Build 如何搭配 Gemini 4 Helium 与 Google AI Ultra（Veo 3 45K）压低全栈总成本？</h3>
+            <p>交互式 IDE 编码与实时情报交给 The X Subscription Premium（$30/月），确定性异步批处理、文档抽取与夜间单测切给 Gemini 4 Helium Batch（$0.75/$3.75 且默认减少超 40% 思考输出，跨年前务必替代 2027-01-01 翻倍的 Gemini 3.8 Flash），高频 1080p AI 视频生产则可搭配独享 Google AI Ultra / Veo 3 45K（约 ¥1.47/天）。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-links">
+        <a href="./">中文总览</a>
+        <a href="./chatgpt-pro-50x-worth-it.html">Pro 50X 划算吗</a>
+        <a href="./shared-vs-solo.html">拼车封号 vs 独享对比</a>
+        <a href="./api-pricing-2026.html">2026 API 定价总表</a>
+        <a href="./error-codes-2026.html">报错字典</a>
+        <a href="https://github.com/suzhe-ai/ai-subscription-pitfalls-2026">开源防坑算账仓</a>
+        <a href="https://suzhe.ai/grok-build-cursor">SuZhe AI Grok Build 主站</a>
+        <a href="https://suzhe.ai/ai-cost-calculator">五币种成本计算器</a>
+        <a href="https://suzhe.ai/mcp">远程只读 MCP</a>
+      </div>
+      <p>CC BY 4.0 开放计费基准 · 2026-12-20 核验更新，涉及品牌商标均归各自权利方所有。</p>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      var lvl="solo";
+      var MAP={
+        light:{name:"Plus（$8/月 · 1x 基准池）",price:8,baseSep:20,tip:"适合轻度问答与偶发补全；若需 Cloud Agents 可直接选 Premium"},
+        solo:{name:"Premium（$30/月 · 4x 共享池）",price:30,baseSep:20,tip:"一笔打包原 Cursor Pro + SuperGrok + X Premium+，个人性价比最高"},
+        heavy:{name:"Super（$100/月 · 15x 共享池）",price:100,baseSep:100,tip:"高峰期优先路由，适合全职跑多仓 Cloud Agents 的主力工程师"},
+        ultra:{name:"Ultra（$200/月 · 50x 共享池）",price:200,baseSep:220,tip:"最高 50x 周配额池，重度并发可与 ChatGPT Pro 20X/50X 按需错峰"}
+      };
+      var cIde=document.getElementById("needIde");
+      var cX=document.getElementById("needX");
+      var cVid=document.getElementById("needVideo");
+      var cBat=document.getElementById("needBatch");
+      function render(){
+        var m=MAP[lvl]||MAP.solo;
+        var sep=m.baseSep+(cIde&&cIde.checked?20:0)+(cX&&cX.checked?16:0);
+        if(lvl==="light"&&cIde&&cIde.checked&&cX&&cX.checked){m=MAP.solo;}
+        var save=sep-m.price;
+        document.getElementById("gRec").textContent=m.name;
+        document.getElementById("gSep").textContent="$"+sep+" / 月";
+        var sEl=document.getElementById("gSave");
+        if(save>0){
+          sEl.style.color="var(--ok)";
+          sEl.textContent="省 $"+save+" / 月（-"+Math.round((save/sep)*100)+"%）";
+        }else{
+          sEl.style.color="var(--ink)";
+          sEl.textContent="统一周池封顶，省去多平台分账";
+        }
+        var pairs=[];
+        if(cBat&&cBat.checked)pairs.push("Gemini 4 Helium Batch（$0.75/$3.75）");
+        if(cVid&&cVid.checked)pairs.push("Google AI Ultra Veo 3 45K（约 ¥1.47/天）");
+        document.getElementById("gPair").textContent=pairs.length?pairs.join(" + "):"按需单一订阅即可";
+        document.getElementById("gTip").textContent=m.tip;
+      }
+      document.querySelectorAll(".seg-group .chip").forEach(function(btn){
+        btn.addEventListener("click",function(){
+          document.querySelectorAll(".seg-group .chip").forEach(function(b){b.classList.remove("is-on");});
+          btn.classList.add("is-on");
+          lvl=btn.getAttribute("data-lvl");
+          render();
+        });
+      });
+      [cIde,cX,cVid,cBat].forEach(function(el){if(el)el.addEventListener("change",render);});
+      render();
+    })();
+  </script>
+</body>
+</html>

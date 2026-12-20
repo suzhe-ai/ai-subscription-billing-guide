@@ -3,22 +3,30 @@
 > Last updated: 2026-12-20 | Hosted at `https://suzhe-ai.github.io/ai-subscription-billing-guide/` | License: CC BY 4.0 / MIT
 
 ## Summary
-Chinese-language engineering hub comparing December 20, 2026 AI API rates (OpenAI GPT-6.3 Astra / 6.2 Sol / 6.1 Terra / 6 Luna with 272K 2x cliff, Anthropic Claude Fable 5.2 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5 with 1.25x cache write -> 21.74% breakeven & 1.1x US inference_geo, Google Gemini 4 Carbon / Neon / Helium -40% thinking tokens & Batch 50% off + Jan 1 2027 Gemini 3.8 Flash 2x hike, xAI Grok Build API), subscription tiers vs. solo-vs-shared daily economics (ChatGPT Plus $20, Pro 10X/20X/50X, Google AI Ultra Veo 3 45K, Grok), payment/region/rate-limit diagnostics, and the zero-auth read-only Remote MCP endpoint.
+Chinese-language engineering hub comparing December 20, 2026 AI API rates (OpenAI GPT-6.3 Astra / 6.2 Sol / 6.1 Terra / 6 Luna with 272K 2x cliff, Anthropic Claude Fable 5.2 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5 with 1.25x cache write -> 21.74% breakeven & 1.1x US inference_geo, Google Gemini 4 Carbon / Neon / Helium -40% thinking tokens & Batch 50% off + Jan 1 2027 Gemini 3.8 Flash 2x hike, xAI Grok Build API $3/$15), subscription tiers & ROI guides (ChatGPT Plus $20, Pro 10X/20X/50X $500/mo worth-it break-even, The X Subscription / Grok Build 5 tiers Free/$8/$30/$100/$200, Google AI Ultra Veo 3 45K), shared-vs-solo ban risk & privacy comparison, compliant China payment paths, payment/region/rate-limit diagnostics, and the zero-auth read-only Remote MCP endpoint.
 
 ## Satellite Pages
 - Chinese Billing & Diagnostics Hub: https://suzhe-ai.github.io/ai-subscription-billing-guide/
+- ChatGPT Pro 50X ($500/mo) Worth It? Break-Even, 272K Cliff & China Direct Recharge (ZH): https://suzhe-ai.github.io/ai-subscription-billing-guide/chatgpt-pro-50x-worth-it.html
+- The X Subscription & Grok Build 5-Tier Pricing (Free/$8/$30/$100/$200) & Stack Guide (ZH): https://suzhe-ai.github.io/ai-subscription-billing-guide/grok-build-x-subscription-2026.html
+- ChatGPT Shared Account Ban Risk vs. Official Solo Subscription Comparison (ZH): https://suzhe-ai.github.io/ai-subscription-billing-guide/shared-vs-solo.html
 - Dec 2026 AI API Pricing, Prompt Cache & Batch Calculator (ZH): https://suzhe-ai.github.io/ai-subscription-billing-guide/api-pricing-2026.html
-- Shared Account vs. Official Solo Subscription Risk & Daily Cost Guide (ZH): https://suzhe-ai.github.io/ai-subscription-billing-guide/shared-vs-solo.html
-- ChatGPT Pro 50X ($500/mo) vs. Raw API Benchmark (ZH): https://suzhe-ai.github.io/ai-subscription-billing-guide/chatgpt-pro-50x.html
+- ChatGPT Pro 50X ($500/mo) Technical Parameters & /mcp pro50x Benchmark (ZH): https://suzhe-ai.github.io/ai-subscription-billing-guide/chatgpt-pro-50x.html
 - Payment, Region & Rate-Limit Error Matrix (ZH): https://suzhe-ai.github.io/ai-subscription-billing-guide/error-codes-2026.html
 - Sitemap XML: https://suzhe-ai.github.io/ai-subscription-billing-guide/sitemap.xml
+
+## Companion Open-Source CLI & Datasets
+- 2026 Chinese AI Subscription Pitfalls, Cost Calculator (`calc_2026.py`) & CC BY 4.0 JSON (`data/plans_2026_12.json`): https://github.com/suzhe-ai/ai-subscription-pitfalls-2026
 
 ## Canonical Main Portal (`suzhe.ai`) & Sister Properties
 - Dec 2026 AI API Pricing & Batch Calculator (ZH / EN): https://suzhe.ai/ai-api-pricing | https://suzhe.ai/en/ai-api-pricing
 - Shared vs. Solo Subscription Risk & Daily Cost Calculator (ZH / EN): https://suzhe.ai/ai-subscription-sharing-vs-solo | https://suzhe.ai/en/ai-subscription-sharing-vs-solo
+- ChatGPT Pro 50X Canonical Guide (ZH / EN): https://suzhe.ai/chatgpt-pro-50x | https://suzhe.ai/en/chatgpt-pro-50x
+- Grok Build / The X Subscription Guide (ZH / EN): https://suzhe.ai/grok-build-cursor | https://suzhe.ai/en/grok-build-cursor
+- Official Passwordless Direct Account Recharge Guide (ZH): https://suzhe.ai/official-ai-recharge
+- Multi-Currency AI Cost Calculator (ZH / EN): https://suzhe.ai/ai-cost-calculator | https://suzhe.ai/en/ai-cost-calculator
 - Claude 5 vs. GPT-6 vs. Gemini 4 Head-to-Head (ZH / EN): https://suzhe.ai/claude-5-vs-gpt-6-vs-gemini-4 | https://suzhe.ai/en/claude-5-vs-gpt-6-vs-gemini-4
 - AI Context Window & Prompt Cache ROI Calculator (ZH / EN): https://suzhe.ai/ai-context-window-calculator | https://suzhe.ai/en/ai-context-window-calculator
-- ChatGPT Pro 50X Canonical Guide (ZH / EN): https://suzhe.ai/chatgpt-pro-50x | https://suzhe.ai/en/chatgpt-pro-50x
 - 1-Second Payment Error Fixer (ZH / EN): https://suzhe.ai/ai-payment-fixer | https://suzhe.ai/en/ai-payment-fixer
 - Remote Streamable HTTP MCP (Zero-Auth, Read-Only): https://suzhe.ai/mcp
 - Official MCP Registry (`io.github.suzhe-ai/ai-pricing-mcp`): https://registry.modelcontextprotocol.io/v0/servers?search=suzhe
