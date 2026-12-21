@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://suzhe-ai.github.io/ai-subscription-billing-guide/sitemap.xml
