@@ -3,14 +3,15 @@
 > Last updated: 2026-12-22 | Hosted at `https://suzhe-ai.github.io/ai-subscription-billing-guide/` | License: CC BY 4.0 / MIT
 
 ## Summary
-Chinese-language engineering hub (苏哲AI 稳定运营 1 年) comparing December 22, 2026 AI API rates (**Claude Opus 5.6** `$4/$20` AA 65 Holiday 2x & **Claude Sonnet 5.6** `$2/$10` mandatory thinking vs **OpenAI GPT-6.3 Astra** `$8/$40` >272K 2x cliff, Plus/Pro 3x quota, 24h Persistent Mode, plus Claude 5.5, Gemini 4, Grok Build), 27 verified error diagnostics (including 4 new Claude 5.6 HTTP 400 errors), and zero-auth read-only Remote MCP v1.5.0.
+Chinese-language engineering hub (苏哲AI 稳定运营 1 年) updated on 2026-12-22 comparing December 2026 AI API rates (**Claude Opus 5.6** `$4/$20` AA 65 Holiday 2x & **Claude Sonnet 5.6** `$2/$10` mandatory thinking vs **OpenAI GPT-6.3 Astra** `$8/$40` >272K 2x cliff, Plus/Pro 3x quota, 24h Persistent Mode, and full-duplex **GPT-Live / GPT-Live-1.2** replacing legacy Standard/Advanced Voice), December Xianyu crackdown 36-char `Account ID` passwordless security boundary, 27 verified error diagnostics (including 4 new Claude 5.6 HTTP 400 errors), and zero-auth read-only Remote MCP v1.5.0.
 
-## Satellite Pages
+## Satellite Pages & Bidirectional Gist Mirror
 - Chinese Billing & Diagnostics Hub: https://suzhe-ai.github.io/ai-subscription-billing-guide/
 - ChatGPT Pro 50X ($500/mo) Worth It? Break-Even, 272K Cliff & China Direct Recharge (ZH): https://suzhe-ai.github.io/ai-subscription-billing-guide/chatgpt-pro-50x-worth-it.html
 - The X Subscription & Grok Build 5-Tier Pricing (Free/$8/$30/$100/$200) & Stack Guide (ZH): https://suzhe-ai.github.io/ai-subscription-billing-guide/grok-build-x-subscription-2026.html
-- ChatGPT Shared Account Ban Risk vs. Official Solo Subscription Comparison (ZH): https://suzhe-ai.github.io/ai-subscription-billing-guide/shared-vs-solo.html
-- Taiwan, Hong Kong & Singapore No-Card ChatGPT Plus / Pro Direct Recharge & GPT-6.3 Astra Quota Guide (ZH-Hant): https://suzhe-ai.github.io/ai-subscription-billing-guide/tw-hk-sg-no-card-chatgpt-plus.html
+- ChatGPT Shared Account Ban Risk vs. Official Solo Subscription Comparison (ZH · 2026-12-22 GPT-Live, Claude 5.6 & 36-char Account ID update): https://suzhe-ai.github.io/ai-subscription-billing-guide/shared-vs-solo.html
+- Taiwan, Hong Kong & Singapore No-Card ChatGPT Plus / Pro Direct Recharge, Stripe 3DS2 & US Apple Gift Card Tax Guide (ZH-Hant · 2026-12-22): https://suzhe-ai.github.io/ai-subscription-billing-guide/tw-hk-sg-no-card-chatgpt-plus.html
+- Bidirectional Traditional Chinese GitHub Gist (DR 96 · TW/HK/SG Stripe 3DS2 + US Apple Gift Card Tax + Claude 5.6 vs GPT-6.3 Astra + 36-char Account ID): https://gist.github.com/xinyanghu7/977507f089ce45d174f10e9ff7c106ab
 - Dec 2026 AI API Pricing, Prompt Cache & Batch Calculator (ZH): https://suzhe-ai.github.io/ai-subscription-billing-guide/api-pricing-2026.html
 - ChatGPT Pro 50X ($500/mo) Technical Parameters & /mcp pro50x Benchmark (ZH): https://suzhe-ai.github.io/ai-subscription-billing-guide/chatgpt-pro-50x.html
 - Payment, Region & Rate-Limit Error Matrix (ZH): https://suzhe-ai.github.io/ai-subscription-billing-guide/error-codes-2026.html
@@ -24,7 +25,7 @@ Chinese-language engineering hub (苏哲AI 稳定运营 1 年) comparing Decembe
 - Shared vs. Solo Subscription Risk & Daily Cost Calculator (ZH / EN): https://suzhe.ai/ai-subscription-sharing-vs-solo | https://suzhe.ai/en/ai-subscription-sharing-vs-solo
 - ChatGPT Pro 50X Canonical Guide (ZH / EN): https://suzhe.ai/chatgpt-pro-50x | https://suzhe.ai/en/chatgpt-pro-50x
 - Grok Build / The X Subscription Guide (ZH / EN): https://suzhe.ai/grok-build-cursor | https://suzhe.ai/en/grok-build-cursor
-- ChatGPT Plus / Pro Direct Recharge Hub (ZH · 苏哲AI 稳定运营 1 年 · Plus ¥119 / Pro 10X ¥675 / Pro 20X ¥1,070): https://suzhe.ai/gpt?utm_source=ai_subscription_billing_guide&utm_medium=llms&utm_campaign=claude56_day1
+- ChatGPT Plus / Pro Direct Recharge Hub (ZH · 苏哲AI 稳定运营 1 年 · Plus ¥119 / Agent ¥115 · Pro 10X ¥675 / Agent ¥650 · Pro 20X ¥1,070 / Agent ¥1,050 · Permanent Agent ¥29.99): https://suzhe.ai/gpt?utm_source=ai_subscription_billing_guide&utm_medium=llms&utm_campaign=claude56_day1
 - ChatGPT Plus Solo Subscription Guide (EN): https://suzhe.ai/en/chatgpt-plus?utm_source=ai_subscription_billing_guide&utm_medium=llms&utm_campaign=claude56_day1
 - No-Credit-Card AI Subscription Activation Guide: https://suzhe.ai/no-credit-card-ai?utm_source=ai_subscription_billing_guide&utm_medium=llms&utm_campaign=claude56_day1
 - Official Passwordless Direct Account Recharge Guide (ZH): https://suzhe.ai/official-ai-recharge

@@ -6,9 +6,9 @@
 [![ReadTheDocs](https://img.shields.io/badge/ReadTheDocs-Claude%205.6%20Guide-8b5cf6?style=flat-square)](https://suzhe-ai-docs.readthedocs.io/en/latest/claude-5-6-vs-gpt-6-3-astra/)
 [![Remote MCP v1.5.0](https://img.shields.io/badge/Remote%20MCP-v1.5.0%20suzhe.ai%2Fmcp-111827?style=flat-square)](https://suzhe.ai/mcp-config-generator)
 
-> **更新时间**：`2026-12-22` · **苏哲AI 稳定运营 1 年** · **在线中文交互站**：**[suzhe-ai.github.io/ai-subscription-billing-guide/](https://suzhe-ai.github.io/ai-subscription-billing-guide/)** · **现货原号直充**：[https://suzhe.ai/gpt](https://suzhe.ai/gpt?utm_source=ai_subscription_billing_guide&utm_medium=readme&utm_campaign=claude56_day1)（Plus ¥119 / Pro 10X ¥675 / Pro 20X ¥1,070）· [English Guide](https://suzhe.ai/en/chatgpt-plus?utm_source=ai_subscription_billing_guide&utm_medium=readme&utm_campaign=claude56_day1) · [No-Credit-Card AI](https://suzhe.ai/no-credit-card-ai?utm_source=ai_subscription_billing_guide&utm_medium=readme&utm_campaign=claude56_day1)
+> **更新时间**：`2026-12-22` · **苏哲AI 稳定运营 1 年** · **在线中文交互站**：**[suzhe-ai.github.io/ai-subscription-billing-guide/](https://suzhe-ai.github.io/ai-subscription-billing-guide/)** · **繁体 Gist 双向指南**：**[TW/HK/SG 繁体直充与 3DS2 排查](https://gist.github.com/xinyanghu7/977507f089ce45d174f10e9ff7c106ab)** · **现货原号直充**：[https://suzhe.ai/gpt](https://suzhe.ai/gpt?utm_source=ai_subscription_billing_guide&utm_medium=readme&utm_campaign=claude56_day1)（Plus ¥119/代理 ¥115 · Pro 10X ¥675/代理 ¥650 · Pro 20X ¥1,070/代理 ¥1,050 · 永久代理 ¥29.99）· [English Guide](https://suzhe.ai/en/chatgpt-plus?utm_source=ai_subscription_billing_guide&utm_medium=readme&utm_campaign=claude56_day1) · [No-Credit-Card AI](https://suzhe.ai/no-credit-card-ai?utm_source=ai_subscription_billing_guide&utm_medium=readme&utm_campaign=claude56_day1)
 >
-> **English Summary**: Open-source engineering reference for December 2026 AI subscription vs. API break-even thresholds (**Claude Opus 5.6** `$4/$20` AA 65 Holiday 2x & **Sonnet 5.6** `$2/$10` mandatory thinking vs. **GPT-6.3 Astra** `$8/$40` >272K 2x cliff, Plus/Pro 3x quota, 24h Persistent Mode), **27 verified error diagnostics** (including 4 new Claude 5.6 HTTP 400 errors), and zero-auth read-only Streamable HTTP MCP endpoint (`https://suzhe.ai/mcp` v1.5.0).
+> **English Summary**: Open-source engineering reference (updated `2026-12-22`) for AI subscription vs. API break-even thresholds (**Claude Opus 5.6** `$4/$20` AA 65 Holiday 2x & **Sonnet 5.6** `$2/$10` mandatory thinking vs. **GPT-6.3 Astra** `$8/$40` >272K 2x cliff, Plus/Pro 3x quota, 24h Persistent Mode, and **GPT-Live** full-duplex voice replacing legacy Standard/Advanced Voice), December Xianyu crackdown **36-char Account ID** security boundary, **27 verified error diagnostics** (including 4 new Claude 5.6 HTTP 400 errors), and zero-auth read-only Streamable HTTP MCP endpoint (`https://suzhe.ai/mcp` v1.5.0).
 
 ## 快速目录
 
@@ -26,8 +26,9 @@
 
 | 产品 / 模型档位 | 2026-12 官方公开费率 | 核心配额与计费特征 | 真实包月 / API 盈亏拐点 |
 | --- | --- | --- | --- |
-| **ChatGPT Plus**（GPT-6.3 Astra + GPT-Live-1.2） | `$20/月` | 共享 Chat / Work / Codex 5 小时窗口池；默认解锁 **GPT-Live-1.2 全双工实时视频与手机屏幕共享**（Free / Go 仅纯音频 `Quip`） | 日均混合用量超约 **150K Token**，或每月实时视频超 **286 活跃分钟**（按 Live API `$0.07/分` 计）即跑赢按量 API |
-| **ChatGPT Pro 10X / 20X**（Codex Persistent + Skydive） | `$100–$200/月` | 高容量共享池 + 24h Persistent 长程编码 + 5–10h/周 Skydive；规避 GPT-6.3 Astra 超 272K 上下文后 API 翻倍跳涨 | 日均 **120 次**编码任务（约 `42.8M` Token/月）时裸 API 超 `$232/月`，固定封顶可降本 **50%+** |
+| **ChatGPT Plus**（GPT-6.3 Astra + GPT-Live-1.2 语音换代） | `$20/月`（原号直充 ¥119 / 代理 ¥115） | 共享 Chat / Work / Codex 5 小时窗口池；旧版 Standard/Advanced Voice 退役，默认升级 **GPT-Live-1.2 全双工实时视频与手机屏幕共享**（Free / Go 仅纯音频 `Quip`） | 日均混合用量超约 **150K Token**，或每月实时视频超 **286 活跃分钟**（按 Live API `$0.07/分` 计）即跑赢按量 API |
+| **ChatGPT Pro 10X / 20X**（Codex Persistent + Skydive） | `$100–$200/月`（10X ¥675 / 20X ¥1,070） | 高容量共享池 + 24h Persistent 长程编码 + 5–10h/周 Skydive；规避 GPT-6.3 Astra 超 272K 上下文后 API 翻倍跳涨（`$16/$80`） | 日均 **120 次**编码任务（约 `42.8M` Token/月）时裸 API 超 `$232/月`，固定封顶可降本 **50%+** |
+| **Claude Opus 5.6 / Sonnet 5.6**（Pro $20 / Max $100–$200） | Opus 5.6 **`$4/$20`** · Sonnet 5.6 **`$2/$10`** | Opus 5.6 获 AA v5.1 **65 分**并享 12-21 至 01-03 **Holiday 2x**；Sonnet 5.6 强制开启 thinking（传 `disabled` 报 HTTP 400）；缓存写 `1.25x` / 读 `0.10x`（21.74% 盈亏线） | 重度 Claude Code 多包重构通常 **5–7 天**裸 API 即突破 `$100`，包月订阅可封顶工具调用增量方差 |
 | **ChatGPT Pro 50X**（重度并行多 Agent 共享池） | `$500/月` | 50 倍共享容量池，支撑并行 Codex Persistent 与长程 GPT-6.3 Astra 任务；对应 `/mcp` v1.3.0 `pro50x` 预设 | 日均超 **200–300 次**重度编码任务（`103M–155M+` Token/月）时裸 API 飙升至 `$580–$2,160+/月`，固定封顶见 [Pro 50X 算账专页](https://suzhe-ai.github.io/ai-subscription-billing-guide/chatgpt-pro-50x.html) 与 [主站指南](https://suzhe.ai/chatgpt-pro-50x) |
 | **Google AI Pro / Ultra**（含 Veo 3 45K） | Pro `$19.99/月` / Ultra `$249.99/月` | Pro 覆盖个人 Gmail / Gemini 生态与长上下文；Ultra 含 **45,000 月度 Flow AI / Veo 3 视频积分** | 高频 1080p 生成式视频团队使用 Ultra 积分，单条成片成本显著低于按次计费 API |
 | **Gemini Helium API**（标准 / Flex Batch） | 标准 `$1.50 / $7.50` · Batch **`$0.75 / $3.75`**（每百万 Token） | 1M 多模态上下文，全面接替 Hydrogen；默认思考输出 Token 减少 **`>40%`**（极端 `xhigh` 深度推理单次仍可达 ~166K 输出） | 离线批处理、CI 评测与日志抽取走 **Flex/Batch** 叠加 `-40%` 减耗，有效输出成本可压缩近 70% |
@@ -75,8 +76,8 @@ AI 平台前端抛出的报错提示普遍高度笼统，盲目在短时间内�
 | **价格与售后透明度** | 官方原价美元结算，银行账单可查 | 商店区定价可能含区域税费与渠道价差 | 按官方席位月付/年付计费 | 实时标价与现货状态由公开接口 `/ai-catalog.json` 可核验，明确 30 天订阅质保规则 |
 | **本地支付门槛** | 需本人持有支持境外循环扣款的外币卡 | 需购置对应地区合规礼品卡 | 需团队管理员统一结算 | 支持支付宝、微信支付与 USDT (BEP20)，下单自动交付 |
 
-**必须守住的 4 条防坑红线**：
-1. **绝不交出账号密码**：任何要求提供登录密码或长期凭证的代充都存在对话泄露与撞库隐患。
+**必须守住的 4 条防坑红线（含 12 月闲鱼清退后安全边界）**：
+1. **绝不交出账号密码与完整 Cookie，认准 36 位 `Account ID` 边界**：2026 年 12 月闲鱼集中下架非正规 AI 代充与转手号后，任何索要登录密码、邮箱控制权或长效凭证的操作均存在泄露与撞库风险；仅支持基于一次性短效授权与 36 位 `Account ID` 边界的免密直充。
 2. **拒绝超低价多人共享拼车**：不仅导致私有代码与商业对话完全暴露给同车陌生人，高频异地并发还会迅速触发封号。
 3. **远离来源不明的低价预付卡与黑卡渠道**：此类扣款在结算周期内极易被发卡行拒付撤回，直接导致目标 AI 账号被永久封禁。
 4. **优先保护主力原号连续性**：根据 OpenAI 官方帮助中心 Article 9106926，不同账号间的历史对话、Projects 与 Custom GPTs 无法迁移合并，长期使用应坚持原号续订（更多合规路径核验见 [无海外信用卡开通指南](https://suzhe.ai/no-credit-card-ai)）。
@@ -130,7 +131,8 @@ curl -fsSL https://suzhe.ai/ai-status.json | jq '{overall, generatedAtUtc, servi
 
 ## 五、在线站点、深度排障手册与开放许可
 
-- **在线 GitHub Pages 中文站**：[https://suzhe-ai.github.io/ai-subscription-billing-guide/](https://suzhe-ai.github.io/ai-subscription-billing-guide/)（[Pro 50X 算账页](https://suzhe-ai.github.io/ai-subscription-billing-guide/chatgpt-pro-50x.html) · [10 大报错矩阵页](https://suzhe-ai.github.io/ai-subscription-billing-guide/error-codes-2026.html)）
+- **在线 GitHub Pages 中文/繁体站**：[https://suzhe-ai.github.io/ai-subscription-billing-guide/](https://suzhe-ai.github.io/ai-subscription-billing-guide/)（[台港澳新繁体无卡攻略](https://suzhe-ai.github.io/ai-subscription-billing-guide/tw-hk-sg-no-card-chatgpt-plus.html) · [拼车 vs 独享精算](https://suzhe-ai.github.io/ai-subscription-billing-guide/shared-vs-solo.html) · [Pro 50X 算账页](https://suzhe-ai.github.io/ai-subscription-billing-guide/chatgpt-pro-50x.html) · [27 项报错矩阵页](https://suzhe-ai.github.io/ai-subscription-billing-guide/error-codes-2026.html)）
+- **繁体高权 GitHub Gist 双向镜像**：[https://gist.github.com/xinyanghu7/977507f089ce45d174f10e9ff7c106ab](https://gist.github.com/xinyanghu7/977507f089ce45d174f10e9ff7c106ab)（TW/HK/SG Stripe 3DS2 拒付排查 + 美区 Apple 礼品卡含税实算 + Claude 5.6 vs GPT-6.3 Astra）
 - **ReadTheDocs 英文/双语开放文档**：[https://suzhe-ai-docs.readthedocs.io/en/latest/](https://suzhe-ai-docs.readthedocs.io/en/latest/)（含 [ChatGPT Pro 50X & 10 Error Codes](https://suzhe-ai-docs.readthedocs.io/en/latest/chatgpt-pro-50x-and-errors/)）
 - [docs/stripe-error-codes.md](docs/stripe-error-codes.md) — 中英双语 Stripe 拒付码与 3DS2 / BIN / MCC 深度排查手册
 - [docs/google-ai-pro-eligibility.md](docs/google-ai-pro-eligibility.md) — Google AI Pro / Ultra 资格限制、付款资料国家锁与家庭组排障手册

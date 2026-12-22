@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <meta name="msvalidate.01" content="AF6DAA3E4FF143AD957E57E4B949A0F9" />
   <title>ChatGPT 拼车封号风险与官方原号独享对比精算（2026）：隐私泄露、5 小时池与日均成本 — SuZhe AI</title>
-  <meta name="description" content="2026 年 12 月深度拆解 ChatGPT 拼车/合租封号原因、对话与文件泄露风险、5 小时滑动额度池争抢，对比官方原号免密码独享日均成本（Plus ¥3.97/天、Google AI Ultra Veo 3 45K ¥1.47/天、Grok Plus ¥4.33/天）与 7 维架构总表。" />
+  <meta name="description" content="2026 年 12 月深度拆解 ChatGPT 拼车/合租封号原因、12 月闲鱼清退后 36 位 Account ID 安全边界、GPT-Live 语音换代与 Claude 5.6 定价对照，对比官方原号免密码独享日均成本（ChatGPT Plus ¥3.97/天、Google AI Ultra Veo 3 45K ¥1.47/天）与 7 维架构总表。" />
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large" />
   <link rel="canonical" href="https://suzhe-ai.github.io/ai-subscription-billing-guide/shared-vs-solo.html" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="zh_CN" />
-  <meta property="og:title" content="AI 订阅合租拼车 vs 官方原号独享精算指南（2026）" />
-  <meta property="og:description" content="算清官方独享按 30 天摊算的真实日均成本，从架构拆解合租拼车在隐私边界、5 小时共享池与本地 CLI 登录态上的四大硬伤。" />
+  <meta property="og:title" content="AI 订阅合租拼车 vs 官方原号独享精算指南（2026-12）" />
+  <meta property="og:description" content="算清官方独享按 30 天摊算的真实日均成本，同步 GPT-Live 语音换代、Claude 5.6 定价对照与 12 月闲鱼清退后 36 位 Account ID 安全边界。" />
   <meta property="og:url" content="https://suzhe-ai.github.io/ai-subscription-billing-guide/shared-vs-solo.html" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"ChatGPT 拼车封号风险与官方原号独享对比精算（2026）：隐私泄露、5 小时池与日均成本","datePublished":"2026-12-20","dateModified":"2026-12-20","inLanguage":"zh-CN","author":{"@type":"Organization","name":"SuZhe AI","url":"https://suzhe.ai"},"mainEntityOfPage":"https://suzhe-ai.github.io/ai-subscription-billing-guide/shared-vs-solo.html","about":["ChatGPT Shared Account Ban Risk","AI Subscription Sharing vs Solo","ChatGPT Plus Solo Cost","5-Hour Rolling Quota Pool","Codex CLI Account Isolation","Veo 3 45K"]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ChatGPT 拼车合租为什么容易封号并触发 Unusual Activity？","acceptedAnswer":{"@type":"Answer","text":"OpenAI 与 Anthropic 的风控引擎会实时监测同一账号的并发出口 ASN、地理位置跳变与设备指纹。多人跨区同时登录或同车任意成员触发违规审查时，极易引发 Unusual Activity 拦截或整号停用，连坐导致所有合租成员立即失联且无法申诉找回。"}},{"@type":"Question","name":"多人合租拼车或镜像车会不会泄露我的聊天记录、代码和上传文件？","acceptedAnswer":{"@type":"Answer","text":"存在直接隐私边界隐患。同一账号下的聊天记录、上传的合同/财报/私有代码以及长期 Memory 均归属同一命名空间；无论是原生共享账号还是存在隔离缺陷的镜像中转站，都无法提供官方原号级别的物理数据隔离。"}},{"@type":"Question","name":"官方原号独享 ChatGPT Plus 和 Google AI Ultra 折合每天只要多少钱？","acceptedAnswer":{"@type":"Answer","text":"按 30 天摊算，Google AI Ultra（含 45,000 Flow / Veo 3 积分）独享约 ¥1.47/天（参考 ¥43.99/月），ChatGPT Plus（1X 原号独享）约 ¥3.97/天（参考 ¥119/月），Grok Plus 约 ¥4.33/天（参考 ¥130/月）。相比 5 人拼车每天仅差 ¥0.64–¥2.57，却彻底消除隐私泄露、429 抢池与连坐封号风险。"}},{"@type":"Question","name":"为什么多人合租拼车在工作高峰期经常瞬间触发 429 或强制降级？","acceptedAnswer":{"@type":"Answer","text":"OpenAI 与 Anthropic 的付费配额均采用账号级 5 小时滑动共享窗口（Chat、Work、GPT-Live-1.2 实时视频与 Codex CLI 共用池）。工作日高峰期只要同车 1–2 人连续跑多文件重构或实时视频，整车成员会在几十分钟内集体撞墙并等待数小时冷却。"}},{"@type":"Question","name":"运行 Codex CLI、Claude Code 或长期 Projects 能不能用合租拼车账号？","acceptedAnswer":{"@type":"Answer","text":"极不推荐。本地 CLI 与 24 小时持久代理依赖稳定的 OAuth 刷新令牌与单一环境特征，合租下的异地并发登录会不断顶掉本地会话；而且根据 OpenAI 官方机制，跨账号无法迁移历史对话、Memory、Projects 与 Custom GPTs，拼车翻车即永久清零。"}},{"@type":"Question","name":"国内没有海外信用卡，怎么免密码开通官方原号独享而不丢历史记录？","acceptedAnswer":{"@type":"Answer","text":"优先选择本人合规外币卡直付、外区正规 App Store 礼品卡内购，或支持支付宝/微信/USDT 的免密码官方原号直充自助激活方案。全程不交账号登录密码，在你长期使用的本人原号上直接生效并保留全部历史对话、Memory 与 Projects。"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"ChatGPT 拼车封号风险与官方原号独享对比精算（2026）：隐私泄露、36 位 Account ID 边界与日均成本","datePublished":"2026-12-20","dateModified":"2026-12-22","inLanguage":"zh-CN","author":{"@type":"Organization","name":"SuZhe AI","url":"https://suzhe.ai"},"mainEntityOfPage":"https://suzhe-ai.github.io/ai-subscription-billing-guide/shared-vs-solo.html","about":["ChatGPT Shared Account Ban Risk","AI Subscription Sharing vs Solo","ChatGPT Plus Solo Cost","5-Hour Rolling Quota Pool","GPT-Live Voice Upgrade","Claude 5.6 Pricing","36-Char Account ID Security"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ChatGPT 拼车合租为什么容易封号并触发 Unusual Activity？","acceptedAnswer":{"@type":"Answer","text":"OpenAI 与 Anthropic 的风控引擎会实时监测同一账号的并发出口 ASN、地理位置跳变与设备指纹。多人跨区同时登录或同车任意成员触发违规审查时，极易引发 Unusual Activity 拦截或整号停用，连坐导致所有合租成员立即失联且无法申诉找回。"}},{"@type":"Question","name":"多人合租拼车或镜像车会不会泄露我的聊天记录、代码和上传文件？","acceptedAnswer":{"@type":"Answer","text":"存在直接隐私边界隐患。同一账号下的聊天记录、上传的合同/财报/私有代码以及长期 Memory 均归属同一命名空间；无论是原生共享账号还是存在隔离缺陷的镜像中转站，都无法提供官方原号级别的物理数据隔离。"}},{"@type":"Question","name":"官方原号独享 ChatGPT Plus 和 Google AI Ultra 折合每天只要多少钱？","acceptedAnswer":{"@type":"Answer","text":"按 30 天摊算，Google AI Ultra（含 45,000 Flow / Veo 3 积分）独享约 ¥1.47/天（参考 ¥43.99/月），ChatGPT Plus（1X 原号独享，含 GPT-6.3 Astra 3x 与 GPT-Live 实时视频）约 ¥3.97/天（公开 ¥119/月，代理 ¥115），Claude Pro 5.6 官方 $20/月（含 Holiday 2x 与 Opus 5.6 $4/$20、Sonnet 5.6 $2/$10 对照）。相比 5 人拼车每天仅差不到一杯豆浆，却彻底消除隐私泄露、429 抢池与连坐封号风险。"}},{"@type":"Question","name":"为什么多人合租拼车在工作高峰期经常瞬间触发 429 或强制降级？","acceptedAnswer":{"@type":"Answer","text":"OpenAI 与 Anthropic 的付费配额均采用账号级 5 小时滑动共享窗口（Chat、Work、全面接管旧版语音的 GPT-Live-1.2 实时视频与 Codex CLI 共用池）。工作日高峰期只要同车 1–2 人连续跑多文件重构或实时视频，整车成员会在几十分钟内集体撞墙并等待数小时冷却。"}},{"@type":"Question","name":"运行 Codex CLI、Claude Code 或长期 Projects 能不能用合租拼车账号？","acceptedAnswer":{"@type":"Answer","text":"极不推荐。本地 CLI 与 24 小时持久代理依赖稳定的 OAuth 刷新令牌与单一环境特征，合租下的异地并发登录会不断顶掉本地会话；而且根据 OpenAI 官方 Article 9106926 机制，跨账号无法迁移历史对话、Memory、Projects 与 Custom GPTs，拼车翻车即永久清零。"}},{"@type":"Question","name":"12 月闲鱼等平台清退非正规代充后，怎么免密码开通官方原号独享才安全？","acceptedAnswer":{"@type":"Answer","text":"2026 年 12 月闲鱼集中下架黑卡代充、成品转手号与拼车后，务必拒绝向任何第三方交付登录密码、邮箱控制权或完整长效 Cookie。应优先选择本人合规外币卡直付，或支持支付宝/微信/USDT 且严守 36 位 Account ID 与一次性短效授权安全边界的免密码原号直充方案（如稳定运营 1 年的苏哲AI）。"}}]}</script>
   <style>
     :root{--bg:#ffffff;--canvas:#f5f5f7;--ink:#1d1d1f;--ink-2:#424245;--muted:#6e6e73;--line:#e8e8ed;--line-strong:#d2d2d7;--blue:#0071e3;--blue-h:#0077ed;--ok:#1d7d38;--warn:#b64400;--mono:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","SF Pro Text","Segoe UI",sans-serif}
     *{box-sizing:border-box}
@@ -85,9 +85,10 @@
         <a href="./chatgpt-pro-50x-worth-it.html">Pro 50X 划算吗</a>
         <a href="./grok-build-x-subscription-2026.html">Grok Build 五档价</a>
         <a class="is-cur" href="./shared-vs-solo.html">拼车 vs 独享</a>
+        <a href="./tw-hk-sg-no-card-chatgpt-plus.html">台港澳新無卡攻略</a>
         <a href="./api-pricing-2026.html">2026 API 定价</a>
         <a href="./error-codes-2026.html">报错字典</a>
-        <a href="https://suzhe.ai/ai-subscription-sharing-vs-solo">SuZhe AI ↗</a>
+        <a href="https://suzhe.ai/gpt?utm_source=ai_subscription_billing_guide&utm_medium=shared_vs_solo&utm_campaign=wave22_zh_highconv">SuZhe AI /gpt ↗</a>
       </nav>
     </div>
   </header>
@@ -95,14 +96,14 @@
   <main>
     <section class="hero">
       <div class="wrap">
-        <div class="eyebrow">2026-12-20 架构与成本精算 · 日均摊算 + 隐私与配额风险模型</div>
+        <div class="eyebrow">2026-12-22 架构与成本精算 · 日均摊算 + GPT-Live 语音换代 + Claude 5.6 定价 + 36 位 Account ID 安全边界</div>
         <h1>AI 合租拼车 vs 官方原号独享：真实日均成本与 4 类架构硬伤</h1>
-        <p class="lead">很多人选低价合租车是冲着「省钱」，但折算到每天后，官方原号独享与多人拼车的日均差价往往只有 ¥2–¥3。本页用透明数据对比日均成本、5 小时共享池争抢、隐私隔离与本地 CLI 稳定性，帮你做不踩坑的理性选择。</p>
+        <p class="lead">很多人选低价合租车是冲着「省钱」，但折算到每天后，官方原号独享与多人拼车的日均差价往往只有 ¥2–¥3。本页用透明数据对比日均成本、5 小时共享池争抢、GPT-Live 语音换代、Claude 5.6 定价对照以及 12 月闲鱼清退后的 36 位 Account ID 安全边界，帮你做不踩坑的理性选择。</p>
         <div class="actions">
-          <a class="btn btn-primary" href="https://suzhe.ai/ai-subscription-sharing-vs-solo">打开主站日均成本与风险精算器 ↗</a>
-          <a class="btn btn-ghost" href="https://suzhe.ai/ai-api-pricing">对比按量 API 定价全表 ↗</a>
-          <a class="btn btn-ghost" href="https://suzhe.ai/claude-5-vs-gpt-6-vs-gemini-4">三大旗舰模型横评 ↗</a>
-          <a class="btn btn-ghost" href="https://suzhe.ai/official-ai-recharge">免密码原号直充说明 ↗</a>
+          <a class="btn btn-primary" href="https://suzhe.ai/gpt?utm_source=ai_subscription_billing_guide&utm_medium=shared_vs_solo&utm_campaign=wave22_zh_highconv">打开 /gpt 免密码原号直充（稳 1 年）↗</a>
+          <a class="btn btn-ghost" href="https://suzhe.ai/ai-subscription-sharing-vs-solo">主站日均成本与风险精算器 ↗</a>
+          <a class="btn btn-ghost" href="https://gist.github.com/xinyanghu7/977507f089ce45d174f10e9ff7c106ab">繁体 GitHub Gist 对照 ↗</a>
+          <a class="btn btn-ghost" href="https://suzhe.ai/en/chatgpt-plus?utm_source=ai_subscription_billing_guide&utm_medium=shared_vs_solo&utm_campaign=wave22_zh_highconv">ChatGPT Plus Guide (EN) ↗</a>
         </div>
       </div>
     </section>
@@ -118,7 +119,7 @@
               <button type="button" class="chip is-on" data-prof="daily">日常写作与研究（Plus）</button>
               <button type="button" class="chip" data-prof="code">全职开发 / Codex CLI（Pro 10X/20X）</button>
               <button type="button" class="chip" data-prof="video">视频生成 / Veo 3 45K</button>
-              <button type="button" class="chip" data-prof="grok">X 实时舆情与 Grok 检索</button>
+              <button type="button" class="chip" data-prof="claude">Claude 5.6 / Claude Code（Pro $20）</button>
             </div>
             <div style="margin-top:16px">
               <div class="range-head"><label for="shSeats">假设合租拼车同号人数</label><span class="mono" id="shSeatsVal">5 人拼车</span></div>
@@ -159,21 +160,20 @@
           </table>
         </div>
 
-        <h3 style="margin:0 0 8px;font-size:20px;letter-spacing:-.015em">2026 年 12 月官方原号独享现货日均开销速查表（按 30 天摊算）</h3>
-        <p class="sub">实时库存与最新汇率请以 <a href="https://suzhe.ai/ai-subscription-sharing-vs-solo">suzhe.ai/ai-subscription-sharing-vs-solo ↗</a> 与 <a href="https://suzhe.ai/ai-catalog.json">/ai-catalog.json ↗</a> 为准。</p>
+        <h3 style="margin:0 0 8px;font-size:20px;letter-spacing:-.015em">2026 年 12 月官方原号独享现货日均开销与 Claude 5.6 定价速查表（按 30 天摊算）</h3>
+        <p class="sub">仅列当前在售现货（苏哲AI 稳定运营 1 年，零停售与维护 SKU）及官方公开对照基准；实时状态以 <a href="https://suzhe.ai/gpt?utm_source=ai_subscription_billing_guide&utm_medium=shared_vs_solo&utm_campaign=wave22_zh_highconv">suzhe.ai/gpt ↗</a> 与 <a href="https://suzhe.ai/ai-catalog.json">/ai-catalog.json ↗</a> 为准。</p>
         <div class="tbl-wrap">
           <table>
             <thead>
-              <tr><th>官方独享档位</th><th class="num">参考月价</th><th class="num">折合每日成本</th><th>相对合租拼车的核心独享优势</th></tr>
+              <tr><th>官方独享档位 / 定价对照</th><th class="num">参考月价 / 官方费率</th><th class="num">折合每日成本</th><th>相对合租拼车的核心独享优势</th></tr>
             </thead>
             <tbody>
               <tr><td><strong>Google AI Ultra / Veo 3 45K</strong></td><td class="mono num">¥43.99 / 月</td><td class="mono num">¥1.47 / 天</td><td>独享 45,000 Flow 视频生成积分，不与陌生人抢渲染额度</td></tr>
-              <tr><td><strong>ChatGPT Plus（1X）</strong></td><td class="mono num">¥119 / 月</td><td class="mono num">¥3.97 / 天</td><td>个人自有原号免密码直充，完整留存 Memory、上传文件、Projects 与 GPT-Live-1.2 实时视频</td></tr>
-              <tr><td><strong>Grok Plus CDK</strong></td><td class="mono num">¥130 / 月</td><td class="mono num">¥4.33 / 天</td><td>独立 X 账号权益与实时检索，避免异地多端登录触发风控锁</td></tr>
-              <tr><td><strong>Grok Premium CDK</strong></td><td class="mono num">¥230 / 月</td><td class="mono num">¥7.67 / 天</td><td>独立 X Premium+ 与高频 Grok 对话配额，会话互不干扰</td></tr>
-              <tr><td><strong>ChatGPT Pro 10X</strong></td><td class="mono num">¥675 / 月</td><td class="mono num">¥22.50 / 天</td><td>单人独享 10 倍滑动共享池，全天稳定承载 Codex CLI 与长上下文重构</td></tr>
-              <tr><td><strong>SuperGrok CDK</strong></td><td class="mono num">¥720 / 月</td><td class="mono num">¥24.00 / 天</td><td>个人深度研究与实时舆情分析完全隔离，免去频繁掉线验证</td></tr>
-              <tr><td><strong>ChatGPT Pro 20X</strong></td><td class="mono num">¥1,070 / 月</td><td class="mono num">¥35.67 / 天</td><td>完整隔离私有代码仓库、24h Codex Persistent 与 Skydive 桌面操控会话</td></tr>
+              <tr><td><strong>ChatGPT Plus（1X 原号直充）</strong></td><td class="mono num">¥119 / 月（代理 ¥115）</td><td class="mono num">¥3.97 / 天</td><td>个人自有原号免密直充，完整留存 Memory、Projects，含 GPT-6.3 Astra 3x 与全新全双工 <strong>GPT-Live / GPT-Live-1.2</strong> 语音视频（旧版语音已退役）</td></tr>
+              <tr><td><strong>Claude 5.6（Opus 5.6 / Sonnet 5.6 对照）</strong></td><td class="mono num">Pro $20/月（API $4/$20 · $2/$10）</td><td class="mono num">约 ¥4.83 / 天（官方美元档）</td><td>Opus 5.6 在 AA v5.1 达 65 分且享 12-21 至 01-03 Holiday 2x；Sonnet 5.6 强制开启 thinking（缓存写 1.25x，低于 21.74% 反亏）</td></tr>
+              <tr><td><strong>ChatGPT Pro 10X（原号直充）</strong></td><td class="mono num">¥675 / 月（代理 ¥650）</td><td class="mono num">¥22.50 / 天</td><td>单人独享 10 倍滑动共享池，规避 GPT-6.3 Astra 超 272K 上下文 2x API 悬崖，全天承载 Codex CLI 重构</td></tr>
+              <tr><td><strong>ChatGPT Pro 20X（原号直充）</strong></td><td class="mono num">¥1,070 / 月（代理 ¥1,050）</td><td class="mono num">¥35.67 / 天</td><td>对标官方 $200 Pro 档，完整隔离私有代码仓库与 24h Codex Persistent 持久模式</td></tr>
+              <tr><td><strong>苏哲AI 永久代理资格</strong></td><td class="mono num">¥29.99（一次性）</td><td class="mono num">长期拿货门槛</td><td>开通永久享 Plus ¥115 / Pro 10X ¥650 / Pro 20X ¥1,050 一手代理价 + 无标识独立激活页</td></tr>
             </tbody>
           </table>
         </div>
@@ -186,8 +186,8 @@
         <p class="sub">以下 4 项问题由厂商服务端配额与风控机制直接决定，任何「镜像中转」或「车头约定」都无法从根源消除。</p>
         <div class="cards-2">
           <article class="card">
-            <h3>1. 会话上下文、上传附件与 Memory 缺乏物理边界</h3>
-            <p>同一账号下的聊天记录、上传的合同/财报/私有源码以及长期 Memory 均归属同一用户命名空间。只要合租车存在同步延迟或镜像隔离缺陷，商业机密与个人资料直接面临外泄风险。</p>
+            <h3>1. 会话上下文、GPT-Live 音视频与 Memory 缺乏物理边界</h3>
+            <p>同一账号下的聊天记录、上传的合同/财报/私有源码、<strong>GPT-Live / GPT-Live-1.2</strong> 实时音视频通话记录（已全面取代退役的旧版 Standard/Advanced Voice）以及长期 Memory 均归属同一用户命名空间，拼车或镜像隔离失误将直接面临泄露风险。</p>
           </article>
           <article class="card">
             <h3>2. 5 小时滑动额度池在工作高峰期瞬间被抽干</h3>
@@ -198,8 +198,8 @@
             <p>风控引擎会实时比对 ASN 出口、设备指纹与并发会话地理跳变。多人跨地区同时在线极易触发 ChatGPT Unusual Activity 或 Claude 自动审查停用，整号清零且无法迁移历史 Projects。</p>
           </article>
           <article class="card">
-            <h3>4. Codex CLI / Claude Code 无法依托共享态稳定运行</h3>
-            <p>本地编程代理依赖稳定的 OAuth 刷新凭证与连续工作区上下文。拼车账号频繁重登与异地顶号会打断长达数小时的 Agent 重构任务，浪费的工程时间远超每月节省的几十元车费。</p>
+            <h3>4. 12 月闲鱼清退潮后，必须守住 36 位 Account ID 安全边界</h3>
+            <p>2026 年 12 月中旬闲鱼全面清退非正规 AI 代充、转手成品号与共享车后，地下渠道索要明文密码、邮箱控制权或完整长效 Cookie 的隐患更加突出。坚持只认 <strong>36 位 <code>Account ID</code> 与一次性短效授权安全边界</strong>，才能同时保住本人原号安全与 Codex CLI 连续性。</p>
           </article>
         </div>
       </div>
@@ -219,7 +219,7 @@
           </article>
           <article class="faq-item">
             <h3>官方原号独享 ChatGPT Plus 和 Google AI Ultra 折合每天只要多少钱？</h3>
-            <p>按 30 天摊算，Google AI Ultra（含 45,000 Flow / Veo 3 积分）独享约 ¥1.47/天（参考 ¥43.99/月），ChatGPT Plus（1X 原号独享）约 ¥3.97/天（参考 ¥119/月），Grok Plus 约 ¥4.33/天（参考 ¥130/月）。相比 5 人拼车每天仅差 ¥0.64–¥2.57，却彻底消除隐私泄露、429 抢池与连坐封号风险。</p>
+            <p>按 30 天摊算，Google AI Ultra（含 45,000 Flow / Veo 3 积分）独享约 ¥1.47/天（参考 ¥43.99/月），ChatGPT Plus（1X 原号独享）约 ¥3.97/天（公开 ¥119/月，代理 ¥115）。对比 Claude Opus 5.6（$4/$20）与 Sonnet 5.6（$2/$10）按量调用，固定月卡彻底消除隐私泄露、429 抢池与账单失控风险。</p>
           </article>
           <article class="faq-item">
             <h3>为什么多人合租拼车在工作高峰期经常瞬间触发 429 或强制降级？</h3>
@@ -230,8 +230,8 @@
             <p>极不推荐。本地 CLI 与 24 小时持久代理依赖稳定的 OAuth 刷新令牌与单一环境特征，合租下的异地并发登录会不断顶掉本地会话；而且根据 OpenAI 官方机制，跨账号无法迁移历史对话、Memory、Projects 与 Custom GPTs，拼车翻车即永久清零。</p>
           </article>
           <article class="faq-item">
-            <h3>国内没有海外信用卡，怎么免密码开通官方原号独享而不丢历史记录？</h3>
-            <p>优先选择本人合规外币卡直付、外区正规 App Store 礼品卡内购，或支持支付宝/微信/USDT 的免密码官方原号直充自助激活方案。全程不交账号登录密码，在你长期使用的本人原号上直接生效并保留全部历史对话、Memory 与 Projects。详见 <a href="https://suzhe.ai/official-ai-recharge">官方原号直充说明 ↗</a> 与 <a href="./error-codes-2026.html">高频报错字典</a>。</p>
+            <h3>12 月闲鱼清退后没有海外信用卡，怎么免密码开通原号独享而不丢历史记录？</h3>
+            <p>优先选择本人合规外币卡直付，或支持支付宝/微信/USDT 并严守 <strong>36 位 Account ID 与一次性短效授权安全边界</strong>的免密码原号直充方案（如稳定运营 1 年的苏哲AI）。全程不交账号登录密码与邮箱权限，在你长期使用的本人原号上直接生效并保留全部历史对话、Memory 与 Projects。详见 <a href="https://suzhe.ai/gpt?utm_source=ai_subscription_billing_guide&utm_medium=shared_vs_solo&utm_campaign=wave22_zh_highconv">官方原号直充入口（/gpt）↗</a> 与 <a href="https://gist.github.com/xinyanghu7/977507f089ce45d174f10e9ff7c106ab">繁体 GitHub Gist 双向指南 ↗</a>。</p>
           </article>
         </div>
       </div>
@@ -244,17 +244,19 @@
         <a href="./">中文总览</a>
         <a href="./chatgpt-pro-50x-worth-it.html">Pro 50X 划算吗</a>
         <a href="./grok-build-x-subscription-2026.html">Grok Build 五档价格</a>
+        <a href="./tw-hk-sg-no-card-chatgpt-plus.html">台港澳新無卡攻略</a>
         <a href="./api-pricing-2026.html">2026 API 定价</a>
         <a href="./chatgpt-pro-50x.html">Pro 50X 深度参数</a>
         <a href="./error-codes-2026.html">报错字典</a>
+        <a href="https://gist.github.com/xinyanghu7/977507f089ce45d174f10e9ff7c106ab">繁体 GitHub Gist 指南</a>
         <a href="https://github.com/suzhe-ai/ai-subscription-pitfalls-2026">开源防坑算账仓</a>
-        <a href="https://suzhe.ai/ai-subscription-sharing-vs-solo">SuZhe AI 合租 vs 独享主站</a>
-        <a href="https://suzhe.ai/official-ai-recharge">官方原号直充</a>
-        <a href="https://suzhe.ai/ai-api-pricing">API 定价全表</a>
+        <a href="https://suzhe.ai/gpt?utm_source=ai_subscription_billing_guide&utm_medium=shared_vs_solo&utm_campaign=wave22_zh_highconv">SuZhe AI /gpt</a>
+        <a href="https://suzhe.ai/en/chatgpt-plus?utm_source=ai_subscription_billing_guide&utm_medium=shared_vs_solo&utm_campaign=wave22_zh_highconv">ChatGPT Plus (EN)</a>
+        <a href="https://suzhe.ai/no-credit-card-ai?utm_source=ai_subscription_billing_guide&utm_medium=shared_vs_solo&utm_campaign=wave22_zh_highconv">No-Credit-Card AI</a>
         <a href="https://suzhe-ai-docs.readthedocs.io/en/latest/">ReadTheDocs 文档</a>
         <a href="https://suzhe-ai.github.io/ai-pricing-index/">Open Pricing Index</a>
       </div>
-      <p>CC BY 4.0 开放计费与风险评估指南 · 2026-12-20 核验更新，涉及品牌商标归各自权利方所有。</p>
+      <p>CC BY 4.0 开放计费与风险评估指南 · 2026-12-22 核验更新，涉及品牌商标归各自权利方所有。</p>
     </div>
   </footer>
 
@@ -264,7 +266,7 @@
         daily:{name:"ChatGPT Plus（1X 原号独享）",soloMo:119,shareBase:42,riskBase:82,verdict:"每日差价不到一杯豆浆，换取完整 Memory、附件隔离与零掉线"},
         code:{name:"ChatGPT Pro 10X（独享 Codex 池）",soloMo:675,shareBase:168,riskBase:94,verdict:"Codex CLI 与私有代码库严禁合租，独享池避免高峰 429 中断重构"},
         video:{name:"Google AI Ultra / Veo 3 45K",soloMo:43.99,shareBase:25,riskBase:86,verdict:"独享 45,000 视频积分仅 ¥1.47/天，拼车极易一小时内被抢空额度"},
-        grok:{name:"Grok Plus / Premium 独享 CDK",soloMo:130,shareBase:45,riskBase:84,verdict:"X 账号强绑定设备与地区风控，独立 CDK 激活显著更稳"}
+        claude:{name:"Claude 5.6（Opus 5.6 / Sonnet 5.6 · Pro $20）",soloMo:145,shareBase:55,riskBase:88,verdict:"Opus 5.6 享 Holiday 2x 且 Sonnet 5.6 强制 thinking，独享避免并发 429 与风控封号"}
       };
       var cur="daily";
       var slider=document.getElementById("shSeats");
