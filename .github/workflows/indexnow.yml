@@ -1,0 +1,98 @@
+name: IndexNow Submit (Yandex & Bing)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  submit-indexnow:
+    runs-on: ubuntu-latest
+    env:
+      INDEXNOW_KEY: a1a46f697c83c96729e1483604d1daee
+      KEY_LOCATION: https://suzhe-ai.github.io/ai-subscription-billing-guide/a1a46f697c83c96729e1483604d1daee.txt
+      SITEMAP_FILE: docs/sitemap.xml
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Wait for Pages keyLocation and submit URLs to Yandex & Bing IndexNow
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import sys
+          import time
+          import urllib.error
+          import urllib.request
+          import xml.etree.ElementTree as ET
+
+          key = os.environ["INDEXNOW_KEY"]
+          key_location = os.environ["KEY_LOCATION"]
+          sitemap_file = os.environ["SITEMAP_FILE"]
+
+          tree = ET.parse(sitemap_file)
+          ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+          urls = [el.text.strip() for el in tree.findall(".//sm:loc", ns) if el.text and el.text.strip()]
+          if not urls:
+              raise RuntimeError(f"No URLs found in {sitemap_file}")
+
+          for attempt in range(1, 25):
+              try:
+                  req = urllib.request.Request(key_location, headers={"User-Agent": "SuzheAI-IndexNow/1.0"})
+                  with urllib.request.urlopen(req, timeout=15) as resp:
+                      body = resp.read().decode("utf-8", errors="replace").strip()
+                      if resp.status == 200 and body == key:
+                          print(f"Verified keyLocation HTTP 200 on attempt {attempt}")
+                          break
+              except Exception as exc:
+                  print(f"Waiting for Pages deploy ({attempt}/24): {exc}")
+              time.sleep(10)
+          else:
+              raise RuntimeError(f"Timed out waiting for {key_location} HTTP 200")
+
+          time.sleep(15)
+          payload = json.dumps({
+              "host": "suzhe-ai.github.io",
+              "key": key,
+              "keyLocation": key_location,
+              "urlList": urls,
+          }).encode("utf-8")
+
+          endpoints = [
+              "https://yandex.com/indexnow",
+              "https://bing.com/indexnow",
+          ]
+          failed = False
+          for ep in endpoints:
+              req = urllib.request.Request(
+                  ep,
+                  data=payload,
+                  method="POST",
+                  headers={
+                      "Content-Type": "application/json; charset=utf-8",
+                      "User-Agent": "SuzheAI-IndexNow/1.0",
+                  },
+              )
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as resp:
+                      body = resp.read().decode("utf-8", errors="replace")
+                      print(f"POST {ep} -> HTTP {resp.status} ({len(urls)} URLs) {body[:200]}")
+                      if resp.status not in (200, 202):
+                          failed = True
+              except urllib.error.HTTPError as err:
+                  body = err.read().decode("utf-8", errors="replace")
+                  print(f"POST {ep} -> HTTP {err.code} {body[:200]}")
+                  if err.code not in (200, 202):
+                      failed = True
+          if failed:
+              sys.exit(1)
+          PY

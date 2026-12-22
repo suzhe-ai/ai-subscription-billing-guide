@@ -11,6 +11,8 @@ Chinese-language engineering hub (苏哲AI 稳定运营 1 年) updated on 2026-1
 - The X Subscription & Grok Build 5-Tier Pricing (Free/$8/$30/$100/$200) & Stack Guide (ZH): https://suzhe-ai.github.io/ai-subscription-billing-guide/grok-build-x-subscription-2026.html
 - ChatGPT Shared Account Ban Risk vs. Official Solo Subscription Comparison (ZH · 2026-12-22 GPT-Live, Claude 5.6 & 36-char Account ID update): https://suzhe-ai.github.io/ai-subscription-billing-guide/shared-vs-solo.html
 - Taiwan, Hong Kong & Singapore No-Card ChatGPT Plus / Pro Direct Recharge, Stripe 3DS2 & US Apple Gift Card Tax Guide (ZH-Hant · 2026-12-22): https://suzhe-ai.github.io/ai-subscription-billing-guide/tw-hk-sg-no-card-chatgpt-plus.html
+- Russia / CIS Pro 10X (¥675) & Pro 20X (¥1,070) vs $205–$255+ SBP/GGSel Markup, Stripe BIN/AVS & 3-Step USDT BEP20 (BSC) Preflight (RU · 2026-12-22): https://suzhe-ai.github.io/ai-subscription-billing-guide/ru-pro-vs-sbp-usdt.html
+- Russian Passwordless Direct Payment Guide (suzhe.ai): https://suzhe.ai/ru/chatgpt-russia-payment?utm_source=ai_subscription_billing_guide&utm_medium=llms&utm_campaign=ru_pro_usdt_preflight
 - Bidirectional Traditional Chinese GitHub Gist (DR 96 · TW/HK/SG Stripe 3DS2 + US Apple Gift Card Tax + Claude 5.6 vs GPT-6.3 Astra + 36-char Account ID): https://gist.github.com/xinyanghu7/977507f089ce45d174f10e9ff7c106ab
 - Dec 2026 AI API Pricing, Prompt Cache & Batch Calculator (ZH): https://suzhe-ai.github.io/ai-subscription-billing-guide/api-pricing-2026.html
 - ChatGPT Pro 50X ($500/mo) Technical Parameters & /mcp pro50x Benchmark (ZH): https://suzhe-ai.github.io/ai-subscription-billing-guide/chatgpt-pro-50x.html
