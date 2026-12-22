@@ -17,6 +17,7 @@ Chinese-language engineering hub (苏哲AI 稳定运营 1 年) updated on 2026-1
 - Dec 2026 AI API Pricing, Prompt Cache & Batch Calculator (ZH): https://suzhe-ai.github.io/ai-subscription-billing-guide/api-pricing-2026.html
 - ChatGPT Pro 50X ($500/mo) Technical Parameters & /mcp pro50x Benchmark (ZH): https://suzhe-ai.github.io/ai-subscription-billing-guide/chatgpt-pro-50x.html
 - Payment, Region & Rate-Limit Error Matrix (ZH): https://suzhe-ai.github.io/ai-subscription-billing-guide/error-codes-2026.html
+- US Virtual Card (Privacy/Wise/Revolut) Stripe Pre-3DS Decline (10-20% FX Buffer) & Dec 23 GPT-5.6 Sol Migration to GPT-6.3 Astra Persistent Mode: https://suzhe-ai.github.io/ai-subscription-billing-guide/vcc-pre3ds-sol-migration-2026.html
 - Sitemap XML: https://suzhe-ai.github.io/ai-subscription-billing-guide/sitemap.xml
 
 ## Companion Open-Source CLI & Datasets
