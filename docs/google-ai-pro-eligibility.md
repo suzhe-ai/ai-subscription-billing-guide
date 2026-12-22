@@ -2,7 +2,7 @@
 
 > **更新时间**：`2026-12-19` · **适用范围**：`This account isn't eligible for Google AI Pro`、`This offer isn't available in your country`、Google One 结账循环、Google AI Ultra（Veo 3 45K / Flow AI）与 Google Antigravity 账号资格校验。
 >
-> **交互诊断入口**：[中文交互诊断页 (`/error-gemini-not-eligible`)](https://suzhe.ai/error-gemini-not-eligible) · [English Eligibility Guide (`/en/error-gemini-not-eligible`)](https://suzhe.ai/en/error-gemini-not-eligible) · [全球 20 国支付兼容速查](https://suzhe.ai/ai-region-checker) · [Google AI Pro 价格与资格说明](https://suzhe.ai/gemini-pro-price)
+> **交互诊断入口**：[中文交互诊断页 (`/error-gemini-not-eligible`)](https://suzhe.ai/error-gemini-not-eligible) · [English Eligibility Guide (`/en/error-gemini-not-eligible`)](https://suzhe.ai/en/error-gemini-not-eligible) · [全球 20 国支付兼容速查](https://suzhe.ai/ai-region-checker) · [2026 API 与订阅基准](https://suzhe.ai/ai-api-pricing) · [ChatGPT 原号直充 (/gpt)](https://suzhe.ai/gpt?utm_source=ai_subscription_billing_guide&utm_medium=eligibility_doc&utm_campaign=claude56_day1)
 
 ---
 
@@ -68,7 +68,7 @@
 
 | 方案 | 官方公开费率 | 适用场景 | 核心注意事项 |
 | --- | --- | --- | --- |
-| **Google AI Pro** | `$19.99/月` | 个人长上下文文档、Gemini 应用、云端存储与日常交互辅助 | 强依赖个人账号国家与付款资料一致性；详见 [Gemini Pro 指南](https://suzhe.ai/gemini-pro-price) |
+| **Google AI Pro** | `$19.99/月` | 个人长上下文文档、Gemini 应用、云端存储与日常交互辅助 | 强依赖个人账号国家与付款资料一致性；详见 [2026 AI 订阅定价基准](https://suzhe.ai/ai-api-pricing) |
 | **Google AI Ultra（Veo 3 45K）** | `$249.99/月` | 高频 Flow AI / Veo 3 1080p 视频制作（含每月 45,000 积分） | 视频高频团队单条成本远低于按次 API；详见 [Veo 3 45K / Flow AI 指南](https://suzhe.ai/veo3-google-flow) |
 | **Gemini Helium API（Standard / Batch）** | 标准 `$1.50 / $7.50` · Batch **`$0.75 / $3.75`**（每百万 Token） | 服务端接入、代码流水线、CI 评测与离线大批量文档抽取 | 1M 多模态上下文，默认思考输出减耗 **`>40%`**；不受消费级家庭组限制；详见 [Gemini Helium 计费实测](https://suzhe.ai/gemini-helium) |
 | **Gemini 3.8 Flash（2027-01-01 预警）** | `2027-01-01` 起翻倍至 `$1.50 / $7.50` | 仅建议存量短期兼容，不建议新项目继续锚定 | 跨年前建议迁往 Gemini Helium Batch；详见 [2027 调价迁移指南](https://suzhe.ai/gemini-api-price-2027) |

@@ -6,7 +6,7 @@
 [![ReadTheDocs](https://img.shields.io/badge/ReadTheDocs-Claude%205.6%20Guide-8b5cf6?style=flat-square)](https://suzhe-ai-docs.readthedocs.io/en/latest/claude-5-6-vs-gpt-6-3-astra/)
 [![Remote MCP v1.5.0](https://img.shields.io/badge/Remote%20MCP-v1.5.0%20suzhe.ai%2Fmcp-111827?style=flat-square)](https://suzhe.ai/mcp-config-generator)
 
-> **更新时间**：`2026-12-22` · **苏哲AI 稳定运营 1 年** · **在线中文交互站**：**[suzhe-ai.github.io/ai-subscription-billing-guide/](https://suzhe-ai.github.io/ai-subscription-billing-guide/)** · **繁体 Gist 双向指南**：**[TW/HK/SG 繁体直充与 3DS2 排查](https://gist.github.com/xinyanghu7/977507f089ce45d174f10e9ff7c106ab)** · **现货原号直充**：[https://suzhe.ai/gpt](https://suzhe.ai/gpt?utm_source=ai_subscription_billing_guide&utm_medium=readme&utm_campaign=claude56_day1)（Plus ¥119/代理 ¥115 · Pro 10X ¥675/代理 ¥650 · Pro 20X ¥1,070/代理 ¥1,050 · 永久代理 ¥29.99）· [English Guide](https://suzhe.ai/en/chatgpt-plus?utm_source=ai_subscription_billing_guide&utm_medium=readme&utm_campaign=claude56_day1) · [No-Credit-Card AI](https://suzhe.ai/no-credit-card-ai?utm_source=ai_subscription_billing_guide&utm_medium=readme&utm_campaign=claude56_day1)
+> **更新时间**：`2026-12-22` · **苏哲AI 稳定运营 1 年** · **在线中文交互站**：**[suzhe-ai.github.io/ai-subscription-billing-guide/](https://suzhe-ai.github.io/ai-subscription-billing-guide/)** · **繁体 Gist 双向指南**：**[TW/HK/SG 繁体直充与 3DS2 排查](https://gist.github.com/xinyanghu7/977507f089ce45d174f10e9ff7c106ab)** · **俄语 Pro 10X/20X 与 USDT BEP20 (1.68 分钟快速确认防超时)**：**[RU Pro & BEP20 Preflight](https://suzhe-ai.github.io/ai-subscription-billing-guide/ru-pro-vs-sbp-usdt.html)** · **现货原号直充**：[https://suzhe.ai/gpt](https://suzhe.ai/gpt?utm_source=ai_subscription_billing_guide&utm_medium=readme&utm_campaign=claude56_day1)（Plus ¥119/代理 ¥115 · Pro 10X ¥675/代理 ¥650 · Pro 20X ¥1,070/代理 ¥1,050 · 永久代理 ¥29.99）· [English Guide](https://suzhe.ai/en/chatgpt-plus?utm_source=ai_subscription_billing_guide&utm_medium=readme&utm_campaign=claude56_day1) · [RU Payment](https://suzhe.ai/ru/chatgpt-russia-payment?utm_source=ai_subscription_billing_guide&utm_medium=readme&utm_campaign=claude56_day1) · [No-Credit-Card AI](https://suzhe.ai/no-credit-card-ai?utm_source=ai_subscription_billing_guide&utm_medium=readme&utm_campaign=claude56_day1)
 >
 > **English Summary**: Open-source engineering reference (updated `2026-12-22`) for AI subscription vs. API break-even thresholds (**Claude Opus 5.6** `$4/$20` AA 65 Holiday 2x & **Sonnet 5.6** `$2/$10` mandatory thinking vs. **GPT-6.3 Astra** `$8/$40` >272K 2x cliff, Plus/Pro 3x quota, 24h Persistent Mode, and **GPT-Live** full-duplex voice replacing legacy Standard/Advanced Voice), December Xianyu crackdown **36-char Account ID** security boundary, **27 verified error diagnostics** (including 4 new Claude 5.6 HTTP 400 errors), and zero-auth read-only Streamable HTTP MCP endpoint (`https://suzhe.ai/mcp` v1.5.0).
 
@@ -86,9 +86,9 @@ AI 平台前端抛出的报错提示普遍高度笼统，盲目在短时间内�
 
 ## 四、开发者零安装免费只读 MCP 与实用工具箱
 
-### 1. 免鉴权只读远程 Streamable HTTP MCP 端点（`v1.3.0`）
+### 1. 免鉴权只读远程 Streamable HTTP MCP 端点（`v1.5.0`）
 
-在编写脚本或排查限流前，可直接将公共只读远程端点 **`https://suzhe.ai/mcp`**（**`v1.3.0`**，Official MCP Registry ID：`io.github.suzhe-ai/ai-pricing-mcp`）接入编码 Agent——零安装、零 API Key、零用户日志，实时提供 4 个只读工具（`compare_ai_plans` 含 **`pro50x`** 与 `helium_batch` 预设、`check_ai_service_status`、`get_live_ai_catalog`、`diagnose_ai_payment_error` 覆盖全部 **10 大报错码**）：
+在编写脚本或排查限流前，可直接将公共只读远程端点 **`https://suzhe.ai/mcp`**（**`v1.5.0`**，Official MCP Registry ID：`io.github.suzhe-ai/ai-pricing-mcp`）接入编码 Agent——零安装、零 API Key、零用户日志，实时提供 5 个只读工具（`compare_ai_plans` 含 17 款模型与 **`pro50x`** / `helium_batch` 预设、`calculate_context_cache_roi`、`check_ai_service_status`、`get_live_ai_catalog`、`diagnose_ai_payment_error` 覆盖全部 **27 项报错码**）：
 
 ```bash
 # Claude Code 一行免安装直连
