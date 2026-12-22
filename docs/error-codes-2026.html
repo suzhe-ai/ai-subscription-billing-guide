@@ -92,7 +92,7 @@
   <main>
     <section class="hero">
       <div class="wrap">
-        <div class="eyebrow">同步 /mcp v1.3.0 全部 10 项报错码 · 2026-12-20 实测修订</div>
+        <div class="eyebrow">同步 /mcp v1.5.0 报错码（含 4 项 Claude 5.6 新 HTTP 400）· 2026-12-22 实测修订</div>
         <h1>2026 AI 10 大支付、地区资格与限流报错诊断矩阵</h1>
         <p class="lead">覆盖 Stripe 结账拒付、Google Payments / AI Pro 地区资格、OpenAI 手机号与账单上限、Codex CLI 429、Anthropic Claude 停用与 Cursor 试用限制。按平台筛选或输入报错原文关键词即可直达无损修复步骤。</p>
         <div class="actions">
@@ -219,6 +219,46 @@
             </ul>
             <div class="efoot"><a href="https://suzhe.ai/error-openai-billing-hard-limit">中文交互诊断页 ↗</a><a href="./chatgpt-pro-50x.html">Pro 50X 算账</a></div>
           </article>
+
+          <article class="ecard" data-plat="claude">
+            <div class="ehead"><div><div class="enum">#11 · Anthropic Claude 5.6 Messages API</div><h3 class="etitle">effort xhigh/max 与 thinking disabled 冲突（HTTP 400）</h3></div><span class="ekey">claude_56_effort_thinking_conflict</span></div>
+            <p class="everb">HTTP 400 invalid_request_error: effort xhigh/max cannot be combined with thinking disabled on Claude 5.6</p>
+            <ul class="elist">
+              <li><strong>根因：</strong>Claude 5.6 禁止在 <code>output_config.effort</code> 为 <code>xhigh</code> 或 <code>max</code> 时传入 <code>thinking: {"type": "disabled"}</code>。</li>
+              <li><strong>修复：</strong>移除 <code>thinking disabled</code> 或将 <code>effort</code> 降至 <code>low</code> / <code>medium</code>。</li>
+            </ul>
+            <div class="efoot"><a href="https://suzhe-ai.github.io/ai-error-codes-reference/#claude-56-effort-thinking-conflict">27 项报错全表 ↗</a><a href="https://suzhe-ai-docs.readthedocs.io/en/latest/claude-5-6-vs-gpt-6-3-astra/">Claude 5.6 指南 ↗</a></div>
+          </article>
+
+          <article class="ecard" data-plat="claude">
+            <div class="ehead"><div><div class="enum">#12 · Anthropic Claude Sonnet 5.6 API</div><h3 class="etitle">Sonnet 5.6 强制开启 thinking（HTTP 400）</h3></div><span class="ekey">claude_56_sonnet_thinking_required</span></div>
+            <p class="everb">HTTP 400 invalid_request_error: thinking type disabled is not supported on claude-sonnet-5-6</p>
+            <ul class="elist">
+              <li><strong>根因：</strong><code>claude-sonnet-5-6</code> 强制启用思考链路，旧版关闭思考参数直接被拒。</li>
+              <li><strong>修复：</strong>删除 <code>thinking: {"type": "disabled"}</code>，改用自适应 thinking 并调低 <code>output_config.effort</code> 控费。</li>
+            </ul>
+            <div class="efoot"><a href="https://suzhe-ai.github.io/ai-error-codes-reference/#claude-56-sonnet-thinking-required">27 项报错全表 ↗</a><a href="https://suzhe-ai-docs.readthedocs.io/en/latest/claude-5-6-vs-gpt-6-3-astra/">Claude 5.6 指南 ↗</a></div>
+          </article>
+
+          <article class="ecard" data-plat="claude">
+            <div class="ehead"><div><div class="enum">#13 · Anthropic Claude 5.6 Multi-Turn API</div><h3 class="etitle">多轮对话中途切换 output_config.effort（HTTP 400）</h3></div><span class="ekey">claude_56_effort_midturn_switch</span></div>
+            <p class="everb">HTTP 400 invalid_request_error: effort cannot change when thinking is disabled on this model / mid-turn output_config.effort switch</p>
+            <ul class="elist">
+              <li><strong>根因：</strong>同一多轮工具调用线程中途改变 <code>output_config.effort</code> 触发状态校验失败。</li>
+              <li><strong>修复：</strong>单次会话全程锁定同一 <code>effort</code> 档位，切换推理强度前新开会话。</li>
+            </ul>
+            <div class="efoot"><a href="https://suzhe-ai.github.io/ai-error-codes-reference/#claude-56-effort-midturn-switch">27 项报错全表 ↗</a><a href="https://suzhe-ai-docs.readthedocs.io/en/latest/claude-5-6-vs-gpt-6-3-astra/">Claude 5.6 指南 ↗</a></div>
+          </article>
+
+          <article class="ecard" data-plat="claude">
+            <div class="ehead"><div><div class="enum">#14 · Anthropic Claude 5.6 Structured Outputs</div><h3 class="etitle">历史 thinking 块修改与 schema_enforcement_failed（HTTP 400）</h3></div><span class="ekey">claude_56_thinking_block_schema_failed</span></div>
+            <p class="everb">HTTP 400 schema_enforcement_failed: thinking block modified or deprecated nullable JSON schema keyword</p>
+            <ul class="elist">
+              <li><strong>根因：</strong>多轮历史中篡改/截断 <code>thinking</code> 块，或结构化输出仍使用旧版 <code>"nullable": true</code> 关键字。</li>
+              <li><strong>修复：</strong>原样回传含签名历史 <code>thinking</code> 块，并将 <code>nullable</code> 改为 <code>"type": ["string", "null"]</code>。</li>
+            </ul>
+            <div class="efoot"><a href="https://suzhe-ai.github.io/ai-error-codes-reference/#claude-56-thinking-block-schema-failed">27 项报错全表 ↗</a><a href="https://suzhe-ai-docs.readthedocs.io/en/latest/claude-5-6-vs-gpt-6-3-astra/">Claude 5.6 指南 ↗</a></div>
+          </article>
         </div>
       </div>
     </section>
@@ -251,10 +291,13 @@
         <a href="./chatgpt-pro-50x.html">ChatGPT Pro 50X 算账</a>
         <a href="https://suzhe.ai/ai-payment-fixer">1 秒报错诊断器</a>
         <a href="https://suzhe.ai/ai-region-checker">20 国支付兼容速查</a>
-        <a href="https://suzhe-ai-docs.readthedocs.io/en/latest/chatgpt-pro-50x-and-errors/">ReadTheDocs 英文版</a>
-        <a href="https://suzhe.ai/mcp">远程 MCP v1.3.0</a>
+        <a href="https://suzhe.ai/gpt?utm_source=ai_subscription_billing_guide&utm_medium=errors&utm_campaign=claude56_day1">ChatGPT 原号直充（苏哲AI 稳定运营 1 年 · Plus ¥119 / Pro 10X ¥675 / Pro 20X ¥1,070）</a>
+        <a href="https://suzhe.ai/en/chatgpt-plus?utm_source=ai_subscription_billing_guide&utm_medium=errors&utm_campaign=claude56_day1">ChatGPT Plus (EN)</a>
+        <a href="https://suzhe.ai/no-credit-card-ai?utm_source=ai_subscription_billing_guide&utm_medium=errors&utm_campaign=claude56_day1">无外币卡指南</a>
+        <a href="https://suzhe-ai-docs.readthedocs.io/en/latest/claude-5-6-vs-gpt-6-3-astra/">ReadTheDocs Claude 5.6</a>
+        <a href="https://suzhe.ai/mcp">远程 MCP v1.5.0</a>
       </div>
-      <p>CC BY 4.0 开放排障手册 · 与 suzhe.ai/mcp v1.3.0 全部 10 类报错码严格对齐。</p>
+      <p>CC BY 4.0 开放排障手册 · 与 suzhe.ai/mcp v1.5.0 全部 27 项报错码严格对齐。</p>
     </div>
   </footer>
 

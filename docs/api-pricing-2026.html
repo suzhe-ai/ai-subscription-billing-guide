@@ -124,10 +124,10 @@
 
     <section class="band band-alt" id="pricing-table">
       <div class="wrap">
-        <h2>一、四大厂商 13 档主流模型官方费率总表（USD / 1M Tokens）</h2>
-        <p class="sub">全部单价均核对至 2026 年 12 月 20 日公开价目；英文完整版见 <a href="https://suzhe-ai-docs.readthedocs.io/en/latest/api-pricing-dec-2026/">ReadTheDocs API 定价文档 ↗</a> 与 <a href="https://suzhe.ai/en/ai-api-pricing">suzhe.ai/en/ai-api-pricing ↗</a>。</p>
+        <h2>一、四大厂商 15 档主流模型官方费率总表（USD / 1M Tokens · 含 Claude 5.6）</h2>
+        <p class="sub">全部单价均核对至 2026 年 12 月 22 日公开价目；英文完整版见 <a href="https://suzhe-ai-docs.readthedocs.io/en/latest/claude-5-6-vs-gpt-6-3-astra/">ReadTheDocs Claude 5.6 vs Astra ↗</a> 与 <a href="https://suzhe.ai/en/ai-api-pricing">suzhe.ai/en/ai-api-pricing ↗</a>。</p>
         <div class="filters" role="group" aria-label="厂商筛选">
-          <button type="button" class="chip is-on" data-v="all">全部 13 档</button>
+          <button type="button" class="chip is-on" data-v="all">全部 15 档</button>
           <button type="button" class="chip" data-v="openai">OpenAI GPT-6</button>
           <button type="button" class="chip" data-v="anthropic">Anthropic Claude 5</button>
           <button type="button" class="chip" data-v="google">Google Gemini 4</button>
@@ -143,6 +143,8 @@
               <tr data-v="openai"><td><strong>OpenAI GPT-6.2 Sol</strong></td><td class="mono num">$2.00 / $0.10</td><td class="mono num">$10.00</td><td class="mono num">$1.00 / $5.00</td><td>日常开发与多步代理均衡主力，输入与 Claude Sonnet 5.5 持平且缓存低至 5%</td></tr>
               <tr data-v="openai"><td><strong>OpenAI GPT-6.1 Terra</strong></td><td class="mono num">$1.00 / $0.10</td><td class="mono num">$5.00</td><td class="mono num">$0.50 / $2.50</td><td>轻量结构化抽取、表单校验与低延迟客服工单路由主力</td></tr>
               <tr data-v="openai"><td><strong>OpenAI GPT-6 Luna</strong></td><td class="mono num">$0.10 / $0.01</td><td class="mono num">$0.50</td><td class="mono num">$0.05 / $0.25</td><td>海量分类、日志标注与前置意图过滤超低价档</td></tr>
+              <tr data-v="anthropic"><td><strong>Claude Opus 5.6</strong><br><span class="pill">AA 65 · Holiday 2x</span></td><td class="mono num">$4.00 / $0.40</td><td class="mono num">$20.00</td><td class="mono num">$2.00 / $10.00</td><td>Artificial Analysis v5.1 达 65 分；Pro/Max 享 12-21 至 01-03 假期 2x 额度；1.25x 写 / 21.74% 拐点</td></tr>
+              <tr data-v="anthropic"><td><strong>Claude Sonnet 5.6</strong><br><span class="pill">强制 thinking</span></td><td class="mono num">$2.00 / $0.20</td><td class="mono num">$10.00</td><td class="mono num">$1.00 / $5.00</td><td>免费层默认模型；强制开启 thinking（传 disabled 报 400）；工具调用更密集，可调低 effort 控费</td></tr>
               <tr data-v="anthropic"><td><strong>Claude Fable 5.2（Mythos 5.2）</strong><br><span class="pill">美区 geo 1.1x</span></td><td class="mono num">$8.00 / $0.80</td><td class="mono num">$40.00</td><td class="mono num">$4.00 / $20.00</td><td>Anthropic 旗舰推理档；缓存写 1.25x / 读 0.10x（21.74% 拐点）；指定纯美区 inference_geo 乘 1.1x</td></tr>
               <tr data-v="anthropic"><td><strong>Claude Opus 5.5</strong><br><span class="pill">较 4.5 直降 73%</span></td><td class="mono num">$4.00 / $0.40</td><td class="mono num">$20.00</td><td class="mono num">$2.00 / $10.00</td><td>较旧版 Opus 4.5（$15/$75）大幅降价，复杂架构设计与跨模块审计性价比跃升</td></tr>
               <tr data-v="anthropic"><td><strong>Claude Sonnet 5.5</strong><br><span class="pill">较 4.5 直降 33%</span></td><td class="mono num">$2.00 / $0.20</td><td class="mono num">$10.00</td><td class="mono num">$1.00 / $5.00</td><td>Claude Code 与日常工程核心主力；缓存命中率超 50% 后实际输入折合不到 $1.35/1M</td></tr>
@@ -253,13 +255,16 @@
         <a href="https://suzhe.ai/ai-api-pricing">SuZhe AI API 定价主站</a>
         <a href="https://suzhe.ai/claude-5-vs-gpt-6-vs-gemini-4">Claude 5 vs GPT-6 vs Gemini 4</a>
         <a href="https://suzhe.ai/ai-context-window-calculator">长上下文计算器</a>
-        <a href="https://suzhe-ai-docs.readthedocs.io/en/latest/api-pricing-dec-2026/">ReadTheDocs 英文文档</a>
+        <a href="https://suzhe.ai/gpt?utm_source=ai_subscription_billing_guide&utm_medium=api_pricing&utm_campaign=claude56_day1">ChatGPT 原号直充（苏哲AI 稳定运营 1 年 · Plus ¥119 / Pro 10X ¥675 / Pro 20X ¥1,070）</a>
+        <a href="https://suzhe.ai/en/chatgpt-plus?utm_source=ai_subscription_billing_guide&utm_medium=api_pricing&utm_campaign=claude56_day1">ChatGPT Plus (EN)</a>
+        <a href="https://suzhe.ai/no-credit-card-ai?utm_source=ai_subscription_billing_guide&utm_medium=api_pricing&utm_campaign=claude56_day1">无外币卡指南</a>
+        <a href="https://suzhe-ai-docs.readthedocs.io/en/latest/claude-5-6-vs-gpt-6-3-astra/">ReadTheDocs Claude 5.6</a>
         <a href="https://suzhe-ai.github.io/ai-pricing-index/">Open Pricing Index</a>
         <a href="https://suzhe-ai.github.io/ai-dev-setup-guide/">AI Dev Setup Guide</a>
-        <a href="https://suzhe-ai.github.io/ai-error-codes-reference/">23-Error Reference</a>
-        <a href="https://suzhe.ai/mcp">远程 MCP</a>
+        <a href="https://suzhe-ai.github.io/ai-error-codes-reference/">27-Error Reference</a>
+        <a href="https://suzhe.ai/mcp">远程 MCP v1.5.0</a>
       </div>
-      <p>CC BY 4.0 开放计费基准 · 2026-12-20 核验更新，涉及品牌商标归各自权利方所有。</p>
+      <p>CC BY 4.0 开放计费基准 · 2026-12-22 核验更新，涉及品牌商标归各自权利方所有。</p>
     </div>
   </footer>
 

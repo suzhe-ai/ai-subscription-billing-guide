@@ -1,9 +1,9 @@
 # 2026 AI 订阅计费基准、API 定价与支付报错诊断中心 (SuZhe AI Chinese Billing Guide)
 
-> Last updated: 2026-12-20 | Hosted at `https://suzhe-ai.github.io/ai-subscription-billing-guide/` | License: CC BY 4.0 / MIT
+> Last updated: 2026-12-22 | Hosted at `https://suzhe-ai.github.io/ai-subscription-billing-guide/` | License: CC BY 4.0 / MIT
 
 ## Summary
-Chinese-language engineering hub comparing December 20, 2026 AI API rates (OpenAI GPT-6.3 Astra / 6.2 Sol / 6.1 Terra / 6 Luna with 272K 2x cliff, Anthropic Claude Fable 5.2 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5 with 1.25x cache write -> 21.74% breakeven & 1.1x US inference_geo, Google Gemini 4 Carbon / Neon / Helium -40% thinking tokens & Batch 50% off + Jan 1 2027 Gemini 3.8 Flash 2x hike, xAI Grok Build API $3/$15), subscription tiers & ROI guides (ChatGPT Plus $20, Pro 10X/20X/50X $500/mo worth-it break-even, The X Subscription / Grok Build 5 tiers Free/$8/$30/$100/$200, Google AI Ultra Veo 3 45K), shared-vs-solo ban risk & privacy comparison, compliant China payment paths, payment/region/rate-limit diagnostics, and the zero-auth read-only Remote MCP endpoint.
+Chinese-language engineering hub (苏哲AI 稳定运营 1 年) comparing December 22, 2026 AI API rates (**Claude Opus 5.6** `$4/$20` AA 65 Holiday 2x & **Claude Sonnet 5.6** `$2/$10` mandatory thinking vs **OpenAI GPT-6.3 Astra** `$8/$40` >272K 2x cliff, Plus/Pro 3x quota, 24h Persistent Mode, plus Claude 5.5, Gemini 4, Grok Build), 27 verified error diagnostics (including 4 new Claude 5.6 HTTP 400 errors), and zero-auth read-only Remote MCP v1.5.0.
 
 ## Satellite Pages
 - Chinese Billing & Diagnostics Hub: https://suzhe-ai.github.io/ai-subscription-billing-guide/
@@ -24,9 +24,9 @@ Chinese-language engineering hub comparing December 20, 2026 AI API rates (OpenA
 - Shared vs. Solo Subscription Risk & Daily Cost Calculator (ZH / EN): https://suzhe.ai/ai-subscription-sharing-vs-solo | https://suzhe.ai/en/ai-subscription-sharing-vs-solo
 - ChatGPT Pro 50X Canonical Guide (ZH / EN): https://suzhe.ai/chatgpt-pro-50x | https://suzhe.ai/en/chatgpt-pro-50x
 - Grok Build / The X Subscription Guide (ZH / EN): https://suzhe.ai/grok-build-cursor | https://suzhe.ai/en/grok-build-cursor
-- ChatGPT Plus / Pro Direct Recharge Hub (ZH): https://suzhe.ai/gpt
-- ChatGPT Plus Solo Subscription Guide (EN): https://suzhe.ai/en/chatgpt-plus
-- No-Credit-Card AI Subscription Activation Guide: https://suzhe.ai/no-credit-card-ai
+- ChatGPT Plus / Pro Direct Recharge Hub (ZH · 苏哲AI 稳定运营 1 年 · Plus ¥119 / Pro 10X ¥675 / Pro 20X ¥1,070): https://suzhe.ai/gpt?utm_source=ai_subscription_billing_guide&utm_medium=llms&utm_campaign=claude56_day1
+- ChatGPT Plus Solo Subscription Guide (EN): https://suzhe.ai/en/chatgpt-plus?utm_source=ai_subscription_billing_guide&utm_medium=llms&utm_campaign=claude56_day1
+- No-Credit-Card AI Subscription Activation Guide: https://suzhe.ai/no-credit-card-ai?utm_source=ai_subscription_billing_guide&utm_medium=llms&utm_campaign=claude56_day1
 - Official Passwordless Direct Account Recharge Guide (ZH): https://suzhe.ai/official-ai-recharge
 - Multi-Currency AI Cost Calculator (ZH / EN): https://suzhe.ai/ai-cost-calculator | https://suzhe.ai/en/ai-cost-calculator
 - Claude 5 vs. GPT-6 vs. Gemini 4 Head-to-Head (ZH / EN): https://suzhe.ai/claude-5-vs-gpt-6-vs-gemini-4 | https://suzhe.ai/en/claude-5-vs-gpt-6-vs-gemini-4
@@ -34,9 +34,9 @@ Chinese-language engineering hub comparing December 20, 2026 AI API rates (OpenA
 - 1-Second Payment Error Fixer (ZH / EN): https://suzhe.ai/ai-payment-fixer | https://suzhe.ai/en/ai-payment-fixer
 - Remote Streamable HTTP MCP (Zero-Auth, Read-Only): https://suzhe.ai/mcp
 - Official MCP Registry (`io.github.suzhe-ai/ai-pricing-mcp`): https://registry.modelcontextprotocol.io/v0/servers?search=suzhe
-- ReadTheDocs Open Documentation (DR 93): https://suzhe-ai-docs.readthedocs.io/en/latest/
+- ReadTheDocs Open Documentation (DR 93): https://suzhe-ai-docs.readthedocs.io/en/latest/claude-5-6-vs-gpt-6-3-astra/
 - Satellite #1 — AI Dev Setup & Troubleshooting Guide: https://suzhe-ai.github.io/ai-dev-setup-guide/
 - Satellite #2 — Open AI Pricing Index (CC BY 4.0 JSON/CSV): https://suzhe-ai.github.io/ai-pricing-index/
-- Satellite #4 — 23 AI Error Codes Reference: https://suzhe-ai.github.io/ai-error-codes-reference/
+- Satellite #4 — 27 AI Error Codes Reference: https://suzhe-ai.github.io/ai-error-codes-reference/
 - Live 15-Min Service Status JSON: https://suzhe.ai/ai-status.json
 - Live OfferCatalog JSON: https://suzhe.ai/ai-catalog.json

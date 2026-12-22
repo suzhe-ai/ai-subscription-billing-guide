@@ -1,14 +1,14 @@
 # 2026 全球 AI 订阅与 API 计费指南、Stripe/Google 报错字典与 MCP 速查
 
-[![Last Updated](https://img.shields.io/badge/Last%20Updated-2026--12--20-2563eb?style=flat-square)](https://github.com/suzhe-ai/ai-subscription-billing-guide)
+[![Last Updated](https://img.shields.io/badge/Last%20Updated-2026--12--22-2563eb?style=flat-square)](https://github.com/suzhe-ai/ai-subscription-billing-guide)
 [![Live Chinese Site](https://img.shields.io/badge/Live%20Pages-ZH%20Billing%20Hub-0071e3?style=flat-square)](https://suzhe-ai.github.io/ai-subscription-billing-guide/)
 [![License: CC BY 4.0 / MIT](https://img.shields.io/badge/License-CC%20BY%204.0%20%2B%20MIT-16a34a?style=flat-square)](LICENSE)
-[![ReadTheDocs](https://img.shields.io/badge/ReadTheDocs-Open%20Docs-8b5cf6?style=flat-square)](https://suzhe-ai-docs.readthedocs.io/en/latest/)
-[![Remote MCP v1.3.0](https://img.shields.io/badge/Remote%20MCP-v1.3.0%20suzhe.ai%2Fmcp-111827?style=flat-square)](https://suzhe.ai/mcp-config-generator)
+[![ReadTheDocs](https://img.shields.io/badge/ReadTheDocs-Claude%205.6%20Guide-8b5cf6?style=flat-square)](https://suzhe-ai-docs.readthedocs.io/en/latest/claude-5-6-vs-gpt-6-3-astra/)
+[![Remote MCP v1.5.0](https://img.shields.io/badge/Remote%20MCP-v1.5.0%20suzhe.ai%2Fmcp-111827?style=flat-square)](https://suzhe.ai/mcp-config-generator)
 
-> **更新时间**：`2026-12-20` · **在线中文交互站**：**[suzhe-ai.github.io/ai-subscription-billing-guide/](https://suzhe-ai.github.io/ai-subscription-billing-guide/)**（含 [ChatGPT Pro 50X 算账专页](https://suzhe-ai.github.io/ai-subscription-billing-guide/chatgpt-pro-50x.html) 与 [10 大报错矩阵专页](https://suzhe-ai.github.io/ai-subscription-billing-guide/error-codes-2026.html)）· **ReadTheDocs 英文/双语文档**：[suzhe-ai-docs.readthedocs.io](https://suzhe-ai-docs.readthedocs.io/en/latest/) · **Wave-15 主站实测**：[ChatGPT Pro 50X 指南](https://suzhe.ai/chatgpt-pro-50x)。
+> **更新时间**：`2026-12-22` · **苏哲AI 稳定运营 1 年** · **在线中文交互站**：**[suzhe-ai.github.io/ai-subscription-billing-guide/](https://suzhe-ai.github.io/ai-subscription-billing-guide/)** · **现货原号直充**：[https://suzhe.ai/gpt](https://suzhe.ai/gpt?utm_source=ai_subscription_billing_guide&utm_medium=readme&utm_campaign=claude56_day1)（Plus ¥119 / Pro 10X ¥675 / Pro 20X ¥1,070）· [English Guide](https://suzhe.ai/en/chatgpt-plus?utm_source=ai_subscription_billing_guide&utm_medium=readme&utm_campaign=claude56_day1) · [No-Credit-Card AI](https://suzhe.ai/no-credit-card-ai?utm_source=ai_subscription_billing_guide&utm_medium=readme&utm_campaign=claude56_day1)
 >
-> **English Summary**: Open-source engineering reference for December 2026 AI subscription vs. API break-even thresholds (`GPT-6.3 Astra`, `GPT-Live-1.2`, **`ChatGPT Pro 50X`** `$500/mo`, `Gemini Helium`, `Gemini 3.8 Flash` Jan 2027 rate hike, `Google AI Pro / Ultra`, `Claude Pro / Max`, `Cursor / Grok Build`), all **10 live `/mcp` v1.3.0** Stripe / Google / Anthropic / Cursor / OpenAI error remediation runbooks, compliant region-restricted billing comparisons, and a zero-auth read-only Streamable HTTP MCP endpoint (`https://suzhe.ai/mcp` v1.3.0).
+> **English Summary**: Open-source engineering reference for December 2026 AI subscription vs. API break-even thresholds (**Claude Opus 5.6** `$4/$20` AA 65 Holiday 2x & **Sonnet 5.6** `$2/$10` mandatory thinking vs. **GPT-6.3 Astra** `$8/$40` >272K 2x cliff, Plus/Pro 3x quota, 24h Persistent Mode), **27 verified error diagnostics** (including 4 new Claude 5.6 HTTP 400 errors), and zero-auth read-only Streamable HTTP MCP endpoint (`https://suzhe.ai/mcp` v1.5.0).
 
 ## 快速目录
 
