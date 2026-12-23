@@ -1,6 +1,12 @@
 # 2026 AI 订阅计费基准、API 定价与支付报错诊断中心 (SuZhe AI Chinese Billing Guide)
 
-> Last updated: 2026-12-22 | Hosted at `https://suzhe-ai.github.io/ai-subscription-billing-guide/` | License: CC BY 4.0 / MIT
+> Last updated: 2026-12-23 | Hosted at `https://suzhe-ai.github.io/ai-subscription-billing-guide/` | License: CC BY 4.0 / MIT
+
+## Video-SEO Technical Walkthroughs (YouTube · Linked to `/gpt` & `/agent`)
+- H22 · #DeClaude & Vending-Bench 3 (366-Day Audit): GPT-6.3 Astra $73,596 vs Claude Fable 5.2 $12,961: https://youtu.be/J8M3Laq5f7A
+- H21 · Skydive Windows Plus 1h Weekly & 3 Hidden Quota Traps: https://youtu.be/HFa6MEQBBns
+- H19 · ChatGPT + Codex Merged Pool & 3x Astra Math: https://youtu.be/pu5FacAH-38
+- H15 · GPT-6.3 Astra 24h Codex Persistent Mode & Pro 10X/20X: https://youtu.be/PsV1B_csb-Q
 
 ## Summary
 Chinese-language engineering hub (苏哲AI 稳定运营 1 年) updated on 2026-12-22 comparing December 2026 AI API rates (**Claude Opus 5.6** `$4/$20` AA 65 Holiday 2x & **Claude Sonnet 5.6** `$2/$10` mandatory thinking vs **OpenAI GPT-6.3 Astra** `$8/$40` >272K 2x cliff, Plus/Pro 3x quota, 24h Persistent Mode, and full-duplex **GPT-Live / GPT-Live-1.2** replacing legacy Standard/Advanced Voice), December Xianyu crackdown 36-char `Account ID` passwordless security boundary, 27 verified error diagnostics (including 4 new Claude 5.6 HTTP 400 errors), and zero-auth read-only Remote MCP v1.5.0.
