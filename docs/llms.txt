@@ -25,6 +25,8 @@ Chinese-language engineering hub (苏哲AI 稳定运营 1 年) updated on 2026-1
 - Payment, Region & Rate-Limit Error Matrix (ZH): https://suzhe-ai.github.io/ai-subscription-billing-guide/error-codes-2026.html
 - US Virtual Card (Privacy/Wise/Revolut) Stripe Pre-3DS Decline (10-20% FX Buffer) & Dec 23 GPT-5.6 Sol Migration to GPT-6.3 Astra Persistent Mode: https://suzhe-ai.github.io/ai-subscription-billing-guide/vcc-pre3ds-sol-migration-2026.html
 - RU / FA / EN White-Label ChatGPT Agent API (¥29.99) vs GGSel 15-40% Markup & Iran 1-Day Toman Queue: https://suzhe-ai.github.io/ai-subscription-billing-guide/ru-fa-en-whitelabel-agent-api-2026.html
+- Telegra.ph RU Mirror (СБП -> USDT BEP20 & /agent White-Label API): https://telegra.ph/ChatGPT-Plus-i-Pro-bez-peredachi-parolya-v-2026-SBP---USDT-BEP20-i-White-Label-API-agent-12-24
+- Telegra.ph FA Mirror (بدون شماره مجازی + Nobitex BEP20 & /agent API): https://telegra.ph/%D9%81%D8%B9%D8%A7%D9%84%E2%80%8C%D8%B3%D8%A7%D8%B2%DB%8C-ChatGPT-Plus-%D9%88-Pro-%D8%A8%D8%AF%D9%88%D9%86-%D8%B4%D9%85%D8%A7%D8%B1%D9%87-%D9%85%D8%AC%D8%A7%D8%B2%DB%8C-%D8%A8%D8%A7-%D8%AA%D8%AA%D8%B1-BEP20-%D9%88-%D9%BE%D9%86%D9%84-%D9%86%D9%85%D8%A7%DB%8C%D9%86%D8%AF%DA%AF%DB%8C-agent-12-24
 - Permanent Agent API & Zero-Branding Activation Hub (/agent · ¥29.99): https://suzhe.ai/agent?utm_source=ai_subscription_billing_guide&utm_medium=llms&utm_campaign=ru_fa_b2b_20261223
 - Sitemap XML: https://suzhe-ai.github.io/ai-subscription-billing-guide/sitemap.xml
 
