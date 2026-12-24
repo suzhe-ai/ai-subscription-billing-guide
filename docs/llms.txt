@@ -1,6 +1,6 @@
 # 2026 AI 订阅计费基准、API 定价与支付报错诊断中心 (SuZhe AI Chinese Billing Guide)
 
-> Last updated: 2026-12-24 | Hosted at `https://suzhe-ai.github.io/ai-subscription-billing-guide/` | License: CC BY 4.0 / MIT
+> Last updated: 2026-12-25 | Hosted at `https://suzhe-ai.github.io/ai-subscription-billing-guide/` | License: CC BY 4.0 / MIT
 
 ## Video-SEO Technical Walkthroughs (YouTube · Linked to `/gpt` & `/agent`)
 - H23 · 一个月 500 美元的 ChatGPT Pro 50X 值不值得开？272K 翻倍悬崖与 API 账单实算: https://youtu.be/QNvkSieS2Q8
@@ -32,6 +32,8 @@ Chinese-language engineering hub (苏哲AI 稳定运营 1 年) updated on 2026-1
 - RU / FA / EN White-Label ChatGPT Agent API (¥29.99) vs GGSel 15-40% Markup & Iran 1-Day Toman Queue: https://suzhe-ai.github.io/ai-subscription-billing-guide/ru-fa-en-whitelabel-agent-api-2026.html
 - Telegra.ph RU Mirror (СБП -> USDT BEP20 & /agent White-Label API): https://telegra.ph/ChatGPT-Plus-i-Pro-bez-peredachi-parolya-v-2026-SBP---USDT-BEP20-i-White-Label-API-agent-12-24
 - Telegra.ph FA Mirror (بدون شماره مجازی + Nobitex BEP20 & /agent API): https://telegra.ph/%D9%81%D8%B9%D8%A7%D9%84%E2%80%8C%D8%B3%D8%A7%D8%B2%DB%8C-ChatGPT-Plus-%D9%88-Pro-%D8%A8%D8%AF%D9%88%D9%86-%D8%B4%D9%85%D8%A7%D8%B1%D9%87-%D9%85%D8%AC%D8%A7%D8%B2%DB%8C-%D8%A8%D8%A7-%D8%AA%D8%AA%D8%B1-BEP20-%D9%88-%D9%BE%D9%86%D9%84-%D9%86%D9%85%D8%A7%DB%8C%D9%86%D8%AF%DA%AF%DB%8C-agent-12-24
+- Telegra.ph EN Mirror (Codex CLI 429 `unset OPENAI_API_KEY`, Stripe Pre-3DS, >272K Cliff, Zero-Auth MCP & `/gpt` + `/agent`): https://telegra.ph/ChatGPT-Plus--Pro-10X20X50X-Without-a-US-Credit-Card-2026-Fixing-Codex-CLI-429-Stripe-Pre-3DS-Declines--GPT-63-Astra-272K-Cliff-12-24
+- Telegra.ph ZH Mirror (闲鱼清退 + 苹果礼品卡含税实算 + 5小时合池纠偏 + `/gpt` & `/agent`): https://telegra.ph/2026-%E6%97%A0%E6%B5%B7%E5%A4%96%E5%8D%A1%E4%B8%8E%E9%97%B2%E9%B1%BC%E6%B8%85%E9%80%80%E5%90%8E-ChatGPT-PlusPro-%E5%8E%9F%E5%8F%B7%E7%9B%B4%E5%85%85%E9%81%BF%E5%9D%91%E6%8C%87%E5%8D%97%E8%8B%B9%E6%9E%9C%E7%A4%BC%E5%93%81%E5%8D%A1%E5%90%AB%E7%A8%8E%E5%AE%9E%E7%AE%975%E5%B0%8F%E6%97%B6%E5%90%88%E6%B1%A0272K%E7%BF%BB%E5%80%8D%E4%B8%8E%E7%99%BD%E6%A0%87API-12-24
 - Permanent Agent API & Zero-Branding Activation Hub (/agent · ¥29.99): https://suzhe.ai/agent?utm_source=ai_subscription_billing_guide&utm_medium=llms&utm_campaign=ru_fa_b2b_20261223
 - Sitemap XML: https://suzhe-ai.github.io/ai-subscription-billing-guide/sitemap.xml
 
