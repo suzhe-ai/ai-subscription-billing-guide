@@ -13,7 +13,7 @@
   <meta property="og:title" content="2026 AI 10 大支付、地区资格与限流报错诊断矩阵" />
   <meta property="og:description" content="按平台筛选并快速定位 10 大 Stripe、Google、Anthropic、Cursor、OpenAI 报错根因与 3 步无损恢复方案。" />
   <meta property="og:url" content="https://suzhe-ai.github.io/ai-subscription-billing-guide/error-codes-2026.html" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"2026 AI 10 大支付、地区资格与限流报错诊断矩阵","datePublished":"2026-12-20","dateModified":"2026-12-20","inLanguage":"zh-CN","author":{"@type":"Organization","name":"SuZhe AI","url":"https://suzhe.ai"},"mainEntityOfPage":"https://suzhe-ai.github.io/ai-subscription-billing-guide/error-codes-2026.html","about":["Stripe card_not_supported","Google AI Pro eligibility","Codex 429","Claude disabled","Cursor trial limit"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"2026 AI 支付、Stripe BIN/AVS/3DS2、Claude 5.6 与限流报错诊断矩阵","datePublished":"2026-12-20","dateModified":"2026-12-24","inLanguage":"zh-CN","author":{"@type":"Organization","name":"SuZhe AI","url":"https://suzhe.ai"},"mainEntityOfPage":"https://suzhe-ai.github.io/ai-subscription-billing-guide/error-codes-2026.html","about":["Stripe card_not_supported","Stripe AVS incorrect_zip","Stripe 3DS2 failed","Google AI Pro eligibility","Codex 429","Claude 5.6 HTTP 400"]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"收到 Stripe 拒付或 OpenAI 短信验证失败后为什么不能继续重试？","acceptedAnswer":{"@type":"Answer","text":"连续提交超过 2–3 次会直接触发 Stripe Radar 速率锁或 OpenAI 24–48 小时冷却期，导致原本正常的支付方式或号码也被顺带拦截。正确做法是立刻暂停至少 24 小时并先排查根因。"}},{"@type":"Question","name":"开了 ChatGPT Plus 或 Pro 订阅，为什么 Codex CLI 仍报 429 insufficient_quota？","acceptedAnswer":{"@type":"Answer","text":"最常见原因是本机终端环境变量或项目 .env 残留了余额为 $0 的 OPENAI_API_KEY，覆盖了订阅 OAuth 登录态。先执行 unset OPENAI_API_KEY（PowerShell 执行 Remove-Item Env:OPENAI_API_KEY）再重试。"}},{"@type":"Question","name":"如何让 AI 编程助手自动诊断这 10 类报错？","acceptedAnswer":{"@type":"Answer","text":"接入只读远程 MCP 端点 https://suzhe.ai/mcp（v1.3.0），调用 diagnose_ai_payment_error 工具并传入 error_type 或报错原句 error_message，即可返回结构化根因、修复步骤与直达排障页链接。"}}]}</script>
   <style>
     :root{--bg:#ffffff;--canvas:#f5f5f7;--ink:#1d1d1f;--ink-2:#424245;--muted:#6e6e73;--line:#e8e8ed;--line-strong:#d2d2d7;--blue:#0071e3;--blue-h:#0077ed;--ok:#1d7d38;--warn:#b64400;--mono:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","SF Pro Text","Segoe UI",sans-serif}
@@ -92,14 +92,14 @@
   <main>
     <section class="hero">
       <div class="wrap">
-        <div class="eyebrow">同步 /mcp v1.5.0 报错码（含 4 项 Claude 5.6 新 HTTP 400）· 2026-12-22 实测修订</div>
-        <h1>2026 AI 10 大支付、地区资格与限流报错诊断矩阵</h1>
-        <p class="lead">覆盖 Stripe 结账拒付、Google Payments / AI Pro 地区资格、OpenAI 手机号与账单上限、Codex CLI 429、Anthropic Claude 停用与 Cursor 试用限制。按平台筛选或输入报错原文关键词即可直达无损修复步骤。</p>
+        <div class="eyebrow">同步 /mcp v1.5.0 报错码（含 Stripe BIN/AVS/3DS2 直达 /gpt 与 /agent）· 2026-12-24 实测修订</div>
+        <h1>2026 AI 支付、Stripe BIN/AVS/3DS2、Claude 5.6 与限流报错诊断矩阵</h1>
+        <p class="lead">覆盖 Stripe BIN/AVS/3DS2 拒付、Google Payments / AI Pro 地区锁、OpenAI 手机号与账单上限、Codex CLI 429 与 Claude 5.6 报错。遇 Stripe 连续拒付或 GPT-6.3 Astra &gt;272K 成本翻倍，可直达 <a href="https://suzhe.ai/gpt?utm_source=ai_subscription_billing_guide&utm_medium=err_hero&utm_campaign=wo_20261224">个人原号直充 /gpt（Plus ¥119 · 10X ¥675 · 20X ¥1,070 · 50X ¥3,200）</a> 或 <a href="https://suzhe.ai/agent?utm_source=ai_subscription_billing_guide&utm_medium=err_hero&utm_campaign=wo_20261224">白标代理 API /agent（¥29.99 永久）</a>。</p>
         <div class="actions">
-          <a class="btn btn-primary" href="https://suzhe.ai/ai-payment-fixer">打开 1 秒支付报错诊断器 ↗</a>
-          <a class="btn btn-ghost" href="https://suzhe.ai/ai-region-checker">全球 20 国支付兼容性速查 ↗</a>
-          <a class="btn btn-ghost" href="https://suzhe.ai/ai-status">查看 6 大 AI 实时服务状态 ↗</a>
-          <a class="btn btn-ghost" href="https://suzhe.ai/official-ai-recharge">无海外卡原号直充说明 ↗</a>
+          <a class="btn btn-primary" href="https://suzhe.ai/gpt?utm_source=ai_subscription_billing_guide&utm_medium=err_hero&utm_campaign=wo_20261224">绕开 Stripe 拒付：原号直充 /gpt ↗</a>
+          <a class="btn btn-ghost" href="https://suzhe.ai/agent?utm_source=ai_subscription_billing_guide&utm_medium=err_hero&utm_campaign=wo_20261224">白标独立激活页与 API /agent ↗</a>
+          <a class="btn btn-ghost" href="https://suzhe.ai/ai-payment-fixer">1 秒支付报错诊断器 ↗</a>
+          <a class="btn btn-ghost" href="https://suzhe.ai/no-credit-card-ai?utm_source=ai_subscription_billing_guide&utm_medium=err_hero&utm_campaign=wo_20261224">无外币卡开通指南 ↗</a>
         </div>
       </div>
     </section>
@@ -127,7 +127,7 @@
               <li><strong>根因：</strong>发卡行拦截境外 SaaS 周期扣款 MCC（5734/7372）、3DS2 超时或发卡地与 IP/邮编偏离。</li>
               <li><strong>修复：</strong>立即停试 24h 防触发速率锁；在银行 App 确认开通境外美元循环扣款与 3DS2；若发卡行永久拦截则换商店内购或免密码原号直充。</li>
             </ul>
-            <div class="efoot"><a href="https://suzhe.ai/error-card-not-supported">中文交互诊断页 ↗</a><a href="https://suzhe.ai/en/error-card-not-supported">English Guide ↗</a></div>
+            <div class="efoot"><a href="https://suzhe.ai/error-card-not-supported">中文交互诊断页 ↗</a><a href="https://suzhe.ai/gpt?utm_source=ai_subscription_billing_guide&utm_medium=err_card1&utm_campaign=wo_20261224">原号直充 /gpt ↗</a><a href="https://suzhe.ai/agent?utm_source=ai_subscription_billing_guide&utm_medium=err_card1&utm_campaign=wo_20261224">代理 API /agent ↗</a></div>
           </article>
 
           <article class="ecard" data-plat="google">
@@ -197,7 +197,7 @@
               <li><strong>根因：</strong>AVS 地址校验格式不匹配（如全角日文数字、缺少连字符或随意填写代理城市邮编）、BIN 发卡国与所选账单国不一致或 3DS2 被拦截。</li>
               <li><strong>修复：</strong>严格输入发卡行登记的半角 ASCII 真实邮编并匹配国家选项；连续 3 次失败后静置 24h，必要时改用本地免外币卡合规路径。</li>
             </ul>
-            <div class="efoot"><a href="https://suzhe.ai/error-stripe-zip-declined">中文交互诊断页 ↗</a><a href="https://suzhe.ai/en/error-stripe-zip-declined">English Guide ↗</a></div>
+            <div class="efoot"><a href="https://suzhe.ai/error-stripe-zip-declined">中文交互诊断页 ↗</a><a href="https://suzhe.ai/gpt?utm_source=ai_subscription_billing_guide&utm_medium=err_card8&utm_campaign=wo_20261224">免 AVS 直充 /gpt ↗</a><a href="https://suzhe.ai/agent?utm_source=ai_subscription_billing_guide&utm_medium=err_card8&utm_campaign=wo_20261224">代理 API /agent ↗</a></div>
           </article>
 
           <article class="ecard" data-plat="google">
@@ -215,9 +215,9 @@
             <p class="everb">You exceeded your current quota / billing hard limit</p>
             <ul class="elist">
               <li><strong>根因：</strong>OpenAI 预付 API 余额归零、触及组织月度 Hard Limit、Tier 1 初始低额度封顶，或高频 Agent 循环迅速烧穿按量信用额。</li>
-              <li><strong>修复：</strong>前往 platform.openai.com 账单页核对余额与硬上限；高频交互式编码切换 Plus/Pro 20X/Pro 50X 封顶池，离线批量分流至 Gemini Helium Batch。</li>
+              <li><strong>修复：</strong>前往 platform.openai.com 核对硬上限；警惕 GPT-6.3 Astra &gt;272K 上下文触发 2x 翻倍（$16/$80），高频编码改用 <a href="https://suzhe.ai/gpt?utm_source=ai_subscription_billing_guide&utm_medium=err_card10&utm_campaign=wo_20261224">Pro 10X (¥675) / 20X (¥1,070) / 50X (¥3,200)</a> 或 <a href="https://suzhe.ai/agent?utm_source=ai_subscription_billing_guide&utm_medium=err_card10&utm_campaign=wo_20261224">/agent 批发</a> 封顶。</li>
             </ul>
-            <div class="efoot"><a href="https://suzhe.ai/error-openai-billing-hard-limit">中文交互诊断页 ↗</a><a href="./chatgpt-pro-50x.html">Pro 50X 算账</a></div>
+            <div class="efoot"><a href="https://suzhe.ai/error-openai-billing-hard-limit">中文交互诊断页 ↗</a><a href="https://suzhe.ai/gpt?utm_source=ai_subscription_billing_guide&utm_medium=err_card10&utm_campaign=wo_20261224">Pro 封顶直充 /gpt ↗</a><a href="./chatgpt-pro-50x.html">Pro 50X 算账</a></div>
           </article>
 
           <article class="ecard" data-plat="claude">
