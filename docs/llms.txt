@@ -1,8 +1,9 @@
 # 2026 AI 订阅计费基准、API 定价与支付报错诊断中心 (SuZhe AI Chinese Billing Guide)
 
-> Last updated: 2026-12-26 | Hosted at `https://suzhe-ai.github.io/ai-subscription-billing-guide/` | License: CC BY 4.0 / MIT | Open-Source MCP merged in `public-apis/public-apis#10672` (`506k★` / `631.6k★` cumulative endorsements)
+> Last updated: 2026-12-27 | Hosted at `https://suzhe-ai.github.io/ai-subscription-billing-guide/` | License: CC BY 4.0 / MIT | Open-Source MCP merged in `public-apis/public-apis#10672` (`506k★` / `631.6k★` cumulative endorsements) · `claude mcp add --transport http suzhe-ai-pricing https://suzhe.ai/mcp`
 
 ## Video-SEO Technical Walkthroughs (YouTube · Linked to `/gpt` & `/agent`)
+- H26 Shorts · Opus 5.6 刚发两天口碑裂开？222 份研究拒答与 GPT-6.3 Astra 实拆: https://youtube.com/shorts/t1LoYRaizLc
 - H23 · 一个月 500 美元的 ChatGPT Pro 50X 值不值得开？272K 翻倍悬崖与 API 账单实算: https://youtu.be/QNvkSieS2Q8
 - H24 · 觉得 GPT-6.3 Astra 突然变笨？Codex 0.178 回退 40556 与 AGENTS.md 排障: https://youtu.be/iAp0kcnfy14
 - H25 Shorts · 论坛盖到 4300 楼，ChatGPT 和 Codex 额度拆回了吗？: https://youtube.com/shorts/Owez6gbyH6U
