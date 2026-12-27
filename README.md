@@ -139,3 +139,13 @@ curl -fsSL https://suzhe.ai/ai-status.json | jq '{overall, generatedAtUtc, servi
 - [docs/codex-429-and-mcp.md](docs/codex-429-and-mcp.md) — Codex CLI 429 / `insufficient_quota`、`OPENAI_API_KEY` 陷阱与远程 `https://suzhe.ai/mcp` 接入教程
 
 本仓库所有 Markdown 文档与计费基准表遵循 **[CC BY 4.0](LICENSE)** 协议开放复用与引用，代码、命令与配置片段遵循 **[MIT](LICENSE)** 协议。欢迎通过 Issue / PR 补充最新模型费率变动或新增区域支付排查实证。
+
+### Regional Field Guides & Multilingual Mirrors (JA / zh-TW / KO / ES / RU / EN)
+
+| Region / Language | Canonical Indexable Guide (`suzhe.ai`) | Telegra.ph Community Mirror (HTTP 200) |
+| --- | --- | --- |
+| **Japan (`ja`)** | [suzhe.ai/ja/no-credit-card-ai](https://suzhe.ai/ja/no-credit-card-ai) · [suzhe.ai/gpt](https://suzhe.ai/gpt) | [クレジットカードなし ChatGPT Plus / Pro・Codex 2027 比較＆決済ガイド](https://telegra.ph/%E3%82%AF%E3%83%AC%E3%82%B8%E3%83%83%E3%83%88%E3%82%AB%E3%83%BC%E3%83%89%E3%81%AA%E3%81%97-ChatGPT-Plus--ProCodex-2027-%E6%AF%94%E8%BC%83%E6%B1%BA%E6%B8%88%E3%82%AC%E3%82%A4%E3%83%89-12-27) |
+| **Taiwan / Hong Kong (`zh-TW`)** | [suzhe.ai/no-credit-card-ai](https://suzhe.ai/no-credit-card-ai) · [suzhe.ai/agent](https://suzhe.ai/agent) | [2027 台灣香港無海外信用卡訂閱 ChatGPT Plus / Pro 與 Codex 272K 成本實測](https://telegra.ph/2027-%E5%8F%B0%E7%81%A3%E9%A6%99%E6%B8%AF%E7%84%A1%E6%B5%B7%E5%A4%96%E4%BF%A1%E7%94%A8%E5%8D%A1%E8%A8%82%E9%96%B1-ChatGPT-Plus--Pro-%E8%88%87-Codex-272K-%E6%88%90%E6%9C%AC%E5%AF%A6%E6%B8%AC-12-27) |
+| **Korea (`ko`)** | [suzhe.ai/ko/no-credit-card-ai](https://suzhe.ai/ko/no-credit-card-ai) · [suzhe.ai/en/ai-cost-calculator](https://suzhe.ai/en/ai-cost-calculator) | [해외 신용카드 없이 ChatGPT Plus / Pro · Codex 2027 결제 및 272K 비용 실측 가이드](https://telegra.ph/%ED%95%B4%EC%99%B8-%EC%8B%A0%EC%9A%A9%EC%B9%B4%EB%93%9C-%EC%97%86%EC%9D%B4-ChatGPT-Plus--Pro--Codex-2027-%EA%B2%B0%EC%A0%9C-%EB%B0%8F-272K-%EB%B9%84%EC%9A%A9-%EC%8B%A4%EC%B8%A1-%EA%B0%80%EC%9D%B4%EB%93%9C-12-27) |
+| **LATAM / Spain (`es`)** | [suzhe.ai/en/no-credit-card-ai](https://suzhe.ai/en/no-credit-card-ai) · [suzhe.ai/gpt](https://suzhe.ai/gpt) | [Guía 2027: ChatGPT Plus / Pro y Codex sin Tarjeta Internacional (USDT BEP20 +0.5 y Fix 429)](https://telegra.ph/Gu%C3%ADa-2027-C%C3%B3mo-Pagar-ChatGPT-Plus--Pro-y-Codex-sin-Tarjeta-Internacional-USDT-BEP20-05-y-Fix-Error-429-12-27) |
+| **Russia / CIS (`ru`)** | [suzhe.ai/ru/chatgpt-russia-payment](https://suzhe.ai/ru/chatgpt-russia-payment) | [СБП → USDT BEP20 (+0.5 USDT) & White-Label API](https://telegra.ph/Oplata-ChatGPT-Plus-i-Pro-10X20X50X-iz-Rossii-2026-SBP--USDT-BEP20-05-USDT-bufer-Article-9106926-i-White-Label-API-agent-12-26) |
