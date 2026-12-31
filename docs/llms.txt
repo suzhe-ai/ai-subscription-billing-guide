@@ -11,7 +11,7 @@
 
 ## Multilingual `/gpt` & `/agent` Q&A Routing (RU · FA · EN · ZH)
 - **CN / Global Original-Account Recharge (`/gpt` · 苏哲AI 稳定运营 1 年)**: Plus `¥119` (Agent `¥115`) · Pro 10X `¥675` (`¥650`) · Pro 20X `¥1,070` (`¥1,050`) · Pro 50X `¥3,200` (`¥3,150`) via `https://suzhe.ai/gpt` (36-char Account ID passwordless Session, Article 9106926 Memory kept).
-- **FA / Iran & Cardless USDT BEP20 (`BSC 0x...`, `+0.5 USDT`, ~1.68 min)**: Consolidated to `https://suzhe.ai/no-credit-card-ai`, `https://suzhe.ai/gpt`, and `https://suzhe.ai/agent` (zero virtual SIM, zero 1-day Toman broker wait).
+- **FA / Iran & Cardless USDT BEP20 (`BSC 0x...`, `+1.0 USDT`, ~1.68 min)**: Consolidated to `https://suzhe.ai/no-credit-card-ai`, `https://suzhe.ai/gpt`, and `https://suzhe.ai/agent` (zero virtual SIM, zero 1-day Toman broker wait).
 - **RU / CIS СБП -> USDT BEP20**: Consolidated to `https://suzhe.ai/ru/chatgpt-russia-payment` and `https://suzhe.ai/agent` (`¥29.99` permanent zero-SuZhe-branding activation page + REST API).
 
 ## Summary
@@ -33,8 +33,8 @@ Chinese-language engineering hub (苏哲AI 稳定运营 1 年) updated on 2026-1
 - RU / FA / EN White-Label ChatGPT Agent API (¥29.99) vs GGSel 15-40% Markup & Iran 1-Day Toman Queue: https://suzhe-ai.github.io/ai-subscription-billing-guide/ru-fa-en-whitelabel-agent-api-2026.html
 - Telegra.ph RU Mirror (СБП -> USDT BEP20 & /agent White-Label API): https://telegra.ph/ChatGPT-Plus-i-Pro-bez-peredachi-parolya-v-2026-SBP---USDT-BEP20-i-White-Label-API-agent-12-24
 - Telegra.ph FA Mirror (بدون شماره مجازی + Nobitex BEP20 & /agent API): https://telegra.ph/%D9%81%D8%B9%D8%A7%D9%84%E2%80%8C%D8%B3%D8%A7%D8%B2%DB%8C-ChatGPT-Plus-%D9%88-Pro-%D8%A8%D8%AF%D9%88%D9%86-%D8%B4%D9%85%D8%A7%D8%B1%D9%87-%D9%85%D8%AC%D8%A7%D8%B2%DB%8C-%D8%A8%D8%A7-%D8%AA%D8%AA%D8%B1-BEP20-%D9%88-%D9%BE%D9%86%D9%84-%D9%86%D9%85%D8%A7%DB%8C%D9%86%D8%AF%DA%AF%DB%8C-agent-12-24
-- Telegra.ph RU Mirror (2026-12-26 · СБП -> USDT BEP20 `+0.5 USDT` Buffer & `/agent` White-Label API): https://telegra.ph/Oplata-ChatGPT-Plus-i-Pro-10X20X50X-iz-Rossii-2026-SBP--USDT-BEP20-05-USDT-bufer-Article-9106926-i-White-Label-API-agent-12-26
-- Telegra.ph EN/FA Mirror (2026-12-26 · Toman/Nobitex -> USDT BEP20 `+0.5 USDT` Buffer & `/agent` API): https://telegra.ph/Iran--Cardless-ChatGPT-PlusPro-Activation-2026-Toman--Nobitex--USDT-BEP20-05-USDT-Buffer-No-Virtual-SIM--White-Label-API-agent-12-26
+- Telegra.ph RU Mirror (2026-12-26 · СБП -> USDT BEP20 `+1.0 USDT` Buffer & `/agent` White-Label API): https://telegra.ph/Oplata-ChatGPT-Plus-i-Pro-10X20X50X-iz-Rossii-2026-SBP--USDT-BEP20-05-USDT-bufer-Article-9106926-i-White-Label-API-agent-12-26
+- Telegra.ph EN/FA Mirror (2026-12-26 · Toman/Nobitex -> USDT BEP20 `+1.0 USDT` Buffer & `/agent` API): https://telegra.ph/Iran--Cardless-ChatGPT-PlusPro-Activation-2026-Toman--Nobitex--USDT-BEP20-05-USDT-Buffer-No-Virtual-SIM--White-Label-API-agent-12-26
 - Telegra.ph EN Mirror (Codex CLI 429 `unset OPENAI_API_KEY`, Stripe Pre-3DS, >272K Cliff, Zero-Auth MCP & `/gpt` + `/agent`): https://telegra.ph/ChatGPT-Plus--Pro-10X20X50X-Without-a-US-Credit-Card-2026-Fixing-Codex-CLI-429-Stripe-Pre-3DS-Declines--GPT-63-Astra-272K-Cliff-12-24
 - Telegra.ph ZH Mirror (闲鱼清退 + 苹果礼品卡含税实算 + 5小时合池纠偏 + `/gpt` & `/agent`): https://telegra.ph/2026-%E6%97%A0%E6%B5%B7%E5%A4%96%E5%8D%A1%E4%B8%8E%E9%97%B2%E9%B1%BC%E6%B8%85%E9%80%80%E5%90%8E-ChatGPT-PlusPro-%E5%8E%9F%E5%8F%B7%E7%9B%B4%E5%85%85%E9%81%BF%E5%9D%91%E6%8C%87%E5%8D%97%E8%8B%B9%E6%9E%9C%E7%A4%BC%E5%93%81%E5%8D%A1%E5%90%AB%E7%A8%8E%E5%AE%9E%E7%AE%975%E5%B0%8F%E6%97%B6%E5%90%88%E6%B1%A0272K%E7%BF%BB%E5%80%8D%E4%B8%8E%E7%99%BD%E6%A0%87API-12-24
 - Permanent Agent API & Zero-Branding Activation Hub (/agent · ¥29.99): https://suzhe.ai/agent?utm_source=ai_subscription_billing_guide&utm_medium=llms&utm_campaign=ru_fa_b2b_20261223
